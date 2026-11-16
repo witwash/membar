@@ -1,0 +1,24 @@
+name: local_storage_quiz_stats_api
+description: A local storage implementation of the quiz stats API, backed by shared_preferences.
+version: 0.1.0+1
+publish_to: none
+
+environment:
+  sdk: ^3.13.4
+  flutter: ^3.47.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+  quiz_stats_api:
+    path: ../quiz_stats_api
+  rxdart: ^0.28.0
+  shared_preferences: ^2.5.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  # Lets a test swap in a store whose writes fail, which is the only way to
+  # drive the persistence-failure paths without mocking SharedPreferences.
+  shared_preferences_platform_interface: ^2.4.1
+  very_good_analysis: ^10.3.0
