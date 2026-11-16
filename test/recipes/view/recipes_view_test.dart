@@ -11,7 +11,6 @@ import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:membar/starter_catalog/starter_catalog.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 import 'package:starter_recipes_repository/starter_recipes_repository.dart';
 
@@ -22,8 +21,6 @@ class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
 
 class _MockQuizStatsBloc extends MockBloc<QuizStatsEvent, QuizStatsState>
     implements QuizStatsBloc {}
-
-class _MockQuizStatsRepository extends Mock implements QuizStatsRepository {}
 
 class _MockStarterRecipesRepository extends Mock
     implements StarterRecipesRepository {}
@@ -427,38 +424,26 @@ void main() {
         expect(quizButton, findsOneWidget);
       });
 
-      testWidgets('quizzes every recipe of the active library', (
-        tester,
-      ) async {
-        final espresso = Recipe(
-          id: 'recipe-espresso',
-          libraryId: coffeeLibrary.id,
-          name: 'Espresso',
-        );
+      testWidgets('opens the deck sheet with both blocs', (tester) async {
         mockState(
           RecipesState(
             status: RecipesStatus.success,
-            libraries: [cocktailsLibrary, coffeeLibrary],
-            recipes: [negroni, daiquiri, espresso],
+            libraries: [cocktailsLibrary],
+            recipes: [negroni, daiquiri],
             activeLibraryId: cocktailsLibrary.id,
-            searchTerm: 'neg',
           ),
         );
-        await tester.pumpApp(
-          const RecipesView(),
-          recipesBloc: recipesBloc,
-          quizStatsRepository: _MockQuizStatsRepository(),
-        );
+        await pumpView(tester);
 
         await tester.tap(quizButton);
         await tester.pumpAndSettle();
 
-        final view = find.byType(QuizView);
-        expect(view, findsOneWidget);
-        expect(ModalRoute.of(tester.element(view))?.settings.name, 'quiz');
+        final sheet = find.byType(QuizDeckSheet);
+        expect(sheet, findsOneWidget);
+        expect(tester.element(sheet).read<RecipesBloc>(), same(recipesBloc));
         expect(
-          tester.element(view).read<QuizBloc>().state.deck,
-          unorderedEquals([negroni, daiquiri]),
+          tester.element(sheet).read<QuizStatsBloc>(),
+          same(quizStatsBloc),
         );
       });
     });

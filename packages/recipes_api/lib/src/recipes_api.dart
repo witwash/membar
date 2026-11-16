@@ -14,6 +14,9 @@ abstract class RecipesApi {
   /// Emits a [RecipesSnapshot] whenever libraries, recipes, ingredient
   /// libraries, catalog entries, or the active library change.
   ///
+  /// Every recipe across all libraries, in creation order: a new or imported
+  /// recipe is appended, and an edit keeps its position.
+  ///
   /// Whether the current snapshot is replayed to a late subscriber is an
   /// implementation detail, not part of this contract.
   Stream<RecipesSnapshot> watch();

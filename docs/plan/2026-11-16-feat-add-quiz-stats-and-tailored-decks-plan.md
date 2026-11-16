@@ -437,7 +437,7 @@ lib/quiz/
 
 ### Phase 3: Drill
 
-- **Status:** Not started
+- **Status:** Done
 - **Scope:** The creation-order contract, `libraryRecipes`, `quizDeck`, and the picker sheet
   with four modes, a tag and counts. The Quiz button opens the sheet.
 - **Files touched:** `packages/recipes_api/lib/src/{recipes_api.dart,models/recipes_snapshot.dart}`, `packages/local_storage_recipes_api/test/src/*`, `lib/recipes/bloc/recipes_state.dart`, `lib/recipes/view/recipes_view.dart`, `lib/quiz/models/quiz_deck.dart`, `lib/quiz/widgets/quiz_deck_sheet.dart`, `lib/quiz/quiz.dart`, `lib/l10n/arb/app_en.arb`, `test/quiz/**`, `test/recipes/**`

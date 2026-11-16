@@ -24,7 +24,10 @@ class RecipesSnapshot extends Equatable {
   /// Every library that exists, in creation order.
   final List<Library> libraries;
 
-  /// Every recipe that exists, across all libraries.
+  /// Every recipe that exists, across all libraries, in creation order.
+  ///
+  /// The order is a contract: the quiz's Newest deck reads it in place of a
+  /// creation timestamp, so a store that cannot keep it must add one.
   final List<Recipe> recipes;
 
   /// Every ingredient library that exists, in creation order.

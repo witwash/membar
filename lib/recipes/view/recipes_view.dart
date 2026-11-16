@@ -79,9 +79,7 @@ class _RecipeList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final libraryRecipes = state.recipes
-        .where((recipe) => recipe.libraryId == library.id)
-        .toList();
+    final libraryRecipes = state.libraryRecipes;
     final tags = state.libraryTags;
     final visible = state.visibleRecipes;
     final switchFailed =
@@ -157,13 +155,13 @@ class _RecipeList extends StatelessWidget {
                         },
                       ),
               ),
-              // The deck is the whole library, so the button stays while a
-              // search or tag filter hides recipes.
+              // The picker draws its decks from the whole library, so the
+              // button stays while a search or tag filter hides recipes.
               if (libraryRecipes.isNotEmpty)
-                PositionedDirectional(
+                const PositionedDirectional(
                   end: 0,
                   bottom: AppSpacing.spacing200,
-                  child: _QuizButton(recipes: libraryRecipes),
+                  child: _QuizButton(),
                 ),
             ],
           ),
@@ -174,17 +172,17 @@ class _RecipeList extends StatelessWidget {
 }
 
 class _QuizButton extends StatelessWidget {
-  const _QuizButton({required this.recipes});
-
-  final List<Recipe> recipes;
+  const _QuizButton();
 
   @override
   Widget build(BuildContext context) {
     return FButton(
       mainAxisSize: MainAxisSize.min,
       prefix: const Icon(FLucideIcons.layers),
-      onPress: () => Navigator.of(context).push(
-        QuizPage.route(bloc: context.read<RecipesBloc>(), recipes: recipes),
+      onPress: () => showQuizDeckSheet(
+        context,
+        bloc: context.read<RecipesBloc>(),
+        statsBloc: context.read<QuizStatsBloc>(),
       ),
       child: Text(context.l10n.quizStartLabel),
     );
