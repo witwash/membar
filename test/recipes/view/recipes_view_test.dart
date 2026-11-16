@@ -7,9 +7,11 @@ import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/ingredients/ingredients.dart';
 import 'package:membar/quiz/quiz.dart';
+import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:membar/starter_catalog/starter_catalog.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 import 'package:starter_recipes_repository/starter_recipes_repository.dart';
 
@@ -18,12 +20,18 @@ import '../../helpers/helpers.dart';
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
     implements RecipesBloc {}
 
+class _MockQuizStatsBloc extends MockBloc<QuizStatsEvent, QuizStatsState>
+    implements QuizStatsBloc {}
+
+class _MockQuizStatsRepository extends Mock implements QuizStatsRepository {}
+
 class _MockStarterRecipesRepository extends Mock
     implements StarterRecipesRepository {}
 
 void main() {
   group('RecipesView', () {
     late RecipesBloc recipesBloc;
+    late QuizStatsBloc quizStatsBloc;
 
     final negroni = Recipe(
       id: 'recipe-negroni',
@@ -39,6 +47,8 @@ void main() {
 
     setUp(() {
       recipesBloc = _MockRecipesBloc();
+      quizStatsBloc = _MockQuizStatsBloc();
+      when(() => quizStatsBloc.state).thenReturn(const QuizStatsState());
     });
 
     void mockState(RecipesState state) {
@@ -52,6 +62,7 @@ void main() {
     Future<void> pumpView(WidgetTester tester) => tester.pumpApp(
       const RecipesView(),
       recipesBloc: recipesBloc,
+      quizStatsBloc: quizStatsBloc,
     );
 
     testWidgets('renders a progress indicator before the first snapshot', (
@@ -345,7 +356,9 @@ void main() {
       expect(find.text('Negroni'), findsOneWidget);
     });
 
-    testWidgets('opens the details screen for a tapped recipe', (tester) async {
+    testWidgets('opens the details screen for a tapped recipe, with stats', (
+      tester,
+    ) async {
       mockState(
         RecipesState(
           status: RecipesStatus.success,
@@ -360,6 +373,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(RecipeDetailsPage), findsOneWidget);
+      final context = tester.element(find.byType(RecipeDetailsPage));
+      expect(context.read<QuizStatsBloc>(), same(quizStatsBloc));
     });
 
     group('quiz', () {
@@ -429,7 +444,11 @@ void main() {
             searchTerm: 'neg',
           ),
         );
-        await pumpView(tester);
+        await tester.pumpApp(
+          const RecipesView(),
+          recipesBloc: recipesBloc,
+          quizStatsRepository: _MockQuizStatsRepository(),
+        );
 
         await tester.tap(quizButton);
         await tester.pumpAndSettle();

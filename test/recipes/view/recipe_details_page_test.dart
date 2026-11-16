@@ -5,8 +5,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 
 import '../../helpers/helpers.dart';
@@ -14,9 +16,13 @@ import '../../helpers/helpers.dart';
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
     implements RecipesBloc {}
 
+class _MockQuizStatsBloc extends MockBloc<QuizStatsEvent, QuizStatsState>
+    implements QuizStatsBloc {}
+
 void main() {
   group('RecipeDetailsPage', () {
     late RecipesBloc recipesBloc;
+    late QuizStatsBloc quizStatsBloc;
 
     final ice = CatalogIngredient(
       id: 'ingredient-ice',
@@ -45,6 +51,8 @@ void main() {
 
     setUp(() {
       recipesBloc = _MockRecipesBloc();
+      quizStatsBloc = _MockQuizStatsBloc();
+      when(() => quizStatsBloc.state).thenReturn(const QuizStatsState());
       states = StreamController<RecipesState>.broadcast();
       addTearDown(states.close);
       whenListen(
@@ -64,6 +72,7 @@ void main() {
     }) => tester.pumpApp(
       RecipeDetailsPage(recipe: recipe, library: library),
       recipesBloc: recipesBloc,
+      quizStatsBloc: quizStatsBloc,
     );
 
     /// Pumps details on a pushed route, so popping it can be observed.
@@ -74,6 +83,7 @@ void main() {
             onPress: () => Navigator.of(context).push(
               RecipeDetailsPage.route(
                 bloc: recipesBloc,
+                statsBloc: quizStatsBloc,
                 recipe: negroni,
                 library: cocktailsLibrary,
               ),
@@ -82,6 +92,7 @@ void main() {
           ),
         ),
         recipesBloc: recipesBloc,
+        quizStatsBloc: quizStatsBloc,
       );
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
@@ -416,7 +427,51 @@ void main() {
       });
     });
 
-    testWidgets('route re-provides the bloc to the pushed page', (
+    testWidgets('renders the stats section last, after the notes', (
+      tester,
+    ) async {
+      await pumpDetails(
+        tester,
+        recipe: negroni,
+        library: cocktailsLibrary,
+      );
+      await tester.scrollUntilVisible(find.text('Not quizzed yet'), 100);
+
+      expect(find.byType(RecipeStatsSection), findsOneWidget);
+      expect(
+        tester.getTopLeft(find.text('Quiz stats')).dy,
+        greaterThan(tester.getTopLeft(find.text('Equal parts.')).dy),
+      );
+    });
+
+    testWidgets("renders the recipe's stats from the stats bloc", (
+      tester,
+    ) async {
+      when(() => quizStatsBloc.state).thenReturn(
+        QuizStatsState(
+          stats: {
+            negroni.id: RecipeStats(recipeId: negroni.id).recorded(
+              CardOutcome(
+                recipeId: negroni.id,
+                remembered: false,
+                answeredAt: DateTime(2026, 11, 16),
+              ),
+            ),
+          },
+        ),
+      );
+      await pumpDetails(
+        tester,
+        recipe: negroni,
+        library: cocktailsLibrary,
+      );
+      await tester.scrollUntilVisible(find.text('1 of last 1 missed'), 100);
+
+      expect(find.text('1 of last 1 missed'), findsOneWidget);
+      expect(find.text('Not quizzed yet'), findsNothing);
+    });
+
+    testWidgets('route re-provides both blocs to the pushed page', (
       tester,
     ) async {
       await tester.pumpApp(
@@ -425,6 +480,7 @@ void main() {
             onPress: () => Navigator.of(context).push(
               RecipeDetailsPage.route(
                 bloc: recipesBloc,
+                statsBloc: quizStatsBloc,
                 recipe: negroni,
                 library: cocktailsLibrary,
               ),
@@ -439,6 +495,7 @@ void main() {
 
       final context = tester.element(find.byType(RecipeDetailsPage));
       expect(context.read<RecipesBloc>(), same(recipesBloc));
+      expect(context.read<QuizStatsBloc>(), same(quizStatsBloc));
     });
   });
 }

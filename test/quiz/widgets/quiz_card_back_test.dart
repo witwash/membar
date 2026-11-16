@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:membar/quiz/quiz.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 
 import '../../helpers/helpers.dart';
@@ -12,9 +13,12 @@ import '../../helpers/helpers.dart';
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
     implements RecipesBloc {}
 
+class _MockQuizStatsRepository extends Mock implements QuizStatsRepository {}
+
 void main() {
   group('QuizCardBack', () {
     late RecipesBloc recipesBloc;
+    late QuizStatsRepository quizStatsRepository;
 
     final negroni = Recipe(
       id: 'recipe-negroni',
@@ -36,6 +40,7 @@ void main() {
     );
 
     setUp(() {
+      quizStatsRepository = _MockQuizStatsRepository();
       recipesBloc = _MockRecipesBloc();
       when(() => recipesBloc.state).thenReturn(
         RecipesState(
@@ -140,7 +145,10 @@ void main() {
     testWidgets('takes focus when the card is flipped', (tester) async {
       await tester.pumpApp(
         BlocProvider(
-          create: (_) => QuizBloc(recipes: [negroni]),
+          create: (_) => QuizBloc(
+            recipes: [negroni],
+            quizStatsRepository: quizStatsRepository,
+          ),
           child: const QuizView(),
         ),
         recipesBloc: recipesBloc,

@@ -427,7 +427,7 @@ lib/quiz/
 
 ### Phase 2: Record and details stats
 
-- **Status:** Not started
+- **Status:** Done
 - **Scope:** App wiring, `QuizStatsBloc`, first-pass recording in `QuizBloc`, the new leave
   text, the stats section on recipe details, and the known-issues updates.
 - **Files touched:** `pubspec.yaml`, `lib/main_*.dart`, `lib/app/view/app.dart`, `lib/recipes/view/{recipes_page,recipes_view,recipe_details_page}.dart`, `lib/quiz_stats/**`, `lib/quiz/bloc/*`, `lib/quiz/view/quiz_page.dart`, `lib/l10n/arb/app_en.arb`, `test/helpers/pump_app.dart`, `test/app/**`, `test/quiz/**`, `test/quiz_stats/**`, `test/recipes/view/*`, `docs/known-issues.md`

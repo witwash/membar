@@ -4,6 +4,7 @@ import 'package:forui/forui.dart';
 import 'package:membar/ingredients/ingredients.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/quiz/quiz.dart';
+import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:membar/starter_catalog/starter_catalog.dart';
 import 'package:membar/ui/ui.dart';
@@ -147,6 +148,7 @@ class _RecipeList extends StatelessWidget {
                             onPress: () => Navigator.of(context).push(
                               RecipeDetailsPage.route(
                                 bloc: context.read<RecipesBloc>(),
+                                statsBloc: context.read<QuizStatsBloc>(),
                                 recipe: recipe,
                                 library: library,
                               ),

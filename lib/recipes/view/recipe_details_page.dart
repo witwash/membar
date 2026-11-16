@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/l10n/l10n.dart';
+import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:membar/ui/ui.dart';
 import 'package:recipes_repository/recipes_repository.dart';
@@ -22,19 +23,24 @@ class RecipeDetailsPage extends StatefulWidget {
     super.key,
   });
 
-  /// The route that pushes this page, re-providing [bloc].
+  /// The route that pushes this page, re-providing [bloc] and [statsBloc].
   ///
-  /// The pushed route sits above the provider `RecipesPage` created, so without
-  /// re-providing it here the page would throw `ProviderNotFoundException`.
+  /// The pushed route sits above the providers `RecipesPage` created, so
+  /// without re-providing them here the page would throw
+  /// `ProviderNotFoundException`.
   static Route<void> route({
     required RecipesBloc bloc,
+    required QuizStatsBloc statsBloc,
     required Recipe recipe,
     required Library library,
   }) {
     return MaterialPageRoute<void>(
       settings: const RouteSettings(name: 'recipe-details'),
-      builder: (_) => BlocProvider.value(
-        value: bloc,
+      builder: (_) => MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: bloc),
+          BlocProvider.value(value: statsBloc),
+        ],
         child: RecipeDetailsPage(recipe: recipe, library: library),
       ),
     );
@@ -148,6 +154,7 @@ class _RecipeDetailsPageState extends State<RecipeDetailsPage> {
                 title: l10n.recipeNotesSectionTitle,
                 children: [Text(recipe.notes)],
               ),
+            RecipeStatsSection(recipeId: recipe.id),
           ],
         ),
       ),

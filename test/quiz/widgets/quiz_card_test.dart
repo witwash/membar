@@ -9,6 +9,7 @@ import 'package:forui/forui.dart';
 import 'package:membar/quiz/quiz.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 
 import '../../helpers/helpers.dart';
@@ -19,10 +20,13 @@ class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
 class _MockQuizBloc extends MockBloc<QuizEvent, QuizState>
     implements QuizBloc {}
 
+class _MockQuizStatsRepository extends Mock implements QuizStatsRepository {}
+
 void main() {
   group('QuizCard', () {
     late RecipesBloc recipesBloc;
     late QuizBloc quizBloc;
+    late QuizStatsRepository quizStatsRepository;
 
     final negroni = Recipe(
       id: 'recipe-negroni',
@@ -35,9 +39,16 @@ void main() {
       name: 'Daiquiri',
     );
 
-    setUpAll(() => registerFallbackValue(const QuizCardFlipped()));
+    setUpAll(() {
+      registerFallbackValue(const QuizCardFlipped());
+      registerFallbackValue(
+        CardOutcome(recipeId: '', remembered: true, answeredAt: DateTime(0)),
+      );
+    });
 
     setUp(() {
+      quizStatsRepository = _MockQuizStatsRepository();
+      when(() => quizStatsRepository.record(any())).thenAnswer((_) async {});
       recipesBloc = _MockRecipesBloc();
       quizBloc = _MockQuizBloc();
       when(() => recipesBloc.state).thenReturn(const RecipesState());
@@ -363,7 +374,11 @@ void main() {
       (
         tester,
       ) async {
-        final bloc = QuizBloc(recipes: [negroni, daiquiri], random: Random(1));
+        final bloc = QuizBloc(
+          recipes: [negroni, daiquiri],
+          quizStatsRepository: quizStatsRepository,
+          random: Random(1),
+        );
         addTearDown(bloc.close);
         await tester.pumpApp(
           BlocProvider.value(value: bloc, child: const QuizView()),

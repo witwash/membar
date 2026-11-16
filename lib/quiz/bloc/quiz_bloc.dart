@@ -2,10 +2,8 @@ import 'dart:math';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:membar/quiz/bloc/card_outcome.dart';
+import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 import 'package:recipes_repository/recipes_repository.dart';
-
-export 'card_outcome.dart';
 
 part 'quiz_event.dart';
 part 'quiz_state.dart';
@@ -14,8 +12,9 @@ part 'quiz_state.dart';
 /// Runs a flash-card pass over a snapshot of recipes, shuffled, and logs a
 /// [CardOutcome] for every grade.
 ///
-/// It reads no repository and persists nothing: the deck is what it was given
-/// and the outcomes live only as long as the bloc.
+/// The deck is what it was given. Each grade of the first pass is also
+/// recorded through the [QuizStatsRepository], so a recipe's stats count its
+/// first answer in a session and never the retries that follow a miss.
 /// {@endtemplate}
 class QuizBloc extends Bloc<QuizEvent, QuizState> {
   /// {@macro quiz_bloc}
@@ -24,17 +23,24 @@ class QuizBloc extends Bloc<QuizEvent, QuizState> {
   /// outcome. Both are injectable so tests are deterministic.
   QuizBloc({
     required List<Recipe> recipes,
+    required QuizStatsRepository quizStatsRepository,
     Random? random,
     DateTime Function() now = DateTime.now,
-  }) : this._(recipes, random ?? Random(), now);
+  }) : this._(recipes, quizStatsRepository, random ?? Random(), now);
 
-  QuizBloc._(List<Recipe> recipes, this._random, this._now)
-    : assert(recipes.isNotEmpty, 'A quiz needs at least one recipe.'),
+  QuizBloc._(
+    List<Recipe> recipes,
+    this._quizStatsRepository,
+    this._random,
+    this._now,
+  ) : assert(recipes.isNotEmpty, 'A quiz needs at least one recipe.'),
       super(QuizState(deck: [...recipes]..shuffle(_random))) {
     on<QuizCardFlipped>(_onCardFlipped);
     on<QuizCardGraded>(_onCardGraded);
     on<QuizMissedRetried>(_onMissedRetried);
   }
+
+  final QuizStatsRepository _quizStatsRepository;
 
   final Random _random;
 
@@ -45,23 +51,36 @@ class QuizBloc extends Bloc<QuizEvent, QuizState> {
     emit(state.copyWith(flipped: true));
   }
 
-  void _onCardGraded(QuizCardGraded event, Emitter<QuizState> emit) {
+  Future<void> _onCardGraded(
+    QuizCardGraded event,
+    Emitter<QuizState> emit,
+  ) async {
     final recipe = state.currentRecipe;
     if (recipe == null || !state.flipped) return;
+    final outcome = CardOutcome(
+      recipeId: recipe.id,
+      remembered: event.remembered,
+      answeredAt: _now(),
+    );
+    // The grade is shown before it is saved, so a slow write never holds the
+    // next card back.
     emit(
       state.copyWith(
-        outcomes: [
-          ...state.outcomes,
-          CardOutcome(
-            recipeId: recipe.id,
-            remembered: event.remembered,
-            answeredAt: _now(),
-          ),
-        ],
+        outcomes: [...state.outcomes, outcome],
         index: state.index + 1,
         flipped: false,
       ),
     );
+
+    // A retry pass only holds recipes the first pass already graded.
+    if (state.passStart != 0) return;
+    try {
+      await _quizStatsRepository.record(outcome);
+    } on QuizStatsPersistenceException catch (error, stackTrace) {
+      // The user could not act on a failed local write, so it is only logged,
+      // through the bloc observer.
+      addError(error, stackTrace);
+    }
   }
 
   void _onMissedRetried(QuizMissedRetried event, Emitter<QuizState> emit) {

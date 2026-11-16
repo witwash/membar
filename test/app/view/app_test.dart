@@ -5,6 +5,7 @@ import 'package:membar/app/app.dart';
 import 'package:membar/logging/logging.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 import 'package:starter_recipes_repository/starter_recipes_repository.dart';
 import 'package:talker/talker.dart';
@@ -16,14 +17,21 @@ class _MockRecipesRepository extends Mock implements RecipesRepository {}
 class _MockStarterRecipesRepository extends Mock
     implements StarterRecipesRepository {}
 
+class _MockQuizStatsRepository extends Mock implements QuizStatsRepository {}
+
 void main() {
   group('App', () {
     late RecipesRepository recipesRepository;
     late StarterRecipesRepository starterRecipesRepository;
+    late QuizStatsRepository quizStatsRepository;
 
     setUp(() {
       recipesRepository = _MockRecipesRepository();
       starterRecipesRepository = _MockStarterRecipesRepository();
+      quizStatsRepository = _MockQuizStatsRepository();
+      when(
+        quizStatsRepository.watch,
+      ).thenAnswer((_) => const Stream.empty());
       when(recipesRepository.watch).thenAnswer(
         (_) => Stream.value(
           RecipesSnapshot(
@@ -40,6 +48,7 @@ void main() {
     App buildApp({Talker? talker}) => App(
       recipesRepository: recipesRepository,
       starterRecipesRepository: starterRecipesRepository,
+      quizStatsRepository: quizStatsRepository,
       talker: talker,
     );
 
@@ -48,7 +57,7 @@ void main() {
       expect(find.byType(RecipesPage), findsOneWidget);
     });
 
-    testWidgets('provides both repositories to the tree', (tester) async {
+    testWidgets('provides every repository to the tree', (tester) async {
       await tester.pumpWidget(buildApp());
 
       final context = tester.element(find.byType(RecipesPage));
@@ -57,6 +66,7 @@ void main() {
         context.read<StarterRecipesRepository>(),
         same(starterRecipesRepository),
       );
+      expect(context.read<QuizStatsRepository>(), same(quizStatsRepository));
     });
 
     testWidgets("boots to the active library's recipe list", (tester) async {

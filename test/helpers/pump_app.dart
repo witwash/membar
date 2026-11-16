@@ -3,23 +3,31 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/l10n/l10n.dart';
+import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/recipes/recipes.dart';
+import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 import 'package:starter_recipes_repository/starter_recipes_repository.dart';
 
 extension PumpApp on WidgetTester {
   /// Pumps [widget] inside a tree mirroring the real app's: the forui theme,
   /// toaster and tooltip group, both sets of localization delegates, and the
-  /// repository and bloc a recipe screen expects above it.
+  /// repositories and blocs a recipe screen expects above it.
   Future<void> pumpApp(
     Widget widget, {
     RecipesRepository? recipesRepository,
     StarterRecipesRepository? starterRecipesRepository,
+    QuizStatsRepository? quizStatsRepository,
     RecipesBloc? recipesBloc,
+    QuizStatsBloc? quizStatsBloc,
   }) {
-    final home = recipesBloc == null
-        ? widget
-        : BlocProvider.value(value: recipesBloc, child: widget);
+    var home = widget;
+    if (quizStatsBloc != null) {
+      home = BlocProvider.value(value: quizStatsBloc, child: home);
+    }
+    if (recipesBloc != null) {
+      home = BlocProvider.value(value: recipesBloc, child: home);
+    }
     Widget app = MaterialApp(
       theme: FTheme.neutral.light.touch.toApproximateMaterialTheme(),
       localizationsDelegates: const [
@@ -42,6 +50,9 @@ extension PumpApp on WidgetTester {
         value: starterRecipesRepository,
         child: app,
       );
+    }
+    if (quizStatsRepository != null) {
+      app = RepositoryProvider.value(value: quizStatsRepository, child: app);
     }
 
     return pumpWidget(app);

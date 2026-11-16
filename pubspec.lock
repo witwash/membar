@@ -365,6 +365,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.0.2"
+  local_storage_quiz_stats_api:
+    dependency: "direct main"
+    description:
+      path: "packages/local_storage_quiz_stats_api"
+      relative: true
+    source: path
+    version: "0.1.0+1"
   local_storage_recipes_api:
     dependency: "direct main"
     description:
@@ -588,6 +595,20 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.2.0"
+  quiz_stats_api:
+    dependency: transitive
+    description:
+      path: "packages/quiz_stats_api"
+      relative: true
+    source: path
+    version: "0.1.0+1"
+  quiz_stats_repository:
+    dependency: "direct main"
+    description:
+      path: "packages/quiz_stats_repository"
+      relative: true
+    source: path
+    version: "0.1.0+1"
   recipes_api:
     dependency: transitive
     description:
