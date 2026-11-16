@@ -1201,5 +1201,52 @@
                 "example": "Nov 16, 2026"
             }
         }
+    },
+    "quizDeckViewStatsLabel": "View stats",
+    "@quizDeckViewStatsLabel": {
+        "description": "Link in the quiz deck sheet opening the quiz stats screen"
+    },
+    "recipeProblematicBadge": "Needs practice",
+    "@recipeProblematicBadge": {
+        "description": "Badge on a recipe list tile when the recipe was missed in one of its last few quiz answers"
+    },
+    "quizStatsTitle": "Quiz stats",
+    "@quizStatsTitle": {
+        "description": "Title of the screen summarizing the quiz stats of the active library"
+    },
+    "quizStatsAccuracy": "{accuracy} remembered overall",
+    "@quizStatsAccuracy": {
+        "description": "The share of every quiz answer in the active library that was remembered",
+        "placeholders": {
+            "accuracy": {
+                "type": "double",
+                "format": "percentPattern",
+                "description": "Lifetime remembered answers over lifetime answers, from 0 to 1",
+                "example": "0.75"
+            }
+        }
+    },
+    "quizStatsNoAttempts": "No quiz answers yet",
+    "@quizStatsNoAttempts": {
+        "description": "Shown in place of the accuracy when no recipe of the active library has been graded in a quiz"
+    },
+    "quizStatsNeverQuizzed": "{count, plural, =0{Every recipe has been quizzed} =1{1 recipe never quizzed} other{{count} recipes never quizzed}}",
+    "@quizStatsNeverQuizzed": {
+        "description": "How many recipes of the active library have never been graded in a quiz",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "description": "How many recipes have no quiz answer",
+                "example": "4"
+            }
+        }
+    },
+    "quizStatsProblematicTitle": "Needs practice",
+    "@quizStatsProblematicTitle": {
+        "description": "Heading above the recipes missed in one of their last few quiz answers, most troubled first"
+    },
+    "quizStatsNoProblematic": "No recipe was missed recently.",
+    "@quizStatsNoProblematic": {
+        "description": "Shown in place of the list of problematic recipes when there are none"
     }
 }

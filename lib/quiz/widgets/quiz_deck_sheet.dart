@@ -122,6 +122,20 @@ class _QuizDeckSheetState extends State<QuizDeckSheet> {
                     },
               child: Text(l10n.quizDeckStartLabel),
             ),
+            FButton(
+              variant: FButtonVariant.ghost,
+              onPress: () {
+                final navigator = Navigator.of(context);
+                final route = QuizStatsPage.route(
+                  bloc: context.read<RecipesBloc>(),
+                  statsBloc: context.read<QuizStatsBloc>(),
+                );
+                navigator
+                  ..pop()
+                  ..push(route);
+              },
+              child: Text(l10n.quizDeckViewStatsLabel),
+            ),
           ],
         ),
       ),

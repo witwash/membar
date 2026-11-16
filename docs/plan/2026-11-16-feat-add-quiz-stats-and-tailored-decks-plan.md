@@ -447,7 +447,7 @@ lib/quiz/
 
 ### Phase 4: Extras
 
-- **Status:** Not started
+- **Status:** Done
 - **Scope:** The problematic badge on list tiles, the stats screen, and the picker's link to
   it.
 - **Files touched:** `lib/recipes/widgets/recipe_tile.dart`, `lib/recipes/view/recipes_view.dart`, `lib/quiz_stats/view/quiz_stats_page.dart`, `lib/quiz_stats/quiz_stats.dart`, `lib/quiz/widgets/quiz_deck_sheet.dart`, `lib/l10n/arb/app_en.arb`, `test/recipes/**`, `test/quiz_stats/view/*`, `test/quiz/widgets/quiz_deck_sheet_test.dart`

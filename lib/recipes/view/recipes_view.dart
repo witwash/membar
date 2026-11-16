@@ -82,6 +82,7 @@ class _RecipeList extends StatelessWidget {
     final libraryRecipes = state.libraryRecipes;
     final tags = state.libraryTags;
     final visible = state.visibleRecipes;
+    final stats = context.watch<QuizStatsBloc>().state;
     final switchFailed =
         state.mutation == RecipesMutation.librarySelected &&
         state.mutationStatus == RecipesMutationStatus.failure;
@@ -143,6 +144,9 @@ class _RecipeList extends StatelessWidget {
                           final recipe = visible[index];
                           return RecipeTile(
                             recipe: recipe,
+                            problematic:
+                                stats.statsFor(recipe.id)?.isProblematic ??
+                                false,
                             onPress: () => Navigator.of(context).push(
                               RecipeDetailsPage.route(
                                 bloc: context.read<RecipesBloc>(),

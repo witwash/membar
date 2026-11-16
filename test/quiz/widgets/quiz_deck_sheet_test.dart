@@ -250,5 +250,27 @@ void main() {
       expect(find.text('Open'), findsOneWidget);
       expect(find.byType(QuizDeckSheet), findsNothing);
     });
+
+    testWidgets('closes the sheet and opens the stats screen, returning to '
+        'the screen it was opened from', (tester) async {
+      mockRecipes(recipes);
+      await openSheet(tester);
+
+      await tester.tap(find.text('View stats'));
+      await tester.pumpAndSettle();
+
+      final page = find.byType(QuizStatsPage);
+      expect(page, findsOneWidget);
+      expect(find.byType(QuizDeckSheet), findsNothing);
+      expect(ModalRoute.of(tester.element(page))?.settings.name, 'quiz-stats');
+      expect(tester.element(page).read<RecipesBloc>(), same(recipesBloc));
+      expect(tester.element(page).read<QuizStatsBloc>(), same(quizStatsBloc));
+
+      Navigator.of(tester.element(page)).pop();
+      await tester.pumpAndSettle();
+
+      expect(find.text('Open'), findsOneWidget);
+      expect(find.byType(QuizDeckSheet), findsNothing);
+    });
   });
 }

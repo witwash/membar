@@ -11,6 +11,7 @@ import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:membar/starter_catalog/starter_catalog.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 import 'package:starter_recipes_repository/starter_recipes_repository.dart';
 
@@ -130,6 +131,40 @@ void main() {
         tiles.map((tile) => tile.recipe.name),
         orderedEquals(['Daiquiri', 'Negroni']),
       );
+    });
+
+    testWidgets('flags only the problematic recipes', (tester) async {
+      when(() => quizStatsBloc.state).thenReturn(
+        QuizStatsState(
+          stats: {
+            negroni.id: RecipeStats(recipeId: negroni.id).recorded(
+              CardOutcome(
+                recipeId: negroni.id,
+                remembered: false,
+                answeredAt: DateTime(2026, 11, 16),
+              ),
+            ),
+          },
+        ),
+      );
+      mockState(
+        RecipesState(
+          status: RecipesStatus.success,
+          libraries: [cocktailsLibrary],
+          recipes: [negroni, daiquiri],
+          activeLibraryId: cocktailsLibrary.id,
+        ),
+      );
+      await pumpView(tester);
+
+      final problematic = {
+        for (final tile in tester.widgetList<RecipeTile>(
+          find.byType(RecipeTile),
+        ))
+          tile.recipe.name: tile.problematic,
+      };
+      expect(problematic, {'Daiquiri': false, 'Negroni': true});
+      expect(find.text('Needs practice'), findsOneWidget);
     });
 
     testWidgets('names the active library in the empty state', (tester) async {
@@ -469,6 +504,7 @@ void main() {
       Future<void> pumpWithCatalog(WidgetTester tester) => tester.pumpApp(
         const RecipesView(),
         recipesBloc: recipesBloc,
+        quizStatsBloc: quizStatsBloc,
         starterRecipesRepository: starterRecipesRepository,
       );
 
