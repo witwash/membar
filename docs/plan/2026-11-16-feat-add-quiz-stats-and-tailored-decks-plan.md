@@ -457,7 +457,7 @@ lib/quiz/
 
 ### Phase 5: Device check
 
-- **Status:** Not started
+- **Status:** Done
 - **Scope:** End-to-end manual verification on a device, plus any fixes it turns up.
 - **Files touched:** whatever the fixes need
 - **Acceptance criteria:** Every manual step passes.
