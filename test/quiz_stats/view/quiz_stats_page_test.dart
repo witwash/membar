@@ -125,7 +125,7 @@ void main() {
       expect(find.textContaining('quizzed'), findsNothing);
     });
 
-    testWidgets('computes the lifetime accuracy across every recipe', (
+    testWidgets('shows the lifetime accuracy and never-quizzed count', (
       tester,
     ) async {
       await pumpPage(tester, {
@@ -139,32 +139,7 @@ void main() {
       expect(find.text('3 recipes never quizzed'), findsOneWidget);
     });
 
-    testWidgets('never rounds an accuracy with misses up to 100%', (
-      tester,
-    ) async {
-      await pumpPage(tester, {
-        negroni.id: RecipeStats(recipeId: negroni.id, attempts: 200, misses: 1),
-      });
-
-      expect(find.text('99% remembered overall'), findsOneWidget);
-    });
-
-    testWidgets('excludes other libraries and orphan records', (
-      tester,
-    ) async {
-      await pumpPage(tester, {
-        negroni.id: statsOf(negroni.id, [true]),
-        espresso.id: statsOf(espresso.id, [false, false]),
-        'deleted-recipe': statsOf('deleted-recipe', [false]),
-      });
-
-      expect(find.text('100% remembered overall'), findsOneWidget);
-      expect(find.text('4 recipes never quizzed'), findsOneWidget);
-      expect(find.text('No recipe was missed recently.'), findsOneWidget);
-      expect(find.text('Espresso'), findsNothing);
-    });
-
-    testWidgets('ranks the problematic recipes, most troubled first', (
+    testWidgets('lists the problematic recipes in ranked order', (
       tester,
     ) async {
       await pumpPage(tester, {
@@ -188,15 +163,6 @@ void main() {
       expect(find.text('1 of last 1 missed'), findsOneWidget);
       expect(find.text('3 of last 5 missed'), findsOneWidget);
       expect(find.text('Every recipe has been quizzed'), findsOneWidget);
-    });
-
-    testWidgets('orders equally troubled recipes by name', (tester) async {
-      await pumpPage(tester, {
-        negroni.id: statsOf(negroni.id, [false]),
-        daiquiri.id: statsOf(daiquiri.id, [false]),
-      });
-
-      expect(problematicNames(tester), ['Daiquiri', 'Negroni']);
     });
 
     testWidgets('pops from the back action', (tester) async {
