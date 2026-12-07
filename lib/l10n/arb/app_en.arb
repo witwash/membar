@@ -1162,6 +1162,10 @@
     "@recipeStatsAnswerMissed": {
         "description": "One missed answer, as read inside recipeStatsRecentSemantics"
     },
+    "recipeStatsAnswerSeparator": ", ",
+    "@recipeStatsAnswerSeparator": {
+        "description": "Punctuation between two answers read inside recipeStatsRecentSemantics, including any spacing"
+    },
     "recipeStatsRecentMisses": "{misses} of last {count} missed",
     "@recipeStatsRecentMisses": {
         "description": "How many of a recipe's recent quiz answers were misses",

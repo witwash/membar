@@ -49,7 +49,7 @@ class RecipeStatsSection extends StatelessWidget {
                       l10n.recipeStatsAnswerRemembered
                     else
                       l10n.recipeStatsAnswerMissed,
-                ].join(', '),
+                ].join(l10n.recipeStatsAnswerSeparator),
               ),
               child: Row(
                 spacing: AppSpacing.spacing50,
