@@ -255,6 +255,32 @@ void main() {
       semantics.dispose();
     });
 
+    // r0 was missed and r1 remembered, so each mode starts a different deck
+    // from the same library.
+    for (final (label, deck) in [
+      ('All', recipes),
+      ('Problematic', [recipes[0]]),
+      ('Newest', recipes.sublist(2)),
+      ('Never quizzed', recipes.sublist(2)),
+    ]) {
+      testWidgets('Start in $label quizzes its deck', (tester) async {
+        mockRecipes(recipes);
+        await openSheet(
+          tester,
+          quizStatsRepository: _MockQuizStatsRepository(),
+        );
+
+        await pickMode(tester, label);
+        await tester.tap(startButton);
+        await tester.pumpAndSettle();
+
+        expect(
+          tester.element(find.byType(QuizView)).read<QuizBloc>().state.deck,
+          unorderedEquals(deck),
+        );
+      });
+    }
+
     testWidgets('closes the sheet and quizzes the chosen deck, returning to '
         'the screen it was opened from', (tester) async {
       mockRecipes(recipes);
