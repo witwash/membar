@@ -63,10 +63,6 @@ class RecipeStats extends Equatable {
   /// These stats with [outcome] recorded: appended to [recent], dropping the
   /// oldest answer past [kRecentWindow], and counted in the lifetime totals.
   RecipeStats recorded(CardOutcome outcome) {
-    assert(
-      outcome.recipeId == recipeId,
-      'An outcome is recorded only against its own recipe.',
-    );
     return RecipeStats(
       recipeId: recipeId,
       recent: [

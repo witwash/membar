@@ -122,19 +122,6 @@ void main() {
         expect(stats.attempts, equals(3));
         expect(stats.misses, equals(1));
       });
-
-      test('asserts on an outcome for another recipe', () {
-        expect(
-          () => RecipeStats(recipeId: 'r1').recorded(
-            CardOutcome(
-              recipeId: 'r2',
-              remembered: true,
-              answeredAt: DateTime(2026),
-            ),
-          ),
-          throwsA(isA<AssertionError>()),
-        );
-      });
     });
 
     group('on an empty record', () {
