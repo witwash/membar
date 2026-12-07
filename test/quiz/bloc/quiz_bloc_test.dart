@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:membar/quiz/quiz.dart';
 import 'package:mocktail/mocktail.dart';
@@ -9,6 +10,18 @@ import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 
 class _MockQuizStatsRepository extends Mock implements QuizStatsRepository {}
+
+/// Collects the errors every bloc reports, so a test can tell an error
+/// reported after close from one that was lost.
+class _ErrorRecordingObserver extends BlocObserver {
+  final errors = <Object>[];
+
+  @override
+  void onError(BlocBase<dynamic> bloc, Object error, StackTrace stackTrace) {
+    errors.add(error);
+    super.onError(bloc, error, stackTrace);
+  }
+}
 
 void main() {
   group('QuizBloc', () {
@@ -300,8 +313,13 @@ void main() {
       );
 
       test(
-        'closing while a save is in flight neither throws nor emits',
+        'closing while a save is in flight reports its failure, emitting '
+        'nothing',
         () async {
+          final observer = _ErrorRecordingObserver();
+          final previous = Bloc.observer;
+          Bloc.observer = observer;
+          addTearDown(() => Bloc.observer = previous);
           final save = Completer<void>();
           when(
             () => quizStatsRepository.record(any()),
@@ -318,6 +336,7 @@ void main() {
           await pumpEventQueue();
 
           expect(states, isEmpty);
+          expect(observer.errors, [isA<QuizStatsPersistenceException>()]);
           await subscription.cancel();
         },
       );
