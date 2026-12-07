@@ -9,7 +9,7 @@ enum QuizDeckMode {
   /// The recipes whose recent answers include a miss.
   problematic,
 
-  /// The [kNewestDeckSize] most recently created recipes.
+  /// The ten most recently created recipes.
   newest,
 
   /// The recipes that have never been graded.
@@ -17,7 +17,7 @@ enum QuizDeckMode {
 }
 
 /// How many recipes [QuizDeckMode.newest] keeps.
-const kNewestDeckSize = 10;
+const _kNewestDeckSize = 10;
 
 /// The recipes of [libraryRecipes] a quiz in [mode] covers, narrowed first to
 /// those carrying [tag] when one is given.
@@ -52,8 +52,8 @@ List<Recipe> quizDeck({
           .where((recipe) => stats[recipe.id]?.isProblematic ?? false)
           .toList(),
     QuizDeckMode.newest =>
-      tagged.length > kNewestDeckSize
-          ? tagged.sublist(tagged.length - kNewestDeckSize)
+      tagged.length > _kNewestDeckSize
+          ? tagged.sublist(tagged.length - _kNewestDeckSize)
           : tagged,
     QuizDeckMode.neverQuizzed =>
       tagged.where((recipe) => !stats.containsKey(recipe.id)).toList(),

@@ -56,7 +56,7 @@ void main() {
 
       test('Newest keeps the last ten recipes', () {
         expect(deck(QuizDeckMode.newest), recipes.sublist(2));
-        expect(deck(QuizDeckMode.newest), hasLength(kNewestDeckSize));
+        expect(deck(QuizDeckMode.newest), hasLength(10));
       });
 
       test('Never quizzed keeps the recipes with no record', () {
