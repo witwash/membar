@@ -81,15 +81,12 @@ void main() {
       await tester.pumpApp(
         Builder(
           builder: (context) => FButton(
-            onPress: () => showQuizDeckSheet(
-              context,
-              bloc: recipesBloc,
-              statsBloc: quizStatsBloc,
-            ),
+            onPress: () => showQuizDeckSheet(context, bloc: recipesBloc),
             child: const Text('Open'),
           ),
         ),
         quizStatsRepository: quizStatsRepository,
+        quizStatsBloc: quizStatsBloc,
       );
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();

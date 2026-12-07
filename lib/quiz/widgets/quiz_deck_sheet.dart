@@ -9,22 +9,18 @@ import 'package:membar/ui/ui.dart';
 
 /// Opens the [QuizDeckSheet], completing once it closes.
 ///
-/// The sheet's route sits above the providers, so [bloc] and [statsBloc] are
-/// re-provided here.
+/// The sheet's route sits above the provider `RecipesPage` created, so [bloc]
+/// is re-provided here.
 Future<void> showQuizDeckSheet(
   BuildContext context, {
   required RecipesBloc bloc,
-  required QuizStatsBloc statsBloc,
 }) {
   return showFSheet<void>(
     context: context,
     side: FLayout.btt,
     mainAxisMaxRatio: null,
-    builder: (_) => MultiBlocProvider(
-      providers: [
-        BlocProvider.value(value: bloc),
-        BlocProvider.value(value: statsBloc),
-      ],
+    builder: (_) => BlocProvider.value(
+      value: bloc,
       child: const QuizDeckSheet(),
     ),
   );
@@ -130,7 +126,6 @@ class _QuizDeckSheetState extends State<QuizDeckSheet> {
                 final navigator = Navigator.of(context);
                 final route = QuizStatsPage.route(
                   bloc: context.read<RecipesBloc>(),
-                  statsBloc: context.read<QuizStatsBloc>(),
                 );
                 navigator
                   ..pop()

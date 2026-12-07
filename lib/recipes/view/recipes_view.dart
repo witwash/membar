@@ -183,7 +183,6 @@ class _RecipeListTile extends StatelessWidget {
       onPress: () => Navigator.of(context).push(
         RecipeDetailsPage.route(
           bloc: context.read<RecipesBloc>(),
-          statsBloc: context.read<QuizStatsBloc>(),
           recipe: recipe,
           library: library,
         ),
@@ -203,7 +202,6 @@ class _QuizButton extends StatelessWidget {
       onPress: () => showQuizDeckSheet(
         context,
         bloc: context.read<RecipesBloc>(),
-        statsBloc: context.read<QuizStatsBloc>(),
       ),
       child: Text(context.l10n.quizStartLabel),
     );

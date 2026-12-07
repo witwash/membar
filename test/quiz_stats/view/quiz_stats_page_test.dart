@@ -171,11 +171,12 @@ void main() {
         Builder(
           builder: (context) => FButton(
             onPress: () => Navigator.of(context).push(
-              QuizStatsPage.route(bloc: recipesBloc, statsBloc: quizStatsBloc),
+              QuizStatsPage.route(bloc: recipesBloc),
             ),
             child: const Text('Open'),
           ),
         ),
+        quizStatsBloc: quizStatsBloc,
       );
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();

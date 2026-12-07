@@ -83,7 +83,6 @@ void main() {
             onPress: () => Navigator.of(context).push(
               RecipeDetailsPage.route(
                 bloc: recipesBloc,
-                statsBloc: quizStatsBloc,
                 recipe: negroni,
                 library: cocktailsLibrary,
               ),
@@ -471,16 +470,17 @@ void main() {
       expect(find.text('Not quizzed yet'), findsNothing);
     });
 
-    testWidgets('route re-provides both blocs to the pushed page', (
+    testWidgets('route re-provides the recipes bloc to the pushed page', (
       tester,
     ) async {
+      // The stats bloc sits above the navigator, as `App` places it, so the
+      // pushed page reaches it without the route re-providing it.
       await tester.pumpApp(
         Builder(
           builder: (context) => FButton(
             onPress: () => Navigator.of(context).push(
               RecipeDetailsPage.route(
                 bloc: recipesBloc,
-                statsBloc: quizStatsBloc,
                 recipe: negroni,
                 library: cocktailsLibrary,
               ),
@@ -488,6 +488,7 @@ void main() {
             child: const Text('Open'),
           ),
         ),
+        quizStatsBloc: quizStatsBloc,
       );
 
       await tester.tap(find.text('Open'));

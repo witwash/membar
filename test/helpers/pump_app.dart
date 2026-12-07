@@ -22,9 +22,6 @@ extension PumpApp on WidgetTester {
     QuizStatsBloc? quizStatsBloc,
   }) {
     var home = widget;
-    if (quizStatsBloc != null) {
-      home = BlocProvider.value(value: quizStatsBloc, child: home);
-    }
     if (recipesBloc != null) {
       home = BlocProvider.value(value: recipesBloc, child: home);
     }
@@ -42,6 +39,9 @@ extension PumpApp on WidgetTester {
       home: home,
     );
     // Above the navigator, as in `App`, so a pushed route can read them too.
+    if (quizStatsBloc != null) {
+      app = BlocProvider.value(value: quizStatsBloc, child: app);
+    }
     if (recipesRepository != null) {
       app = RepositoryProvider.value(value: recipesRepository, child: app);
     }

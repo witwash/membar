@@ -15,22 +15,16 @@ class QuizStatsPage extends StatelessWidget {
   /// Creates a [QuizStatsPage].
   const QuizStatsPage({super.key});
 
-  /// The route that pushes this page, re-providing [bloc] and [statsBloc].
+  /// The route that pushes this page, re-providing [bloc].
   ///
-  /// The pushed route sits above the providers `RecipesPage` created, so
-  /// without re-providing them here the page would throw
+  /// The pushed route sits above the provider `RecipesPage` created, so
+  /// without re-providing it here the page would throw
   /// `ProviderNotFoundException`.
-  static Route<void> route({
-    required RecipesBloc bloc,
-    required QuizStatsBloc statsBloc,
-  }) {
+  static Route<void> route({required RecipesBloc bloc}) {
     return MaterialPageRoute<void>(
       settings: const RouteSettings(name: 'quiz-stats'),
-      builder: (_) => MultiBlocProvider(
-        providers: [
-          BlocProvider.value(value: bloc),
-          BlocProvider.value(value: statsBloc),
-        ],
+      builder: (_) => BlocProvider.value(
+        value: bloc,
         child: const QuizStatsPage(),
       ),
     );

@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/app/app.dart';
 import 'package:membar/logging/logging.dart';
+import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:quiz_stats_repository/quiz_stats_repository.dart';
@@ -67,6 +68,22 @@ void main() {
         same(starterRecipesRepository),
       );
       expect(context.read<QuizStatsRepository>(), same(quizStatsRepository));
+    });
+
+    testWidgets('provides a stats bloc subscribed to the repository', (
+      tester,
+    ) async {
+      final stats = {
+        'recipe-negroni': RecipeStats(recipeId: 'recipe-negroni', attempts: 1),
+      };
+      when(quizStatsRepository.watch).thenAnswer((_) => Stream.value(stats));
+
+      await tester.pumpWidget(buildApp());
+      await tester.pump();
+
+      final context = tester.element(find.byType(RecipesPage));
+      verify(quizStatsRepository.watch).called(1);
+      expect(context.read<QuizStatsBloc>().state.stats, stats);
     });
 
     testWidgets("boots to the active library's recipe list", (tester) async {
