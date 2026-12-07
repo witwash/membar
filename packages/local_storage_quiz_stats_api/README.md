@@ -10,9 +10,11 @@ rewritten in full on every `record`, and published through a
 `BehaviorSubject` keyed by recipe id. Writes are serialized, so two grades
 recorded back to back cannot drop each other.
 
-The store has no schema version. A missing blob starts empty; a blob that
-cannot be read also starts empty, and is reported through the injected
-`onRecoveryError`.
+The store has no schema version. A missing blob starts empty. A blob that
+cannot be read starts empty, and a record inside it that cannot be read is
+skipped; either is reported through the injected `onRecoveryError`. The
+unreadable blob is copied to a backup key before the next `record` rewrites
+it.
 
 Everything above the data layer depends on `quiz_stats_api`, never on this
 package. Only the app's flavor entrypoints construct it.

@@ -282,6 +282,89 @@ void main() {
       });
     });
 
+    group('an unreadable blob', () {
+      const backupKey = LocalStorageQuizStatsApi.kUnreadableStatsKey;
+
+      test('is copied aside before the first record rewrites it', () async {
+        await setUpPrefs({LocalStorageQuizStatsApi.kStatsKey: 'not json'});
+        final api = buildApi();
+
+        await api.record(outcome('r1'));
+
+        expect(plugin.getString(backupKey), 'not json');
+        expect(
+          plugin.getString(LocalStorageQuizStatsApi.kStatsKey),
+          contains('r1'),
+        );
+      });
+
+      test('is copied aside when only some records were skipped', () async {
+        final blob = jsonEncode([
+          RecipeStats(recipeId: 'r1').recorded(outcome('r1')).toJson(),
+          'not a record',
+        ]);
+        await setUpPrefs({LocalStorageQuizStatsApi.kStatsKey: blob});
+        final api = buildApi();
+
+        await api.record(outcome('r2'));
+
+        expect(plugin.getString(backupKey), blob);
+      });
+
+      test('of another type is copied aside as text', () async {
+        await setUpPrefs({LocalStorageQuizStatsApi.kStatsKey: 42});
+        final api = buildApi();
+
+        await api.record(outcome('r1'));
+
+        expect(plugin.getString(backupKey), '42');
+      });
+
+      test('is copied aside only once', () async {
+        await setUpPrefs({LocalStorageQuizStatsApi.kStatsKey: 'not json'});
+        final api = buildApi();
+        await api.record(outcome('r1'));
+        await plugin.setString(backupKey, 'kept by hand');
+
+        await api.record(outcome('r2'));
+
+        expect(plugin.getString(backupKey), 'kept by hand');
+      });
+
+      test('fails the record when it cannot be copied aside', () async {
+        await setUpPrefs({LocalStorageQuizStatsApi.kStatsKey: 'not json'});
+        final api = buildApi();
+        SharedPreferencesStorePlatform.instance = _FailingStore();
+
+        await expectLater(
+          () => api.record(outcome('r1')),
+          throwsA(
+            isA<QuizStatsPersistenceException>().having(
+              (error) => error.message,
+              'message',
+              contains(backupKey),
+            ),
+          ),
+        );
+        expect(
+          plugin.getString(LocalStorageQuizStatsApi.kStatsKey),
+          'not json',
+        );
+        expect(await api.watch().first, isEmpty);
+      });
+    });
+
+    test('a readable store records without a backup', () async {
+      final api = buildApi();
+
+      await api.record(outcome('r1'));
+
+      expect(
+        plugin.getString(LocalStorageQuizStatsApi.kUnreadableStatsKey),
+        isNull,
+      );
+    });
+
     test('close lets a pending record finish first', () async {
       final api = buildApi();
 
