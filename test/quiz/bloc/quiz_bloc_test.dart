@@ -263,8 +263,8 @@ void main() {
 
       blocTest<QuizBloc, QuizState>(
         'reports a failed save as an error and keeps advancing',
-        setUp: () => when(() => quizStatsRepository.record(any())).thenThrow(
-          const QuizStatsPersistenceException('disk full'),
+        setUp: () => when(() => quizStatsRepository.record(any())).thenAnswer(
+          (_) async => throw const QuizStatsPersistenceException('disk full'),
         ),
         build: buildBloc,
         seed: () => QuizState(deck: recipes, flipped: true),

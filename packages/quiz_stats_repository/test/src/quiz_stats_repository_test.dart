@@ -51,13 +51,13 @@ void main() {
         verify(() => api.record(outcome)).called(1);
       });
 
-      test('passes a QuizStatsPersistenceException through', () {
-        when(
-          () => api.record(any()),
-        ).thenThrow(const QuizStatsPersistenceException('disk full'));
+      test('passes a QuizStatsPersistenceException through', () async {
+        when(() => api.record(any())).thenAnswer(
+          (_) async => throw const QuizStatsPersistenceException('disk full'),
+        );
 
-        expect(
-          () => repository.record(outcome),
+        await expectLater(
+          repository.record(outcome),
           throwsA(isA<QuizStatsPersistenceException>()),
         );
       });
