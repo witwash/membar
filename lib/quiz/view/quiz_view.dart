@@ -55,7 +55,11 @@ class QuizView extends StatelessWidget {
     final leave = await showConfirmDialog(
       context: context,
       title: l10n.quizLeaveTitle,
-      description: l10n.quizLeaveDescription,
+      // Only first-pass grades are recorded, so a retry pass must not claim
+      // its answers are saved.
+      description: context.read<QuizBloc>().state.passStart == 0
+          ? l10n.quizLeaveDescription
+          : l10n.quizLeaveRetryDescription,
       confirmLabel: l10n.quizLeaveConfirm,
       cancelLabel: l10n.quizKeepGoingLabel,
     );

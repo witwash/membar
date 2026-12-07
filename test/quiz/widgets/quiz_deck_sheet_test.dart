@@ -154,9 +154,29 @@ void main() {
 
       expect(countIn(tester, 'Problematic'), 'No recipes');
 
-      await pickTag(tester, 'Any tag');
+      await tester.tap(find.bySemanticsLabel('Clear'));
+      await tester.pumpAndSettle();
 
       expect(countIn(tester, 'All'), '12 recipes');
+    });
+
+    testWidgets('offers a tag spelled like the hint as a plain tag', (
+      tester,
+    ) async {
+      mockRecipes([
+        ...recipes,
+        Recipe(
+          id: 'r-any',
+          libraryId: cocktailsLibrary.id,
+          name: 'Odd one',
+          tags: const ['Any tag'],
+        ),
+      ]);
+      await openSheet(tester);
+
+      await pickTag(tester, 'Any tag');
+
+      expect(countIn(tester, 'All'), '1 recipe');
     });
 
     testWidgets('opens on All with an enabled Start', (tester) async {

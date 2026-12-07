@@ -18,7 +18,7 @@ class RecentAnswer extends Equatable {
   /// Whether the user said they remembered the recipe.
   final bool remembered;
 
-  /// When the user graded the card.
+  /// When the user graded the card, in UTC.
   final DateTime answeredAt;
 
   /// Converts this [RecentAnswer] into a JSON [Map].

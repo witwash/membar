@@ -185,6 +185,41 @@ void main() {
       );
 
       blocTest<QuizBloc, QuizState>(
+        'records each first-pass grade once, in order',
+        build: buildBloc,
+        seed: () => QuizState(deck: recipes, flipped: true),
+        act: (bloc) => bloc
+          ..add(const QuizCardGraded(remembered: false))
+          ..add(const QuizCardFlipped())
+          ..add(const QuizCardGraded(remembered: true))
+          ..add(const QuizCardFlipped())
+          ..add(const QuizCardGraded(remembered: false)),
+        verify: (_) => verifyInOrder([
+          () => quizStatsRepository.record(outcome(negroni, remembered: false)),
+          () => quizStatsRepository.record(outcome(daiquiri, remembered: true)),
+          () => quizStatsRepository.record(outcome(martini, remembered: false)),
+        ]),
+      );
+
+      blocTest<QuizBloc, QuizState>(
+        'lets an error other than a failed save propagate',
+        setUp: () => when(
+          () => quizStatsRepository.record(any()),
+        ).thenAnswer((_) async => throw StateError('unexpected')),
+        build: buildBloc,
+        seed: () => QuizState(deck: recipes, flipped: true),
+        act: (bloc) => bloc.add(const QuizCardGraded(remembered: true)),
+        expect: () => [
+          QuizState(
+            deck: recipes,
+            index: 1,
+            outcomes: [outcome(negroni, remembered: true)],
+          ),
+        ],
+        errors: () => [isA<StateError>()],
+      );
+
+      blocTest<QuizBloc, QuizState>(
         'never records a retry-pass grade',
         build: buildBloc,
         seed: () => QuizState(

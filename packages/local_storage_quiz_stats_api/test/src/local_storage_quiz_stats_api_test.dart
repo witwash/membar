@@ -114,6 +114,41 @@ void main() {
         expect(reported.single, contains('could not be read'));
       });
 
+      test('recovers from JSON that is not a list as empty', () async {
+        await setUpPrefs({LocalStorageQuizStatsApi.kStatsKey: '{"r1": 1}'});
+
+        final api = buildApi();
+
+        expect(await api.watch().first, isEmpty);
+        expect(reported.single, contains('could not be read'));
+      });
+
+      test('recovers from a value of another type as empty', () async {
+        await setUpPrefs({LocalStorageQuizStatsApi.kStatsKey: 42});
+
+        final api = buildApi();
+
+        expect(await api.watch().first, isEmpty);
+        expect(reported.single, contains('could not be read'));
+      });
+
+      test('skips only an unreadable record, keeping the rest', () async {
+        final negroni = RecipeStats(recipeId: 'r1').recorded(outcome('r1'));
+        await setUpPrefs({
+          LocalStorageQuizStatsApi.kStatsKey: jsonEncode([
+            negroni.toJson(),
+            {'attempts': 'many'},
+            'not a record',
+          ]),
+        });
+
+        final api = buildApi();
+
+        expect(await api.watch().first, equals({'r1': negroni}));
+        expect(reported, hasLength(2));
+        expect(reported, everyElement(contains('skipping it')));
+      });
+
       test('reports a corrupt blob through debugPrint by default', () async {
         await setUpPrefs({LocalStorageQuizStatsApi.kStatsKey: 'not json'});
         final printed = <String?>[];
@@ -245,6 +280,35 @@ void main() {
 
         expect((await api.watch().first)['r1']!.attempts, equals(1));
       });
+    });
+
+    test('close lets a pending record finish first', () async {
+      final api = buildApi();
+
+      final recording = api.record(outcome('r1'));
+      await api.close();
+
+      await expectLater(recording, completes);
+      // The subject replays only its latest value, so seeing the record here
+      // means it was published before the stream closed.
+      await expectLater(
+        api.watch(),
+        emitsInOrder(<Object>[
+          {'r1': RecipeStats(recipeId: 'r1').recorded(outcome('r1'))},
+          emitsDone,
+        ]),
+      );
+    });
+
+    test('close lets a record queued while it waits finish too', () async {
+      final api = buildApi();
+
+      final first = api.record(outcome('r1'));
+      final closing = api.close();
+      final second = api.record(outcome('r2'));
+
+      await expectLater(Future.wait([first, closing, second]), completes);
+      expect(await api.watch().last, hasLength(2));
     });
 
     test('close ends the stream', () async {

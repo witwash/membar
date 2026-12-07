@@ -82,7 +82,6 @@ class _RecipeList extends StatelessWidget {
     final libraryRecipes = state.libraryRecipes;
     final tags = state.libraryTags;
     final visible = state.visibleRecipes;
-    final stats = context.watch<QuizStatsBloc>().state;
     final switchFailed =
         state.mutation == RecipesMutation.librarySelected &&
         state.mutationStatus == RecipesMutationStatus.failure;
@@ -141,20 +140,9 @@ class _RecipeList extends StatelessWidget {
                     : FTileGroup.builder(
                         count: visible.length,
                         tileBuilder: (context, index) {
-                          final recipe = visible[index];
-                          return RecipeTile(
-                            recipe: recipe,
-                            problematic:
-                                stats.statsFor(recipe.id)?.isProblematic ??
-                                false,
-                            onPress: () => Navigator.of(context).push(
-                              RecipeDetailsPage.route(
-                                bloc: context.read<RecipesBloc>(),
-                                statsBloc: context.read<QuizStatsBloc>(),
-                                recipe: recipe,
-                                library: library,
-                              ),
-                            ),
+                          return _RecipeListTile(
+                            recipe: visible[index],
+                            library: library,
                           );
                         },
                       ),
@@ -171,6 +159,34 @@ class _RecipeList extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// A [RecipeTile] that selects only its own recipe's problematic flag, so a
+/// graded card rebuilds the tiles it changes rather than the whole list.
+class _RecipeListTile extends StatelessWidget {
+  const _RecipeListTile({required this.recipe, required this.library});
+
+  final Recipe recipe;
+  final Library library;
+
+  @override
+  Widget build(BuildContext context) {
+    final problematic = context.select<QuizStatsBloc, bool>(
+      (bloc) => bloc.state.statsFor(recipe.id)?.isProblematic ?? false,
+    );
+    return RecipeTile(
+      recipe: recipe,
+      problematic: problematic,
+      onPress: () => Navigator.of(context).push(
+        RecipeDetailsPage.route(
+          bloc: context.read<RecipesBloc>(),
+          statsBloc: context.read<QuizStatsBloc>(),
+          recipe: recipe,
+          library: library,
+        ),
+      ),
     );
   }
 }

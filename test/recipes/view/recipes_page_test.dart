@@ -79,7 +79,7 @@ void main() {
       final context = tester.element(find.byType(RecipesView));
       verify(quizStatsRepository.watch).called(1);
       expect(context.read<QuizStatsBloc>().state.stats, stats);
-      expect(context.read<RecipesBloc>(), isA<RecipesBloc>());
+      expect(() => context.read<RecipesBloc>(), returnsNormally);
     });
   });
 }

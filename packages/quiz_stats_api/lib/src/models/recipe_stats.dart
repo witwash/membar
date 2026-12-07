@@ -14,16 +14,19 @@ part 'recipe_stats.g.dart';
 @JsonSerializable()
 class RecipeStats extends Equatable {
   /// {@macro recipe_stats}
+  ///
+  /// Only the last [kRecentWindow] of [recent] are kept. Trimming rather than
+  /// asserting lets a record stored under a larger window still load.
   RecipeStats({
     required this.recipeId,
     List<RecentAnswer> recent = const [],
     this.attempts = 0,
     this.misses = 0,
-  }) : assert(
-         recent.length <= kRecentWindow,
-         'At most $kRecentWindow recent answers are kept.',
-       ),
-       recent = List.unmodifiable(recent);
+  }) : recent = List.unmodifiable(
+         recent.length > kRecentWindow
+             ? recent.sublist(recent.length - kRecentWindow)
+             : recent,
+       );
 
   /// Converts a JSON [Map] into a [RecipeStats].
   factory RecipeStats.fromJson(Map<String, dynamic> json) =>
@@ -54,7 +57,7 @@ class RecipeStats extends Equatable {
   /// Whether any of the [recent] answers was a miss.
   bool get isProblematic => recentMisses > 0;
 
-  /// When the recipe was last quizzed, or null when it never was.
+  /// When the recipe was last quizzed, in UTC, or null when it never was.
   DateTime? get lastQuizzedAt => recent.lastOrNull?.answeredAt;
 
   /// These stats with [outcome] recorded: appended to [recent], dropping the
@@ -64,18 +67,17 @@ class RecipeStats extends Equatable {
       outcome.recipeId == recipeId,
       'An outcome is recorded only against its own recipe.',
     );
-    final answers = [
-      ...recent,
-      RecentAnswer(
-        remembered: outcome.remembered,
-        answeredAt: outcome.answeredAt,
-      ),
-    ];
     return RecipeStats(
       recipeId: recipeId,
-      recent: answers.length > kRecentWindow
-          ? answers.sublist(answers.length - kRecentWindow)
-          : answers,
+      recent: [
+        ...recent,
+        RecentAnswer(
+          remembered: outcome.remembered,
+          // Stored without an offset, a local time would be read back in
+          // whatever zone the device is in later.
+          answeredAt: outcome.answeredAt.toUtc(),
+        ),
+      ],
       attempts: attempts + 1,
       misses: misses + (outcome.remembered ? 0 : 1),
     );

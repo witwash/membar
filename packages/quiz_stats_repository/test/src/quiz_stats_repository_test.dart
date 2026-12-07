@@ -27,11 +27,11 @@ void main() {
     });
 
     group('watch', () {
-      test('returns the api stream', () {
+      test('returns the api stream', () async {
         final stats = {'r1': RecipeStats(recipeId: 'r1')};
         when(() => api.watch()).thenAnswer((_) => Stream.value(stats));
 
-        expect(repository.watch(), emitsInOrder([stats, emitsDone]));
+        await expectLater(repository.watch(), emitsInOrder([stats, emitsDone]));
         verify(() => api.watch()).called(1);
       });
     });

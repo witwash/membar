@@ -385,6 +385,30 @@ void main() {
         expect(find.byType(QuizView), findsNothing);
       });
 
+      testWidgets('asks after a retry grade without claiming it is saved', (
+        tester,
+      ) async {
+        await openView(
+          tester,
+          QuizState(
+            deck: [daiquiri, martini],
+            index: 1,
+            outcomes: [...finished.outcomes, outcome(daiquiri)],
+            passStart: 3,
+          ),
+        );
+
+        await pressBack(tester);
+
+        expect(find.text('Leave the quiz?'), findsOneWidget);
+        expect(
+          find.text(
+            "Retry answers aren't saved. The rest of this pass is skipped.",
+          ),
+          findsOneWidget,
+        );
+      });
+
       testWidgets('pops without asking in a retry pass with nothing graded', (
         tester,
       ) async {

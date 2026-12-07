@@ -1076,6 +1076,10 @@
     "@quizLeaveDescription": {
         "description": "Body of the dialog shown when leaving a quiz pass that has graded cards"
     },
+    "quizLeaveRetryDescription": "Retry answers aren't saved. The rest of this pass is skipped.",
+    "@quizLeaveRetryDescription": {
+        "description": "Body of the dialog shown when leaving a retry pass that has graded cards; only first-pass answers count toward quiz stats"
+    },
     "quizLeaveConfirm": "Leave",
     "@quizLeaveConfirm": {
         "description": "Label of the button confirming leaving the quiz"
@@ -1125,7 +1129,7 @@
     },
     "quizDeckAnyTag": "Any tag",
     "@quizDeckAnyTag": {
-        "description": "Option of the quiz deck tag selector that leaves the deck unnarrowed"
+        "description": "Hint of the quiz deck tag selector while no tag narrows the deck"
     },
     "quizDeckStartLabel": "Start",
     "@quizDeckStartLabel": {

@@ -31,6 +31,12 @@ class QuizStatsBloc extends Bloc<QuizStatsEvent, QuizStatsState> {
     return emit.forEach<Map<String, RecipeStats>>(
       _quizStatsRepository.watch(),
       onData: (stats) => QuizStatsState(stats: stats),
+      // Handling the error keeps the subscription alive, so the stats stay on
+      // the last good snapshot and pick up the next one, rather than freezing.
+      onError: (error, stackTrace) {
+        addError(error, stackTrace);
+        return state;
+      },
     );
   }
 }

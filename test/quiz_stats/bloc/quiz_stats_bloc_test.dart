@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:membar/quiz_stats/quiz_stats.dart';
@@ -40,6 +42,50 @@ void main() {
           ),
         ],
         verify: (_) => verify(quizStatsRepository.watch).called(1),
+      );
+
+      blocTest<QuizStatsBloc, QuizStatsState>(
+        'reports a stream error and keeps listening',
+        setUp: () => when(quizStatsRepository.watch).thenAnswer(
+          (_) =>
+              (StreamController<Map<String, RecipeStats>>()
+                    ..add({negroni.recipeId: negroni})
+                    ..addError(StateError('broken'))
+                    ..add({daiquiri.recipeId: daiquiri})
+                    ..close())
+                  .stream,
+        ),
+        build: buildBloc,
+        act: (bloc) => bloc.add(const QuizStatsSubscriptionRequested()),
+        expect: () => [
+          QuizStatsState(stats: {negroni.recipeId: negroni}),
+          QuizStatsState(stats: {daiquiri.recipeId: daiquiri}),
+        ],
+        errors: () => [isA<StateError>()],
+      );
+
+      final first = StreamController<Map<String, RecipeStats>>();
+      final second = StreamController<Map<String, RecipeStats>>();
+      blocTest<QuizStatsBloc, QuizStatsState>(
+        'a repeated request drops the earlier subscription',
+        setUp: () {
+          final streams = [first.stream, second.stream];
+          when(
+            quizStatsRepository.watch,
+          ).thenAnswer((_) => streams.removeAt(0));
+        },
+        build: buildBloc,
+        act: (bloc) async {
+          bloc
+            ..add(const QuizStatsSubscriptionRequested())
+            ..add(const QuizStatsSubscriptionRequested());
+          await pumpEventQueue();
+          first.add({negroni.recipeId: negroni});
+          second.add({daiquiri.recipeId: daiquiri});
+        },
+        expect: () => [
+          QuizStatsState(stats: {daiquiri.recipeId: daiquiri}),
+        ],
       );
     });
   });

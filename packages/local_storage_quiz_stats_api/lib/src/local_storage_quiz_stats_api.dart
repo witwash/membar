@@ -57,8 +57,18 @@ class LocalStorageQuizStatsApi extends QuizStatsApi {
     _subject.add(Map.unmodifiable(stats));
   });
 
+  /// Waits for queued [record]s first, including ones queued while waiting:
+  /// one finishing after the subject closed would throw on publishing its
+  /// result.
   @override
-  Future<void> close() => _subject.close();
+  Future<void> close() async {
+    Future<void> drained;
+    do {
+      drained = _queue;
+      await drained;
+    } while (!identical(drained, _queue));
+    await _subject.close();
+  }
 
   /// Runs [mutation] after every mutation already queued. Failures reach the
   /// caller without stalling the queue behind them.
@@ -68,18 +78,17 @@ class LocalStorageQuizStatsApi extends QuizStatsApi {
     return result;
   }
 
-  /// Reads the stored stats, recovering as empty rather than throwing. Nothing
-  /// is rewritten: the next [record] replaces the unreadable blob.
+  /// Reads the stored stats, recovering rather than throwing. Each record is
+  /// decoded on its own, so one unreadable record costs only itself: dropping
+  /// the whole map would let the next [record] overwrite every recipe's
+  /// history. Nothing is rewritten until then.
   Map<String, RecipeStats> _restore() {
-    final stored = _plugin.getString(kStatsKey);
-    if (stored == null) return const {};
-
+    final List<dynamic> entries;
     try {
-      final records = [
-        for (final entry in jsonDecode(stored) as List<dynamic>)
-          RecipeStats.fromJson(entry as Map<String, dynamic>),
-      ];
-      return {for (final stats in records) stats.recipeId: stats};
+      // getString throws too, when the key holds another type.
+      final stored = _plugin.getString(kStatsKey);
+      if (stored == null) return const {};
+      entries = jsonDecode(stored) as List<dynamic>;
     } on Object catch (error) {
       _onRecoveryError(
         'The stored quiz stats could not be read ($error); recovering as '
@@ -87,6 +96,20 @@ class LocalStorageQuizStatsApi extends QuizStatsApi {
       );
       return const {};
     }
+
+    final stats = <String, RecipeStats>{};
+    for (final entry in entries) {
+      try {
+        final record = RecipeStats.fromJson(entry as Map<String, dynamic>);
+        stats[record.recipeId] = record;
+      } on Object catch (error) {
+        _onRecoveryError(
+          'A stored quiz stats record could not be read ($error); skipping '
+          'it.',
+        );
+      }
+    }
+    return stats;
   }
 
   Future<void> _write(String value) async {

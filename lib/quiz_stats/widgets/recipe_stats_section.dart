@@ -71,7 +71,7 @@ class RecipeStatsSection extends StatelessWidget {
             ),
             Text(l10n.recipeStatsLifetime(stats.attempts, stats.misses)),
             if (stats.lastQuizzedAt case final lastQuizzedAt?)
-              Text(l10n.recipeStatsLastQuizzed(lastQuizzedAt)),
+              Text(l10n.recipeStatsLastQuizzed(lastQuizzedAt.toLocal())),
           ],
         ],
       ),

@@ -12,7 +12,7 @@ RecipeStats _statsFrom(List<bool> misses) {
       CardOutcome(
         recipeId: 'r1',
         remembered: !missed,
-        answeredAt: DateTime(2026, 11, 16, 9, index),
+        answeredAt: DateTime.utc(2026, 11, 16, 9, index),
       ),
     );
   }
@@ -40,17 +40,18 @@ void main() {
       );
     });
 
-    test('asserts on more recent answers than the window keeps', () {
-      expect(
-        () => RecipeStats(
-          recipeId: 'r1',
-          recent: List.filled(
-            RecipeStats.kRecentWindow + 1,
-            RecentAnswer(remembered: true, answeredAt: DateTime(2026)),
+    test('keeps only the last window of the recent answers it is given', () {
+      final answers = [
+        for (var minute = 0; minute <= RecipeStats.kRecentWindow; minute++)
+          RecentAnswer(
+            remembered: true,
+            answeredAt: DateTime.utc(2026, 11, 16, 9, minute),
           ),
-        ),
-        throwsA(isA<AssertionError>()),
-      );
+      ];
+
+      final stats = RecipeStats(recipeId: 'r1', recent: answers);
+
+      expect(stats.recent, equals(answers.skip(1)));
     });
 
     test('supports value equality', () {
@@ -73,7 +74,7 @@ void main() {
     });
 
     group('recorded', () {
-      test('gives an empty record its first answer', () {
+      test('gives an empty record its first answer, in UTC', () {
         final answeredAt = DateTime(2026, 11, 16, 9);
 
         final stats = RecipeStats(recipeId: 'r1').recorded(
@@ -85,7 +86,9 @@ void main() {
           equals(
             RecipeStats(
               recipeId: 'r1',
-              recent: [RecentAnswer(remembered: true, answeredAt: answeredAt)],
+              recent: [
+                RecentAnswer(remembered: true, answeredAt: answeredAt.toUtc()),
+              ],
               attempts: 1,
             ),
           ),
@@ -98,11 +101,11 @@ void main() {
         expect(stats.recent, hasLength(RecipeStats.kRecentWindow));
         expect(
           stats.recent.first.answeredAt,
-          equals(DateTime(2026, 11, 16, 9, 1)),
+          equals(DateTime.utc(2026, 11, 16, 9, 1)),
         );
         expect(
           stats.recent.last.answeredAt,
-          equals(DateTime(2026, 11, 16, 9, 5)),
+          equals(DateTime.utc(2026, 11, 16, 9, 5)),
         );
       });
 
@@ -164,7 +167,7 @@ void main() {
       });
 
       test('was last quizzed at its newest answer', () {
-        expect(stats.lastQuizzedAt, equals(DateTime(2026, 11, 16, 9, 4)));
+        expect(stats.lastQuizzedAt, equals(DateTime.utc(2026, 11, 16, 9, 4)));
       });
     });
 

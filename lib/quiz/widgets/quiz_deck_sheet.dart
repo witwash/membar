@@ -56,16 +56,16 @@ class _QuizDeckSheetState extends State<QuizDeckSheet> {
     final stats = context.watch<QuizStatsBloc>().state.stats;
     final libraryRecipes = recipesState.libraryRecipes;
     final tags = recipesState.libraryTags;
-    final decks = {
+    final decks = [
       for (final mode in QuizDeckMode.values)
-        mode: quizDeck(
+        quizDeck(
           libraryRecipes: libraryRecipes,
           stats: stats,
           mode: mode,
           tag: _tag,
         ),
-    };
-    final deck = decks[_mode]!;
+    ];
+    final deck = decks[_mode.index];
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -86,23 +86,25 @@ class _QuizDeckSheetState extends State<QuizDeckSheet> {
                 onChange: (modes) => setState(() => _mode = modes.single),
               ),
               children: [
-                for (final MapEntry(key: mode, value: modeDeck)
-                    in decks.entries)
+                for (final mode in QuizDeckMode.values)
                   FSelectTile<QuizDeckMode>(
                     value: mode,
                     title: Text(_modeLabel(l10n, mode)),
-                    details: Text(l10n.quizDeckModeCount(modeDeck.length)),
+                    details: Text(
+                      l10n.quizDeckModeCount(decks[mode.index].length),
+                    ),
                   ),
               ],
             ),
             if (tags.isNotEmpty)
-              FSelect<String?>(
+              // Clearing goes through the clear button rather than a
+              // null-valued item: items are keyed by label, so a tag spelled
+              // like that item would replace it.
+              FSelect<String>(
                 label: Text(l10n.quizDeckTagLabel),
                 hint: l10n.quizDeckAnyTag,
-                items: {
-                  l10n.quizDeckAnyTag: null,
-                  for (final tag in tags) tag: tag,
-                },
+                clearable: true,
+                items: {for (final tag in tags) tag: tag},
                 control: FSelectControl.lifted(
                   value: _tag,
                   onChange: (tag) => setState(() => _tag = tag),

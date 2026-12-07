@@ -105,6 +105,26 @@ void main() {
       expect(find.byType(FTile), findsNothing);
     });
 
+    testWidgets('leaves out the never-quizzed line for an empty library', (
+      tester,
+    ) async {
+      whenListen(
+        recipesBloc,
+        const Stream<RecipesState>.empty(),
+        initialState: RecipesState(
+          status: RecipesStatus.success,
+          libraries: [cocktailsLibrary, coffeeLibrary],
+          recipes: [espresso],
+          activeLibraryId: cocktailsLibrary.id,
+        ),
+      );
+
+      await pumpPage(tester, const {});
+
+      expect(find.text('No quiz answers yet'), findsOneWidget);
+      expect(find.textContaining('quizzed'), findsNothing);
+    });
+
     testWidgets('computes the lifetime accuracy across every recipe', (
       tester,
     ) async {
@@ -117,6 +137,16 @@ void main() {
       // 6 of 8 remembered.
       expect(find.text('75% remembered overall'), findsOneWidget);
       expect(find.text('3 recipes never quizzed'), findsOneWidget);
+    });
+
+    testWidgets('never rounds an accuracy with misses up to 100%', (
+      tester,
+    ) async {
+      await pumpPage(tester, {
+        negroni.id: RecipeStats(recipeId: negroni.id, attempts: 200, misses: 1),
+      });
+
+      expect(find.text('99% remembered overall'), findsOneWidget);
     });
 
     testWidgets('excludes other libraries and orphan records', (

@@ -192,6 +192,20 @@ deck is edited or deleted.
 `passStart`) when the quiz is left, and offer to resume it the next time Quiz
 is tapped.
 
+## The leave dialog promises a save that may have failed
+
+Leaving a first pass with grades in it asks first, saying "Your answers so far
+are saved." A grade whose write failed (a full disk, a platform error) is only
+logged through `QuizBloc.addError`, so the dialog makes that promise even
+when an answer was not saved.
+
+**Why it was left:** a failed `shared_preferences` write is rare, and the
+dialog is right every other time.
+
+**Closing it:** track a failed save in `QuizState` and show a different leave
+description when one happened, with a test that drives a failing
+`QuizStatsRepository.record` through to the dialog.
+
 ## Stats outlive the recipes they describe
 
 Quiz stats are stored apart from recipes, keyed by recipe id, and nothing

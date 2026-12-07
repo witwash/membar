@@ -81,14 +81,22 @@ class QuizStatsPage extends StatelessWidget {
           Text(
             attempts == 0
                 ? l10n.quizStatsNoAttempts
-                : l10n.quizStatsAccuracy((attempts - misses) / attempts),
+                // Floored to a whole percent: the format rounds, which
+                // would show 100% beside recipes that need practice.
+                : l10n.quizStatsAccuracy(
+                    (attempts - misses) * 100 ~/ attempts / 100,
+                  ),
             style: theme.typography.body.lg,
           ),
-          const SizedBox(height: AppSpacing.spacing100),
-          Text(
-            l10n.quizStatsNeverQuizzed(recipes.length - quizzed.length),
-            style: mutedStyle,
-          ),
+          // With no recipes the count's zero case would read as full
+          // coverage, so the line is left out instead.
+          if (recipes.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.spacing100),
+            Text(
+              l10n.quizStatsNeverQuizzed(recipes.length - quizzed.length),
+              style: mutedStyle,
+            ),
+          ],
           const SizedBox(height: AppSpacing.spacing300),
           RecipeSectionTitle(l10n.quizStatsProblematicTitle),
           const SizedBox(height: AppSpacing.spacing100),
