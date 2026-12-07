@@ -26,8 +26,9 @@ class RecipesSnapshot extends Equatable {
 
   /// Every recipe that exists, across all libraries, in creation order.
   ///
-  /// The order is a contract: the quiz's Newest deck reads it in place of a
-  /// creation timestamp, so a store that cannot keep it must add one.
+  /// The order is a contract: a recipe has no creation timestamp, so callers
+  /// read recency from its position, and a store that cannot keep the order
+  /// must add one.
   final List<Recipe> recipes;
 
   /// Every ingredient library that exists, in creation order.
