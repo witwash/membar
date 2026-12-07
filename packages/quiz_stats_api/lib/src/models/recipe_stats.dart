@@ -50,10 +50,6 @@ class RecipeStats extends Equatable {
   /// How many of the [recent] answers were misses.
   int get recentMisses => recent.where((answer) => !answer.remembered).length;
 
-  /// The share of [recent] answers that were misses, or 0 with none.
-  double get recentMissRate =>
-      recent.isEmpty ? 0 : recentMisses / recent.length;
-
   /// Whether any of the [recent] answers was a miss.
   bool get isProblematic => recentMisses > 0;
 
@@ -79,13 +75,15 @@ class RecipeStats extends Equatable {
     );
   }
 
-  /// Orders the most troubled recipe first: by [recentMissRate], then by
-  /// [recentMisses], both descending.
+  /// Orders the most troubled recipe first: by the share of [recent] answers
+  /// that were misses, then by [recentMisses], both descending.
   ///
   /// The rate leads so one miss in one answer outranks three in five; the
   /// count breaks a tie in favour of the recipe with more evidence.
   static int compareByTrouble(RecipeStats a, RecipeStats b) {
-    final byRate = b.recentMissRate.compareTo(a.recentMissRate);
+    double missRate(RecipeStats stats) =>
+        stats.recent.isEmpty ? 0 : stats.recentMisses / stats.recent.length;
+    final byRate = missRate(b).compareTo(missRate(a));
     if (byRate != 0) return byRate;
     return b.recentMisses.compareTo(a.recentMisses);
   }

@@ -127,9 +127,8 @@ void main() {
     group('on an empty record', () {
       final stats = RecipeStats(recipeId: 'r1');
 
-      test('has a recent miss rate of 0', () {
+      test('has no recent misses', () {
         expect(stats.recentMisses, equals(0));
-        expect(stats.recentMissRate, equals(0));
       });
 
       test('is not problematic', () {
@@ -144,9 +143,8 @@ void main() {
     group('on a full record', () {
       final stats = _statsFrom([false, true, false, true, false]);
 
-      test('derives the recent miss rate from the window', () {
+      test('counts the recent misses in the window', () {
         expect(stats.recentMisses, equals(2));
-        expect(stats.recentMissRate, equals(0.4));
       });
 
       test('is problematic', () {
@@ -193,6 +191,13 @@ void main() {
         final oneOfTwo = _statsFrom([true, false]);
 
         expect(sorted([oneOfTwo, twoOfFour]), equals([twoOfFour, oneOfTwo]));
+      });
+
+      test('ranks a record with no answers last', () {
+        final empty = RecipeStats(recipeId: 'r1');
+        final oneOfFive = _statsFrom([true, false, false, false, false]);
+
+        expect(sorted([empty, oneOfFive]), equals([oneOfFive, empty]));
       });
 
       test('ties at an equal rate and an equal count', () {
