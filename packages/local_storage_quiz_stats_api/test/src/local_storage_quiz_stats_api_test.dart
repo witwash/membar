@@ -149,6 +149,31 @@ void main() {
         expect(reported, everyElement(contains('skipping it')));
       });
 
+      test('trims a record holding more answers than the window', () async {
+        final answers = [
+          for (var minute = 0; minute <= RecipeStats.kRecentWindow; minute++)
+            RecentAnswer(
+              remembered: true,
+              answeredAt: DateTime.utc(2026, 11, 16, 9, minute),
+            ).toJson(),
+        ];
+        await setUpPrefs({
+          LocalStorageQuizStatsApi.kStatsKey: jsonEncode([
+            {'recipeId': 'r1', 'recent': answers, 'attempts': 6, 'misses': 0},
+          ]),
+        });
+
+        final restored = (await buildApi().watch().first)['r1']!;
+
+        expect(restored.recent, hasLength(RecipeStats.kRecentWindow));
+        expect(
+          restored.recent.first.answeredAt,
+          DateTime.utc(2026, 11, 16, 9, 1),
+        );
+        expect(restored.attempts, 6);
+        expect(reported, isEmpty);
+      });
+
       test('reports a corrupt blob through debugPrint by default', () async {
         await setUpPrefs({LocalStorageQuizStatsApi.kStatsKey: 'not json'});
         final printed = <String?>[];
