@@ -58,7 +58,7 @@ class QuizStatsPage extends StatelessWidget {
     final problematic =
         quizzed.where((entry) => entry.stats.isProblematic).toList()
           ..sort((a, b) {
-            final byTrouble = RecipeStats.compareByTrouble(a.stats, b.stats);
+            final byTrouble = compareByTrouble(a.stats, b.stats);
             // List.sort is not stable, so equally troubled recipes are put
             // in a fixed order rather than one that shifts between builds.
             return byTrouble != 0

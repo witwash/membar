@@ -13,3 +13,4 @@ export 'package:quiz_stats_api/quiz_stats_api.dart'
     show CardOutcome, QuizStatsPersistenceException, RecentAnswer, RecipeStats;
 
 export 'src/quiz_stats_repository.dart';
+export 'src/recipe_stats_practice.dart';

@@ -50,9 +50,6 @@ class RecipeStats extends Equatable {
   /// How many of the [recent] answers were misses.
   int get recentMisses => recent.where((answer) => !answer.remembered).length;
 
-  /// Whether any of the [recent] answers was a miss.
-  bool get isProblematic => recentMisses > 0;
-
   /// When the recipe was last quizzed, in UTC, or null when it never was.
   DateTime? get lastQuizzedAt => recent.lastOrNull?.answeredAt;
 
@@ -73,19 +70,6 @@ class RecipeStats extends Equatable {
       attempts: attempts + 1,
       misses: misses + (outcome.remembered ? 0 : 1),
     );
-  }
-
-  /// Orders the most troubled recipe first: by the share of [recent] answers
-  /// that were misses, then by [recentMisses], both descending.
-  ///
-  /// The rate leads so one miss in one answer outranks three in five; the
-  /// count breaks a tie in favour of the recipe with more evidence.
-  static int compareByTrouble(RecipeStats a, RecipeStats b) {
-    double missRate(RecipeStats stats) =>
-        stats.recent.isEmpty ? 0 : stats.recentMisses / stats.recent.length;
-    final byRate = missRate(b).compareTo(missRate(a));
-    if (byRate != 0) return byRate;
-    return b.recentMisses.compareTo(a.recentMisses);
   }
 
   /// Converts this [RecipeStats] into a JSON [Map].
