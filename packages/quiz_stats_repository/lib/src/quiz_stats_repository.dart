@@ -13,17 +13,10 @@ class QuizStatsRepository {
 
   final QuizStatsApi _quizStatsApi;
 
-  /// Emits every recipe's [RecipeStats], keyed by recipe id, whenever one
-  /// changes. The emitted map is unmodifiable.
-  ///
-  /// A recipe that was never quizzed has no entry. Entries are never removed,
-  /// so one may outlive the recipe it describes.
+  /// Every recipe's stats, keyed by recipe id; see [QuizStatsApi.watch].
   Stream<Map<String, RecipeStats>> watch() => _quizStatsApi.watch();
 
-  /// Folds [outcome] into its recipe's [RecipeStats], creating the record
-  /// when the recipe has none.
-  ///
-  /// Throws a [QuizStatsPersistenceException] when the write fails.
+  /// Records [outcome] in its recipe's stats; see [QuizStatsApi.record].
   Future<void> record(CardOutcome outcome) => _quizStatsApi.record(outcome);
 
   /// Releases the api this repository wraps. It cannot be used afterwards.
