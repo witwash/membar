@@ -41,18 +41,9 @@ void main() {
       name: 'Espresso',
     );
 
-    RecipeStats statsOf(String recipeId, {required bool remembered}) =>
-        RecipeStats(recipeId: recipeId).recorded(
-          CardOutcome(
-            recipeId: recipeId,
-            remembered: remembered,
-            answeredAt: DateTime(2026, 11, 16),
-          ),
-        );
-
     final stats = {
-      'r0': statsOf('r0', remembered: false),
-      'r1': statsOf('r1', remembered: true),
+      'r0': statsOf('r0', [false]),
+      'r1': statsOf('r1', [true]),
     };
 
     setUp(() {

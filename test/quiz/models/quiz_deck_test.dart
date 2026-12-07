@@ -1,7 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:membar/quiz/quiz.dart';
-import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 import 'package:recipes_repository/recipes_repository.dart';
+
+import '../../helpers/helpers.dart';
 
 void main() {
   group('quizDeck', () {
@@ -11,20 +12,6 @@ void main() {
       name: 'Recipe $index',
       tags: tags,
     );
-
-    RecipeStats statsOf(String recipeId, List<bool> grades) {
-      var stats = RecipeStats(recipeId: recipeId);
-      for (final (minute, remembered) in grades.indexed) {
-        stats = stats.recorded(
-          CardOutcome(
-            recipeId: recipeId,
-            remembered: remembered,
-            answeredAt: DateTime(2026, 11, 16, 9, minute),
-          ),
-        );
-      }
-      return stats;
-    }
 
     // Twelve recipes in creation order; the even ones are tagged Gin.
     final recipes = [

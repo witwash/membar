@@ -35,20 +35,6 @@ void main() {
       name: 'Espresso',
     );
 
-    RecipeStats statsOf(String recipeId, List<bool> grades) {
-      var stats = RecipeStats(recipeId: recipeId);
-      for (final (day, remembered) in grades.indexed) {
-        stats = stats.recorded(
-          CardOutcome(
-            recipeId: recipeId,
-            remembered: remembered,
-            answeredAt: DateTime(2026, 11, 1 + day),
-          ),
-        );
-      }
-      return stats;
-    }
-
     setUp(() {
       recipesBloc = _MockRecipesBloc();
       quizStatsBloc = _MockQuizStatsBloc();

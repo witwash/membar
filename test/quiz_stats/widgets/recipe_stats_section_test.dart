@@ -17,20 +17,6 @@ void main() {
 
     const recipeId = 'recipe-negroni';
 
-    RecipeStats statsOf(List<bool> grades) {
-      var stats = RecipeStats(recipeId: recipeId);
-      for (final (day, remembered) in grades.indexed) {
-        stats = stats.recorded(
-          CardOutcome(
-            recipeId: recipeId,
-            remembered: remembered,
-            answeredAt: DateTime(2026, 11, 1 + day),
-          ),
-        );
-      }
-      return stats;
-    }
-
     setUp(() => quizStatsBloc = _MockQuizStatsBloc());
 
     Future<void> pumpSection(WidgetTester tester, RecipeStats? stats) {
@@ -62,7 +48,7 @@ void main() {
     testWidgets('shows a partial window oldest first, read as words', (
       tester,
     ) async {
-      await pumpSection(tester, statsOf([false, true]));
+      await pumpSection(tester, statsOf(recipeId, [false, true]));
 
       expect(iconsInOrder(tester), [FLucideIcons.x, FLucideIcons.check]);
       expect(
@@ -78,7 +64,10 @@ void main() {
     testWidgets('shows a full window oldest first, read as words', (
       tester,
     ) async {
-      await pumpSection(tester, statsOf([true, false, true, true, false]));
+      await pumpSection(
+        tester,
+        statsOf(recipeId, [true, false, true, true, false]),
+      );
 
       expect(iconsInOrder(tester), [
         FLucideIcons.check,
@@ -100,7 +89,7 @@ void main() {
     testWidgets('shows lifetime counts beyond the window', (tester) async {
       await pumpSection(
         tester,
-        statsOf([false, false, true, true, true, true, true]),
+        statsOf(recipeId, [false, false, true, true, true, true, true]),
       );
 
       expect(iconsInOrder(tester), hasLength(5));
@@ -111,13 +100,13 @@ void main() {
     testWidgets('uses the singular for one attempt and one miss', (
       tester,
     ) async {
-      await pumpSection(tester, statsOf([false]));
+      await pumpSection(tester, statsOf(recipeId, [false]));
 
       expect(find.text('1 attempt, 1 miss'), findsOneWidget);
     });
 
     testWidgets('shows the day of the newest answer', (tester) async {
-      await pumpSection(tester, statsOf([true, false, true]));
+      await pumpSection(tester, statsOf(recipeId, [true, false, true]));
 
       expect(find.text('Last quizzed Nov 3, 2026'), findsOneWidget);
     });

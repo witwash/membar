@@ -3,6 +3,8 @@ import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 
+import '../../helpers/helpers.dart';
+
 void main() {
   group('QuizStatsSummary', () {
     Recipe cocktail(String name) =>
@@ -14,20 +16,6 @@ void main() {
     final sazerac = cocktail('Sazerac');
     final gimlet = cocktail('Gimlet');
     final library = [negroni, daiquiri, martini, sazerac, gimlet];
-
-    RecipeStats statsOf(String recipeId, List<bool> grades) {
-      var stats = RecipeStats(recipeId: recipeId);
-      for (final (day, remembered) in grades.indexed) {
-        stats = stats.recorded(
-          CardOutcome(
-            recipeId: recipeId,
-            remembered: remembered,
-            answeredAt: DateTime(2026, 11, 1 + day),
-          ),
-        );
-      }
-      return stats;
-    }
 
     QuizStatsSummary summarize(Map<String, RecipeStats> stats) =>
         QuizStatsSummary.of(libraryRecipes: library, stats: stats);
