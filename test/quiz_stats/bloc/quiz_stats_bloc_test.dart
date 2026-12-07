@@ -46,15 +46,14 @@ void main() {
 
       blocTest<QuizStatsBloc, QuizStatsState>(
         'reports a stream error and keeps listening',
-        setUp: () => when(quizStatsRepository.watch).thenAnswer(
-          (_) =>
-              (StreamController<Map<String, RecipeStats>>()
-                    ..add({negroni.recipeId: negroni})
-                    ..addError(StateError('broken'))
-                    ..add({daiquiri.recipeId: daiquiri})
-                    ..close())
-                  .stream,
-        ),
+        setUp: () => when(quizStatsRepository.watch).thenAnswer((_) {
+          final controller = StreamController<Map<String, RecipeStats>>()
+            ..add({negroni.recipeId: negroni})
+            ..addError(StateError('broken'))
+            ..add({daiquiri.recipeId: daiquiri});
+          unawaited(controller.close());
+          return controller.stream;
+        }),
         build: buildBloc,
         act: (bloc) => bloc.add(const QuizStatsSubscriptionRequested()),
         expect: () => [
