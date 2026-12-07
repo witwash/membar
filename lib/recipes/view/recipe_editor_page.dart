@@ -238,7 +238,7 @@ class _RecipeEditorPageState extends State<RecipeEditorPage> {
                     newTagController: _newTagController,
                     onAdd: _addTag,
                   ),
-                  RecipeSectionTitle(l10n.recipeNotesSectionTitle),
+                  SectionTitle(l10n.recipeNotesSectionTitle),
                   FTextFormField(
                     label: Text(l10n.recipeEditorNotesLabel),
                     control: FTextFieldControl.managed(
@@ -453,7 +453,7 @@ class _IngredientsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 12,
       children: [
-        RecipeSectionTitle(l10n.recipeIngredientsSectionTitle),
+        SectionTitle(l10n.recipeIngredientsSectionTitle),
         for (final (index, row) in rows.indexed)
           IngredientRowField(
             key: ValueKey(row.id),
@@ -491,7 +491,7 @@ class _StepsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 12,
       children: [
-        RecipeSectionTitle(l10n.recipeStepsSectionTitle),
+        SectionTitle(l10n.recipeStepsSectionTitle),
         for (final (index, row) in rows.indexed)
           StepRowField(
             key: ValueKey(row.id),
@@ -531,7 +531,7 @@ class _TagsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 12,
       children: [
-        RecipeSectionTitle(l10n.recipeTagsSectionTitle),
+        SectionTitle(l10n.recipeTagsSectionTitle),
         FMultiSelect<String>(
           label: Text(l10n.recipeEditorTagsLabel),
           hint: Text(l10n.recipeEditorTagsHint),

@@ -69,7 +69,7 @@ class QuizStatsPage extends StatelessWidget {
             ),
           ],
           const SizedBox(height: AppSpacing.spacing300),
-          RecipeSectionTitle(l10n.quizStatsProblematicTitle),
+          SectionTitle(l10n.quizStatsProblematicTitle),
           const SizedBox(height: AppSpacing.spacing100),
           if (summary.problematic.isEmpty)
             Text(l10n.quizStatsNoProblematic, style: mutedStyle)

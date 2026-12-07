@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/quiz_stats/quiz_stats.dart';
-import 'package:membar/recipes/recipes.dart';
 import 'package:membar/ui/ui.dart';
 import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 
@@ -33,7 +32,7 @@ class RecipeStatsSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: AppSpacing.spacing100,
         children: [
-          RecipeSectionTitle(l10n.recipeStatsSectionTitle),
+          SectionTitle(l10n.recipeStatsSectionTitle),
           if (stats == null)
             Text(
               l10n.recipeStatsNeverQuizzed,

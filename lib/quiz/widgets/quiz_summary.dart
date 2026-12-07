@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/quiz/quiz.dart';
-import 'package:membar/recipes/recipes.dart';
 import 'package:membar/ui/ui.dart';
 
 /// The end of a quiz pass: the score, the recipes it missed, and the way to
@@ -40,7 +39,7 @@ class QuizSummary extends StatelessWidget {
               if (missed.isEmpty)
                 Text(l10n.quizSummaryAllRemembered(total))
               else ...[
-                RecipeSectionTitle(l10n.quizSummaryMissedTitle),
+                SectionTitle(l10n.quizSummaryMissedTitle),
                 const SizedBox(height: AppSpacing.spacing100),
                 for (final recipe in missed)
                   Padding(

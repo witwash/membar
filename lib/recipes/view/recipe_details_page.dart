@@ -186,7 +186,7 @@ class _Section extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 8,
-        children: [RecipeSectionTitle(title), ...children],
+        children: [SectionTitle(title), ...children],
       ),
     );
   }
