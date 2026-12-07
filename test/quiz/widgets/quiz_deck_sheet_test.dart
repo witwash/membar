@@ -52,7 +52,11 @@ void main() {
       when(() => quizStatsBloc.state).thenReturn(QuizStatsState(stats: stats));
     });
 
-    void mockRecipes(List<Recipe> recipes) {
+    void mockRecipes(
+      List<Recipe> recipes, {
+      String searchTerm = '',
+      Set<String> activeTags = const {},
+    }) {
       whenListen(
         recipesBloc,
         const Stream<RecipesState>.empty(),
@@ -61,6 +65,8 @@ void main() {
           libraries: [cocktailsLibrary, coffeeLibrary],
           recipes: recipes,
           activeLibraryId: cocktailsLibrary.id,
+          searchTerm: searchTerm,
+          activeTags: activeTags,
         ),
       );
     }
@@ -125,6 +131,26 @@ void main() {
       expect(countIn(tester, 'Problematic'), '1 recipe');
       expect(countIn(tester, 'Newest'), '10 recipes');
       expect(countIn(tester, 'Never quizzed'), '10 recipes');
+    });
+
+    testWidgets("ignores the list's search and tag filters", (tester) async {
+      // The list shows only Recipe 1, Recipe 10 and Recipe 11 here.
+      mockRecipes(recipes, searchTerm: 'Recipe 1', activeTags: {'Rum'});
+      await openSheet(
+        tester,
+        quizStatsRepository: _MockQuizStatsRepository(),
+      );
+
+      expect(countIn(tester, 'All'), '12 recipes');
+      expect(find.text('Any tag'), findsOneWidget);
+
+      await tester.tap(startButton);
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.element(find.byType(QuizView)).read<QuizBloc>().state.deck,
+        unorderedEquals(recipes),
+      );
     });
 
     testWidgets('updates the counts as the tag changes', (tester) async {
