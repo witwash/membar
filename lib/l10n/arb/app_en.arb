@@ -1072,9 +1072,13 @@
     "@quizLeaveTitle": {
         "description": "Title of the dialog shown when leaving a quiz pass that has graded cards"
     },
-    "quizLeaveDescription": "Your progress in this pass will be lost.",
+    "quizLeaveDescription": "Your answers so far are saved. The rest of this pass is skipped.",
     "@quizLeaveDescription": {
         "description": "Body of the dialog shown when leaving a quiz pass that has graded cards"
+    },
+    "quizLeaveRetryDescription": "Retry answers aren't saved. The rest of this pass is skipped.",
+    "@quizLeaveRetryDescription": {
+        "description": "Body of the dialog shown when leaving a retry pass that has graded cards; only first-pass answers count toward quiz stats"
     },
     "quizLeaveConfirm": "Leave",
     "@quizLeaveConfirm": {
@@ -1086,6 +1090,171 @@
     },
     "quizStartLabel": "Quiz",
     "@quizStartLabel": {
-        "description": "Label of the floating button on the recipe list that starts a flash-card quiz over every recipe in the active library"
+        "description": "Label of the floating button on the recipe list that opens the sheet for choosing which recipes of the active library to quiz"
+    },
+    "quizDeckTitle": "Choose a deck",
+    "@quizDeckTitle": {
+        "description": "Title of the sheet for choosing which recipes a quiz covers"
+    },
+    "quizDeckModeAll": "All",
+    "@quizDeckModeAll": {
+        "description": "Quiz deck mode covering every recipe of the active library"
+    },
+    "quizDeckModeProblematic": "Problematic",
+    "@quizDeckModeProblematic": {
+        "description": "Quiz deck mode covering the recipes missed at least once in their last few quiz answers"
+    },
+    "quizDeckModeNewest": "Newest",
+    "@quizDeckModeNewest": {
+        "description": "Quiz deck mode covering the most recently added recipes"
+    },
+    "quizDeckModeNeverQuizzed": "Never quizzed",
+    "@quizDeckModeNeverQuizzed": {
+        "description": "Quiz deck mode covering the recipes that have never been graded in a quiz"
+    },
+    "quizDeckModeCount": "{count, plural, =0{No recipes} =1{1 recipe} other{{count} recipes}}",
+    "@quizDeckModeCount": {
+        "description": "How many recipes a quiz deck mode would cover, shown beside the mode and read with it",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "description": "How many recipes the mode covers, after the tag is applied",
+                "example": "12"
+            }
+        }
+    },
+    "quizDeckTagLabel": "Tag",
+    "@quizDeckTagLabel": {
+        "description": "Label of the selector narrowing a quiz deck to the recipes carrying one tag"
+    },
+    "quizDeckAnyTag": "Any tag",
+    "@quizDeckAnyTag": {
+        "description": "Hint of the quiz deck tag selector while no tag narrows the deck"
+    },
+    "quizDeckStartLabel": "Start",
+    "@quizDeckStartLabel": {
+        "description": "Label of the button starting a quiz over the chosen deck"
+    },
+    "recipeStatsSectionTitle": "Quiz stats",
+    "@recipeStatsSectionTitle": {
+        "description": "Heading above the quiz stats on the recipe details screen"
+    },
+    "recipeStatsNeverQuizzed": "Not quizzed yet",
+    "@recipeStatsNeverQuizzed": {
+        "description": "Shown in place of the quiz stats of a recipe that has never been graded in a quiz"
+    },
+    "recipeStatsRecentSemantics": "Recent answers, oldest first: {answers}",
+    "@recipeStatsRecentSemantics": {
+        "description": "Screen reader label of the row of icons showing a recipe's last few quiz answers",
+        "placeholders": {
+            "answers": {
+                "type": "String",
+                "description": "The answers, oldest first, each read as recipeStatsAnswerRemembered or recipeStatsAnswerMissed and joined with commas",
+                "example": "remembered, missed, remembered"
+            }
+        }
+    },
+    "recipeStatsAnswerRemembered": "remembered",
+    "@recipeStatsAnswerRemembered": {
+        "description": "One remembered answer, as read inside recipeStatsRecentSemantics"
+    },
+    "recipeStatsAnswerMissed": "missed",
+    "@recipeStatsAnswerMissed": {
+        "description": "One missed answer, as read inside recipeStatsRecentSemantics"
+    },
+    "recipeStatsAnswerSeparator": ", ",
+    "@recipeStatsAnswerSeparator": {
+        "description": "Punctuation between two answers read inside recipeStatsRecentSemantics, including any spacing"
+    },
+    "recipeStatsRecentMisses": "{misses} of last {count} missed",
+    "@recipeStatsRecentMisses": {
+        "description": "How many of a recipe's recent quiz answers were misses",
+        "placeholders": {
+            "misses": {
+                "type": "int",
+                "description": "How many of the recent answers were misses",
+                "example": "2"
+            },
+            "count": {
+                "type": "int",
+                "description": "How many recent answers are kept, at most 5",
+                "example": "5"
+            }
+        }
+    },
+    "recipeStatsLifetime": "{attempts, plural, =1{1 attempt} other{{attempts} attempts}}, {misses, plural, =1{1 miss} other{{misses} misses}}",
+    "@recipeStatsLifetime": {
+        "description": "A recipe's lifetime quiz totals, beyond the recent answers",
+        "placeholders": {
+            "attempts": {
+                "type": "int",
+                "description": "How many times the recipe was ever graded",
+                "example": "12"
+            },
+            "misses": {
+                "type": "int",
+                "description": "How many of those grades were misses",
+                "example": "3"
+            }
+        }
+    },
+    "recipeStatsLastQuizzed": "Last quizzed {date}",
+    "@recipeStatsLastQuizzed": {
+        "description": "When the recipe was last graded in a quiz",
+        "placeholders": {
+            "date": {
+                "type": "DateTime",
+                "format": "yMMMd",
+                "description": "The day of the newest answer",
+                "example": "Nov 16, 2026"
+            }
+        }
+    },
+    "quizDeckViewStatsLabel": "View stats",
+    "@quizDeckViewStatsLabel": {
+        "description": "Link in the quiz deck sheet opening the quiz stats screen"
+    },
+    "recipeProblematicBadge": "Needs practice",
+    "@recipeProblematicBadge": {
+        "description": "Badge on a recipe list tile when the recipe was missed in one of its last few quiz answers"
+    },
+    "quizStatsTitle": "Quiz stats",
+    "@quizStatsTitle": {
+        "description": "Title of the screen summarizing the quiz stats of the active library"
+    },
+    "quizStatsAccuracy": "{accuracy} remembered overall",
+    "@quizStatsAccuracy": {
+        "description": "The share of every quiz answer in the active library that was remembered",
+        "placeholders": {
+            "accuracy": {
+                "type": "double",
+                "format": "percentPattern",
+                "description": "Lifetime remembered answers over lifetime answers, from 0 to 1",
+                "example": "0.75"
+            }
+        }
+    },
+    "quizStatsNoAttempts": "No quiz answers yet",
+    "@quizStatsNoAttempts": {
+        "description": "Shown in place of the accuracy when no recipe of the active library has been graded in a quiz"
+    },
+    "quizStatsNeverQuizzed": "{count, plural, =0{Every recipe has been quizzed} =1{1 recipe never quizzed} other{{count} recipes never quizzed}}",
+    "@quizStatsNeverQuizzed": {
+        "description": "How many recipes of the active library have never been graded in a quiz",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "description": "How many recipes have no quiz answer",
+                "example": "4"
+            }
+        }
+    },
+    "quizStatsProblematicTitle": "Needs practice",
+    "@quizStatsProblematicTitle": {
+        "description": "Heading above the recipes missed in one of their last few quiz answers, most troubled first"
+    },
+    "quizStatsNoProblematic": "No recipe was missed recently.",
+    "@quizStatsNoProblematic": {
+        "description": "Shown in place of the list of problematic recipes when there are none"
     }
 }

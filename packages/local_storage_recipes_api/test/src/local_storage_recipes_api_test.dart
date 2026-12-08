@@ -915,6 +915,76 @@ void main() {
       });
     });
 
+    group('creation order', () {
+      final martini = Recipe(
+        id: 'r1',
+        libraryId: cocktails.id,
+        name: 'Martini',
+      );
+      final latte = Recipe(id: 'r2', libraryId: coffee.id, name: 'Latte');
+      final sour = Recipe(id: 'r3', libraryId: cocktails.id, name: 'Sour');
+
+      setUp(() async {
+        await setUpPrefs(seededPrefs(recipes: [martini, latte, sour]));
+        api = buildApi();
+        await api.initialWrite;
+      });
+
+      test('appends a new recipe, whatever its name or library', () async {
+        final americano = Recipe(
+          id: 'r4',
+          libraryId: cocktails.id,
+          name: 'Americano',
+        );
+
+        await api.saveRecipe(americano);
+
+        expect(
+          (await api.watch().first).recipes,
+          equals([martini, latte, sour, americano]),
+        );
+      });
+
+      test('keeps an edited recipe in its position', () async {
+        final renamed = Recipe(
+          id: martini.id,
+          libraryId: cocktails.id,
+          name: 'Zombie',
+        );
+
+        await api.saveRecipe(renamed);
+
+        expect(
+          (await api.watch().first).recipes,
+          equals([renamed, latte, sour]),
+        );
+      });
+
+      test('appends an import in import order', () async {
+        final zombie = Recipe(
+          id: 'r4',
+          libraryId: cocktails.id,
+          name: 'Zombie',
+        );
+        final aviation = Recipe(
+          id: 'r5',
+          libraryId: cocktails.id,
+          name: 'Aviation',
+        );
+
+        await api.importRecipes(
+          libraryId: cocktails.id,
+          ingredients: const [],
+          recipes: [zombie, aviation],
+        );
+
+        expect(
+          (await api.watch().first).recipes,
+          equals([martini, latte, sour, zombie, aviation]),
+        );
+      });
+    });
+
     group('deleteRecipe', () {
       late Recipe negroni;
 

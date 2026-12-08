@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forui/forui.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 
@@ -43,6 +44,39 @@ void main() {
 
       expect(find.text('Daiquiri'), findsOneWidget);
       expect(find.textContaining('·'), findsNothing);
+    });
+
+    testWidgets('renders no badge by default', (tester) async {
+      await pumpTile(
+        tester,
+        RecipeTile(
+          recipe: Recipe(libraryId: cocktailsLibrary.id, name: 'Daiquiri'),
+          onPress: () {},
+        ),
+      );
+
+      expect(find.byType(FBadge), findsNothing);
+      expect(find.text('Needs practice'), findsNothing);
+    });
+
+    testWidgets('renders a destructive badge when problematic', (
+      tester,
+    ) async {
+      await pumpTile(
+        tester,
+        RecipeTile(
+          recipe: Recipe(libraryId: cocktailsLibrary.id, name: 'Daiquiri'),
+          onPress: () {},
+          problematic: true,
+        ),
+      );
+
+      final badge = find.widgetWithText(FBadge, 'Needs practice');
+      expect(badge, findsOneWidget);
+      expect(
+        tester.widget<FBadge>(badge).variant,
+        FBadgeVariant.destructive,
+      );
     });
 
     testWidgets('calls onPress when tapped', (tester) async {

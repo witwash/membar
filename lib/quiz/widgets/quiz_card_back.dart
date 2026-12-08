@@ -115,7 +115,7 @@ class _Section extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: AppSpacing.spacing100,
       children: [
-        RecipeSectionTitle(title),
+        SectionTitle(title),
         if (lines.isEmpty)
           Text(
             empty,

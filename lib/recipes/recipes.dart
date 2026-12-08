@@ -9,7 +9,6 @@ export 'widgets/ingredient_picker.dart';
 export 'widgets/ingredient_row_field.dart';
 export 'widgets/library_switcher.dart';
 export 'widgets/recipe_placeholder_image.dart';
-export 'widgets/recipe_section_title.dart';
 export 'widgets/recipe_tile.dart';
 export 'widgets/recipes_mutation_listener.dart';
 export 'widgets/required_field_label.dart';

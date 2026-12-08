@@ -162,17 +162,24 @@ final class RecipesState extends Equatable {
       )
       .length;
 
-  /// The recipes the list screen shows: those in the active library, narrowed
-  /// by [searchTerm] and [activeTags], sorted alphabetically.
+  /// The recipes in the active library, in creation order.
+  ///
+  /// Every reader of "this library's recipes" goes through here, so a deck
+  /// that depends on creation order cannot be handed the name-sorted
+  /// [visibleRecipes] by mistake.
   ///
   /// A recipe whose `libraryId` matches no library is hidden by the same rule
   /// that hides the other libraries' recipes — hidden, never deleted.
+  List<Recipe> get libraryRecipes =>
+      recipes.where((recipe) => recipe.libraryId == activeLibraryId).toList();
+
+  /// The recipes the list screen shows: [libraryRecipes] narrowed by
+  /// [searchTerm] and [activeTags], sorted alphabetically.
   List<Recipe> get visibleRecipes {
     final term = searchTerm.trim().toLowerCase();
     final tags = {for (final tag in activeTags) tag.toLowerCase()};
 
-    return recipes.where((recipe) {
-      if (recipe.libraryId != activeLibraryId) return false;
+    return libraryRecipes.where((recipe) {
       if (term.isNotEmpty && !recipe.name.toLowerCase().contains(term)) {
         return false;
       }
@@ -191,9 +198,7 @@ final class RecipesState extends Equatable {
   /// they cannot offer different tags — and a `blocTest` can reach it, which
   /// neither widget's own copy of the rule could.
   List<String> get libraryTags => foldCaseInsensitive(
-    recipes
-        .where((recipe) => recipe.libraryId == activeLibraryId)
-        .expand((recipe) => recipe.tags),
+    libraryRecipes.expand((recipe) => recipe.tags),
   )..sort(compareCaseInsensitive);
 
   /// The catalog entries in the ingredient library carrying

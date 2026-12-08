@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:membar/quiz/quiz.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 
 import '../../helpers/helpers.dart';
@@ -19,10 +20,13 @@ class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
 class _MockQuizBloc extends MockBloc<QuizEvent, QuizState>
     implements QuizBloc {}
 
+class _MockQuizStatsRepository extends Mock implements QuizStatsRepository {}
+
 void main() {
   group('QuizView', () {
     late RecipesBloc recipesBloc;
     late QuizBloc quizBloc;
+    late QuizStatsRepository quizStatsRepository;
 
     final negroni = Recipe(
       id: 'recipe-negroni',
@@ -70,9 +74,16 @@ void main() {
       passStart: 3,
     );
 
-    setUpAll(() => registerFallbackValue(const QuizCardFlipped()));
+    setUpAll(() {
+      registerFallbackValue(const QuizCardFlipped());
+      registerFallbackValue(
+        CardOutcome(recipeId: '', remembered: true, answeredAt: DateTime(0)),
+      );
+    });
 
     setUp(() {
+      quizStatsRepository = _MockQuizStatsRepository();
+      when(() => quizStatsRepository.record(any())).thenAnswer((_) async {});
       recipesBloc = _MockRecipesBloc();
       quizBloc = _MockQuizBloc();
       when(() => recipesBloc.state).thenReturn(const RecipesState());
@@ -212,7 +223,11 @@ void main() {
     testWidgets('focuses the front of the next card after a grade', (
       tester,
     ) async {
-      final bloc = QuizBloc(recipes: deck, random: Random(1));
+      final bloc = QuizBloc(
+        recipes: deck,
+        quizStatsRepository: quizStatsRepository,
+        random: Random(1),
+      );
       addTearDown(bloc.close);
       await tester.pumpApp(
         BlocProvider.value(value: bloc, child: const QuizView()),
@@ -245,7 +260,11 @@ void main() {
     testWidgets('focuses the front of the next card after a keyboard grade', (
       tester,
     ) async {
-      final bloc = QuizBloc(recipes: deck, random: Random(1));
+      final bloc = QuizBloc(
+        recipes: deck,
+        quizStatsRepository: quizStatsRepository,
+        random: Random(1),
+      );
       addTearDown(bloc.close);
       await tester.pumpApp(
         BlocProvider.value(value: bloc, child: const QuizView()),
@@ -274,7 +293,11 @@ void main() {
     testWidgets('runs a pass to the summary and retries only the missed', (
       tester,
     ) async {
-      final bloc = QuizBloc(recipes: deck, random: Random(1));
+      final bloc = QuizBloc(
+        recipes: deck,
+        quizStatsRepository: quizStatsRepository,
+        random: Random(1),
+      );
       addTearDown(bloc.close);
       await tester.pumpApp(
         BlocProvider.value(value: bloc, child: const QuizView()),
@@ -329,7 +352,9 @@ void main() {
         await pressBack(tester);
         expect(find.text('Leave the quiz?'), findsOneWidget);
         expect(
-          find.text('Your progress in this pass will be lost.'),
+          find.text(
+            'Your answers so far are saved. The rest of this pass is skipped.',
+          ),
           findsOneWidget,
         );
 
@@ -358,6 +383,30 @@ void main() {
 
         expect(find.text('Leave the quiz?'), findsNothing);
         expect(find.byType(QuizView), findsNothing);
+      });
+
+      testWidgets('asks after a retry grade without claiming it is saved', (
+        tester,
+      ) async {
+        await openView(
+          tester,
+          QuizState(
+            deck: [daiquiri, martini],
+            index: 1,
+            outcomes: [...finished.outcomes, outcome(daiquiri)],
+            passStart: 3,
+          ),
+        );
+
+        await pressBack(tester);
+
+        expect(find.text('Leave the quiz?'), findsOneWidget);
+        expect(
+          find.text(
+            "Retry answers aren't saved. The rest of this pass is skipped.",
+          ),
+          findsOneWidget,
+        );
       });
 
       testWidgets('pops without asking in a retry pass with nothing graded', (

@@ -210,6 +210,25 @@ void main() {
       });
     });
 
+    group('libraryRecipes', () {
+      test("holds only the active library's recipes, in stored order", () {
+        expect(loaded.libraryRecipes, [negroni, daiquiri, americano]);
+      });
+
+      test('follows the active library', () {
+        expect(loaded.copyWith(activeLibraryId: 'l2').libraryRecipes, [v60]);
+      });
+
+      test('ignores the search term and the tag filter', () {
+        expect(
+          loaded
+              .copyWith(searchTerm: 'neg', activeTags: const {'Bitter'})
+              .libraryRecipes,
+          [negroni, daiquiri, americano],
+        );
+      });
+    });
+
     group('libraryTags', () {
       test("holds the active library's distinct tags in their first "
           'spelling, ordered case-insensitively', () {

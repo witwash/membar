@@ -174,20 +174,49 @@ Two things to settle before step 2:
   a Free licence can run in `.github/workflows/main.yaml`; if not, DCM is a
   local and IDE check only.
 
-## A quiz session is lost when the user leaves
+## An unfinished quiz cannot be resumed
 
-A flash-card quiz lives only in the quiz screen's memory. Leaving it — with
-Done, back, or by confirming the Leave dialog — discards every grade, and so
-does the OS killing the app in the background. The next quiz starts from a
-fresh shuffle, and nothing records which recipes were missed.
+Every grade of a quiz's first pass is saved to the recipe's stats as soon as
+it is given, so leaving a quiz loses no answer. What is lost is the session
+itself: the position in the pass, the shuffle, and the missed list a Retry
+missed pass would start from. Leaving — with back, by confirming the Leave
+dialog, or by the OS killing the app — and quizzing again starts a fresh
+shuffle.
 
-**Why it was left:** tracking how well each recipe is remembered is the next
-slice. The quiz already logs each grade as a `CardOutcome(recipeId,
-remembered, answeredAt)` in its state, the shape that slice will store, so
-it can be added without reworking the quiz flow.
+**Why it was left:** the stats were what the quiz needed to remember; a
+resumable session is a separate feature with its own questions, such as how
+long a paused session stays valid and what happens to it when a recipe in its
+deck is edited or deleted.
 
-**Closing it:** move `CardOutcome` into a package, persist each outcome as it
-is graded through a repository the quiz reads from `RepositoryProvider`, and
-decide whether outcomes from a Retry missed pass count toward a recipe's
-record. Resuming an unfinished session is a separate decision; persisting
-outcomes does not need it.
+**Closing it:** persist the running `QuizState` (deck ids, index, outcomes and
+`passStart`) when the quiz is left, and offer to resume it the next time Quiz
+is tapped.
+
+## The leave dialog promises a save that may have failed
+
+Leaving a first pass with grades in it asks first, saying "Your answers so far
+are saved." A grade whose write failed (a full disk, a platform error) is only
+logged through `QuizBloc.addError`, so the dialog makes that promise even
+when an answer was not saved.
+
+**Why it was left:** a failed `shared_preferences` write is rare, and the
+dialog is right every other time.
+
+**Closing it:** track a failed save in `QuizState` and show a different leave
+description when one happened, with a test that drives a failing
+`QuizStatsRepository.record` through to the dialog.
+
+## Stats outlive the recipes they describe
+
+Quiz stats are stored apart from recipes, keyed by recipe id, and nothing
+deletes them. Deleting a recipe or a library, or a reseed that gives every
+recipe a new id, leaves orphan records behind in storage.
+
+**Why it was left:** every stats surface iterates the current recipes and
+looks up their stats, so an orphan is never shown and never counted. The
+records are bounded to five recent answers each, so the cost is a little
+storage.
+
+**Closing it:** prune the stats against the recipes snapshot, either when a
+recipe or library is deleted or on startup, and test that the surfaces keep
+filtering on read while the two stores disagree.

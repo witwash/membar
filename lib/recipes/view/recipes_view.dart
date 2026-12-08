@@ -4,9 +4,11 @@ import 'package:forui/forui.dart';
 import 'package:membar/ingredients/ingredients.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/quiz/quiz.dart';
+import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:membar/starter_catalog/starter_catalog.dart';
 import 'package:membar/ui/ui.dart';
+import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 
 /// The recipe list of the active library, with the library switcher in the
@@ -78,9 +80,7 @@ class _RecipeList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final libraryRecipes = state.recipes
-        .where((recipe) => recipe.libraryId == library.id)
-        .toList();
+    final libraryRecipes = state.libraryRecipes;
     final tags = state.libraryTags;
     final visible = state.visibleRecipes;
     final switchFailed =
@@ -141,27 +141,20 @@ class _RecipeList extends StatelessWidget {
                     : FTileGroup.builder(
                         count: visible.length,
                         tileBuilder: (context, index) {
-                          final recipe = visible[index];
-                          return RecipeTile(
-                            recipe: recipe,
-                            onPress: () => Navigator.of(context).push(
-                              RecipeDetailsPage.route(
-                                bloc: context.read<RecipesBloc>(),
-                                recipe: recipe,
-                                library: library,
-                              ),
-                            ),
+                          return _RecipeListTile(
+                            recipe: visible[index],
+                            library: library,
                           );
                         },
                       ),
               ),
-              // The deck is the whole library, so the button stays while a
-              // search or tag filter hides recipes.
+              // The picker draws its decks from the whole library, so the
+              // button stays while a search or tag filter hides recipes.
               if (libraryRecipes.isNotEmpty)
-                PositionedDirectional(
+                const PositionedDirectional(
                   end: 0,
                   bottom: AppSpacing.spacing200,
-                  child: _QuizButton(recipes: libraryRecipes),
+                  child: _QuizButton(),
                 ),
             ],
           ),
@@ -171,18 +164,44 @@ class _RecipeList extends StatelessWidget {
   }
 }
 
-class _QuizButton extends StatelessWidget {
-  const _QuizButton({required this.recipes});
+/// A [RecipeTile] that selects only its own recipe's problematic flag, so a
+/// graded card rebuilds the tiles it changes rather than the whole list.
+class _RecipeListTile extends StatelessWidget {
+  const _RecipeListTile({required this.recipe, required this.library});
 
-  final List<Recipe> recipes;
+  final Recipe recipe;
+  final Library library;
+
+  @override
+  Widget build(BuildContext context) {
+    final problematic = context.select<QuizStatsBloc, bool>(
+      (bloc) => bloc.state.statsFor(recipe.id)?.isProblematic ?? false,
+    );
+    return RecipeTile(
+      recipe: recipe,
+      problematic: problematic,
+      onPress: () => Navigator.of(context).push(
+        RecipeDetailsPage.route(
+          bloc: context.read<RecipesBloc>(),
+          recipe: recipe,
+          library: library,
+        ),
+      ),
+    );
+  }
+}
+
+class _QuizButton extends StatelessWidget {
+  const _QuizButton();
 
   @override
   Widget build(BuildContext context) {
     return FButton(
       mainAxisSize: MainAxisSize.min,
       prefix: const Icon(FLucideIcons.layers),
-      onPress: () => Navigator.of(context).push(
-        QuizPage.route(bloc: context.read<RecipesBloc>(), recipes: recipes),
+      onPress: () => showQuizDeckSheet(
+        context,
+        bloc: context.read<RecipesBloc>(),
       ),
       child: Text(context.l10n.quizStartLabel),
     );

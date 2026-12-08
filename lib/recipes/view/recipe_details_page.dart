@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/l10n/l10n.dart';
+import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:membar/ui/ui.dart';
 import 'package:recipes_repository/recipes_repository.dart';
@@ -24,8 +25,9 @@ class RecipeDetailsPage extends StatefulWidget {
 
   /// The route that pushes this page, re-providing [bloc].
   ///
-  /// The pushed route sits above the provider `RecipesPage` created, so without
-  /// re-providing it here the page would throw `ProviderNotFoundException`.
+  /// The pushed route sits above the provider `RecipesPage` created, so
+  /// without re-providing it here the page would throw
+  /// `ProviderNotFoundException`.
   static Route<void> route({
     required RecipesBloc bloc,
     required Recipe recipe,
@@ -148,6 +150,7 @@ class _RecipeDetailsPageState extends State<RecipeDetailsPage> {
                 title: l10n.recipeNotesSectionTitle,
                 children: [Text(recipe.notes)],
               ),
+            RecipeStatsSection(recipeId: recipe.id),
           ],
         ),
       ),
@@ -183,7 +186,7 @@ class _Section extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 8,
-        children: [RecipeSectionTitle(title), ...children],
+        children: [SectionTitle(title), ...children],
       ),
     );
   }

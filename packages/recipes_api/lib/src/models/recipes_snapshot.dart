@@ -24,7 +24,11 @@ class RecipesSnapshot extends Equatable {
   /// Every library that exists, in creation order.
   final List<Library> libraries;
 
-  /// Every recipe that exists, across all libraries.
+  /// Every recipe that exists, across all libraries, in creation order.
+  ///
+  /// The order is a contract: a recipe has no creation timestamp, so callers
+  /// read recency from its position, and a store that cannot keep the order
+  /// must add one.
   final List<Recipe> recipes;
 
   /// Every ingredient library that exists, in creation order.

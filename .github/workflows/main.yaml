@@ -38,6 +38,22 @@ jobs:
       flutter_version: "3.47.x"
       working_directory: packages/local_storage_recipes_api
 
+  build-quiz-stats-api:
+    uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/dart_package.yml@v1
+    with:
+      working_directory: packages/quiz_stats_api
+
+  build-quiz-stats-repository:
+    uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/dart_package.yml@v1
+    with:
+      working_directory: packages/quiz_stats_repository
+
+  build-local-storage-quiz-stats-api:
+    uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/flutter_package.yml@v1
+    with:
+      flutter_version: "3.47.x"
+      working_directory: packages/local_storage_quiz_stats_api
+
   build-starter-recipes:
     uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/flutter_package.yml@v1
     with:

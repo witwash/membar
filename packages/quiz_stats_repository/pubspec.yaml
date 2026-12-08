@@ -1,0 +1,16 @@
+name: quiz_stats_repository
+description: A repository that records quiz answers and exposes each recipe's quiz stats to the app.
+version: 0.1.0+1
+publish_to: none
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  quiz_stats_api:
+    path: ../quiz_stats_api
+
+dev_dependencies:
+  mocktail: ^1.0.5
+  test: ^1.31.1
+  very_good_analysis: ^10.3.0

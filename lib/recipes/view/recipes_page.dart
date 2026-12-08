@@ -7,7 +7,7 @@ import 'package:starter_recipes_repository/starter_recipes_repository.dart';
 /// The app's home route: the recipe list of the active library.
 ///
 /// It creates the one [RecipesBloc] that backs every recipe screen. The pushed
-/// routes sit above this provider, so each of them re-provides this instance
+/// routes sit above this provider, so each of them re-provides the instance
 /// with `BlocProvider.value`.
 class RecipesPage extends StatelessWidget {
   /// Creates a [RecipesPage].
