@@ -1256,6 +1256,17 @@ void main() {
         },
       );
 
+      test("keeps a stripped recipe's image file name", () async {
+        await open(recipes: [negroni.withImageFileName('a.jpg')]);
+
+        await api.deleteIngredient(gin.id);
+
+        expect(
+          (await api.watch().first).recipes.single.imageFileName,
+          equals('a.jpg'),
+        );
+      });
+
       test(
         'writes the recipes, then the ingredients, and emits one snapshot',
         () async {
@@ -1693,6 +1704,33 @@ void main() {
             plugin.getString(LocalStorageRecipesApi.kRecipesKey)!,
           ) as List<dynamic>;
           expect(jsonEncode(stored[1]), equals(jsonEncode(v60.toJson())));
+        },
+      );
+
+      test(
+        "keeps a conformed recipe's image file name",
+        () async {
+          await open(
+            recipes: [
+              cocktail('r1', {
+                garnish.id: 'Orange',
+              }).withImageFileName('a.jpg'),
+            ],
+          );
+
+          await api.saveLibrary(
+            cocktailsWith([
+              glassware,
+              FieldDefinition(
+                id: garnish.id,
+                label: garnish.label,
+                type: FieldType.text,
+              ),
+            ]),
+          );
+
+          final snapshot = await api.watch().first;
+          expect(snapshot.recipes.single.imageFileName, equals('a.jpg'));
         },
       );
 

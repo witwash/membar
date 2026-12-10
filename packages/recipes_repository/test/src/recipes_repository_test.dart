@@ -1,9 +1,14 @@
+import 'dart:io';
+
 import 'package:mocktail/mocktail.dart';
+import 'package:recipe_image_store/recipe_image_store.dart';
 import 'package:recipes_api/recipes_api.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 import 'package:test/test.dart';
 
 class _MockRecipesApi extends Mock implements RecipesApi {}
+
+class _MockRecipeImageStore extends Mock implements RecipeImageStore {}
 
 class _FakeRecipe extends Fake implements Recipe {}
 
@@ -23,15 +28,42 @@ void main() {
 
   group('RecipesRepository', () {
     late RecipesApi api;
+    late RecipeImageStore imageStore;
     late RecipesRepository repository;
+
+    void stubRecipes(List<Recipe> recipes) {
+      when(() => api.watch()).thenAnswer(
+        (_) => Stream.value(
+          RecipesSnapshot(
+            libraries: const [],
+            recipes: recipes,
+            ingredientLibraries: const [],
+            ingredients: const [],
+            activeLibraryId: 'l1',
+          ),
+        ),
+      );
+    }
 
     setUp(() {
       api = _MockRecipesApi();
-      repository = RecipesRepository(recipesApi: api);
+      imageStore = _MockRecipeImageStore();
+      repository = RecipesRepository(recipesApi: api, imageStore: imageStore);
+      stubRecipes(const []);
+      when(() => imageStore.delete(any())).thenAnswer((_) async {});
     });
 
     test('can be instantiated', () {
-      expect(RecipesRepository(recipesApi: api), isNotNull);
+      expect(
+        RecipesRepository(recipesApi: api, imageStore: imageStore),
+        isNotNull,
+      );
+    });
+
+    test("imageDirectory returns the store's path", () {
+      when(() => imageStore.directory).thenReturn(Directory('/photos'));
+
+      expect(repository.imageDirectory, equals('/photos'));
     });
 
     group('watch', () {
@@ -72,6 +104,140 @@ void main() {
           throwsA(isA<IngredientNotFoundException>()),
         );
       });
+
+      group('with a photo', () {
+        final negroni = Recipe(id: 'r1', libraryId: 'l1', name: 'Negroni');
+
+        setUp(() {
+          when(() => api.saveRecipe(any())).thenAnswer((_) async {});
+          when(
+            () => imageStore.save(any()),
+          ).thenAnswer((_) async => 'new.jpg');
+        });
+
+        test(
+          'copies the source in, then saves the recipe under its name',
+          () async {
+            await repository.saveRecipe(negroni, imageSourcePath: '/tmp/a.jpg');
+
+            verifyInOrder([
+              () => imageStore.save('/tmp/a.jpg'),
+              () => api.saveRecipe(negroni.withImageFileName('new.jpg')),
+            ]);
+          },
+        );
+
+        test('lets the source path win over the recipe file name', () async {
+          await repository.saveRecipe(
+            negroni.withImageFileName('stale.jpg'),
+            imageSourcePath: '/tmp/a.jpg',
+          );
+
+          verify(
+            () => api.saveRecipe(negroni.withImageFileName('new.jpg')),
+          ).called(1);
+        });
+
+        test('discards the replaced photo after the recipe write', () async {
+          stubRecipes([negroni.withImageFileName('old.jpg')]);
+
+          await repository.saveRecipe(
+            negroni.withImageFileName('old.jpg'),
+            imageSourcePath: '/tmp/a.jpg',
+          );
+
+          verifyInOrder([
+            () => api.saveRecipe(negroni.withImageFileName('new.jpg')),
+            () => imageStore.delete('old.jpg'),
+          ]);
+        });
+
+        test('discards a removed photo after the recipe write', () async {
+          stubRecipes([negroni.withImageFileName('old.jpg')]);
+
+          await repository.saveRecipe(negroni);
+
+          verifyInOrder([
+            () => api.saveRecipe(negroni),
+            () => imageStore.delete('old.jpg'),
+          ]);
+        });
+
+        test('discards nothing on an untouched save', () async {
+          final withPhoto = negroni.withImageFileName('old.jpg');
+          stubRecipes([withPhoto]);
+
+          await repository.saveRecipe(withPhoto);
+
+          verify(() => api.saveRecipe(withPhoto)).called(1);
+          verifyNever(() => imageStore.save(any()));
+          verifyNever(() => imageStore.delete(any()));
+        });
+
+        test(
+          'discards the copy and rethrows when the recipe write fails',
+          () async {
+            stubRecipes([negroni.withImageFileName('old.jpg')]);
+            when(
+              () => api.saveRecipe(any()),
+            ).thenThrow(const RecipeNameTakenException('Negroni'));
+
+            await expectLater(
+              () => repository.saveRecipe(
+                negroni.withImageFileName('old.jpg'),
+                imageSourcePath: '/tmp/a.jpg',
+              ),
+              throwsA(isA<RecipeNameTakenException>()),
+            );
+
+            verify(() => imageStore.delete('new.jpg')).called(1);
+            verifyNever(() => imageStore.delete('old.jpg'));
+          },
+        );
+
+        test(
+          'rethrows without a discard when a photo-less write fails',
+          () async {
+            when(
+              () => api.saveRecipe(any()),
+            ).thenThrow(const RecipesPersistenceException('disk full'));
+
+            await expectLater(
+              () => repository.saveRecipe(negroni),
+              throwsA(isA<RecipesPersistenceException>()),
+            );
+
+            verifyNever(() => imageStore.delete(any()));
+          },
+        );
+
+        test(
+          'throws RecipesPersistenceException and never writes when the copy '
+          'fails',
+          () async {
+            when(
+              () => imageStore.save(any()),
+            ).thenThrow(const FileSystemException('gone', '/tmp/a.jpg'));
+
+            await expectLater(
+              () =>
+                  repository.saveRecipe(negroni, imageSourcePath: '/tmp/a.jpg'),
+              throwsA(isA<RecipesPersistenceException>()),
+            );
+
+            verifyNever(() => api.saveRecipe(any()));
+          },
+        );
+
+        test('swallows a failed discard', () async {
+          stubRecipes([negroni.withImageFileName('old.jpg')]);
+          when(
+            () => imageStore.delete(any()),
+          ).thenThrow(const FileSystemException('busy', 'old.jpg'));
+
+          await expectLater(repository.saveRecipe(negroni), completes);
+        });
+      });
     });
 
     group('deleteRecipe', () {
@@ -81,6 +247,30 @@ void main() {
         await repository.deleteRecipe('r1');
 
         verify(() => api.deleteRecipe('r1')).called(1);
+      });
+
+      test('discards its photo after the delete', () async {
+        stubRecipes([
+          Recipe(
+            id: 'r1',
+            libraryId: 'l1',
+            name: 'Negroni',
+          ).withImageFileName('a.jpg'),
+          Recipe(
+            id: 'r2',
+            libraryId: 'l1',
+            name: 'Boulevardier',
+          ).withImageFileName('b.jpg'),
+        ]);
+        when(() => api.deleteRecipe(any())).thenAnswer((_) async {});
+
+        await repository.deleteRecipe('r1');
+
+        verifyInOrder([
+          () => api.deleteRecipe('r1'),
+          () => imageStore.delete('a.jpg'),
+        ]);
+        verifyNever(() => imageStore.delete('b.jpg'));
       });
 
       test('passes a RecipeNotFoundException through untranslated', () {
@@ -274,6 +464,39 @@ void main() {
 
         verify(() => api.deleteLibrary('l1', successorId: 'l2')).called(1);
       });
+
+      test(
+        "discards its own recipes' photos after the delete",
+        () async {
+          stubRecipes([
+            Recipe(
+              id: 'r1',
+              libraryId: 'l1',
+              name: 'Negroni',
+            ).withImageFileName('a.jpg'),
+            Recipe(id: 'r2', libraryId: 'l1', name: 'Americano'),
+            Recipe(
+              id: 'r3',
+              libraryId: 'l2',
+              name: 'V60',
+            ).withImageFileName('c.jpg'),
+          ]);
+          when(
+            () => api.deleteLibrary(
+              any(),
+              successorId: any(named: 'successorId'),
+            ),
+          ).thenAnswer((_) async {});
+
+          await repository.deleteLibrary('l1', successorId: 'l2');
+
+          verifyInOrder([
+            () => api.deleteLibrary('l1', successorId: 'l2'),
+            () => imageStore.delete('a.jpg'),
+          ]);
+          verifyNever(() => imageStore.delete('c.jpg'));
+        },
+      );
 
       test('passes a LibraryNotFoundException through untranslated', () {
         when(

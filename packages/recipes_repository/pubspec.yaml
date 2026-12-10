@@ -7,6 +7,8 @@ environment:
   sdk: ^3.13.4
 
 dependencies:
+  recipe_image_store:
+    path: ../recipe_image_store
   recipes_api:
     path: ../recipes_api
 

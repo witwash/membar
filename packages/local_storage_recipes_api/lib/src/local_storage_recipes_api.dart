@@ -385,6 +385,7 @@ class LocalStorageRecipesApi extends RecipesApi {
           tags: recipe.tags,
           notes: recipe.notes,
           fieldValues: recipe.fieldValues,
+          imageFileName: recipe.imageFileName,
         ),
   ];
 
@@ -443,6 +444,7 @@ class LocalStorageRecipesApi extends RecipesApi {
                   final field => conformed(field, value),
                 },
             },
+            imageFileName: recipe.imageFileName,
           ),
     ];
   }

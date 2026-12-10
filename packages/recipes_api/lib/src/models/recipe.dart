@@ -28,6 +28,7 @@ class Recipe extends Equatable {
     List<String> tags = const [],
     this.notes = '',
     Map<String, Object?> fieldValues = const {},
+    this.imageFileName,
   }) : assert(name.trim().isNotEmpty, 'A recipe name must not be blank.'),
        id = id ?? const Uuid().v4(),
        name = name.trim(),
@@ -69,6 +70,24 @@ class Recipe extends Equatable {
   /// subscripting this map directly.
   final Map<String, Object?> fieldValues;
 
+  /// The name of the recipe's cover photo file, relative to the directory the
+  /// app keeps photos in, or null when the recipe has none.
+  final String? imageFileName;
+
+  /// A copy of this recipe carrying [imageFileName] in place of its own; null
+  /// clears it.
+  Recipe withImageFileName(String? imageFileName) => Recipe(
+    id: id,
+    libraryId: libraryId,
+    name: name,
+    ingredients: ingredients,
+    steps: steps,
+    tags: tags,
+    notes: notes,
+    fieldValues: fieldValues,
+    imageFileName: imageFileName,
+  );
+
   /// The [String] value stored for [fieldId], or null when the field has no
   /// value or holds something other than a non-blank [String].
   String? textValue(String fieldId) {
@@ -103,6 +122,7 @@ class Recipe extends Equatable {
     tags,
     notes,
     fieldValues,
+    imageFileName,
   ];
 
   static Map<String, Object?> _normalizeFieldValues(

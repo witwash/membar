@@ -1,0 +1,15 @@
+name: recipe_image_store
+description: Keeps recipe cover photo files in a directory handed to it.
+version: 0.1.0+1
+publish_to: none
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  path: ^1.9.1
+  uuid: ^4.6.0
+
+dev_dependencies:
+  test: ^1.31.1
+  very_good_analysis: ^10.3.0

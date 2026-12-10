@@ -32,6 +32,11 @@ jobs:
     with:
       working_directory: packages/recipes_repository
 
+  build-recipe-image-store:
+    uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/dart_package.yml@v1
+    with:
+      working_directory: packages/recipe_image_store
+
   build-local-storage-recipes-api:
     uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/flutter_package.yml@v1
     with:

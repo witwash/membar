@@ -209,6 +209,7 @@ void main() {
         tags: const ['bitter'],
         notes: 'Classic',
         fieldValues: const {'f1': 'Coupe'},
+        imageFileName: 'a.jpg',
       );
 
       expect(build(), equals(build()));
@@ -216,6 +217,38 @@ void main() {
         build(),
         isNot(equals(Recipe(id: 'r2', libraryId: 'l1', name: 'Negroni'))),
       );
+      expect(build(), isNot(equals(build().withImageFileName('b.jpg'))));
+    });
+
+    group('withImageFileName', () {
+      final recipe = Recipe(
+        id: 'r1',
+        libraryId: 'l1',
+        name: 'Negroni',
+        ingredients: [Ingredient(catalogId: 'i1')],
+        steps: const ['Stir'],
+        tags: const ['bitter'],
+        notes: 'Classic',
+        fieldValues: const {'f1': 'Coupe'},
+      );
+
+      test('sets the file name and keeps every other field', () {
+        final withPhoto = recipe.withImageFileName('a.jpg');
+
+        expect(withPhoto.imageFileName, equals('a.jpg'));
+        expect(withPhoto.withImageFileName(null), equals(recipe));
+      });
+
+      test('clears the file name', () {
+        expect(
+          recipe.withImageFileName('a.jpg').withImageFileName(null),
+          isA<Recipe>().having(
+            (recipe) => recipe.imageFileName,
+            'imageFileName',
+            isNull,
+          ),
+        );
+      });
     });
 
     group('json', () {
@@ -241,6 +274,17 @@ void main() {
         );
 
         expect(decoded, equals(recipe));
+      });
+
+      test('round-trips an image file name', () {
+        final recipe = buildRecipe().withImageFileName('a.jpg');
+
+        final decoded = Recipe.fromJson(
+          json.decode(json.encode(recipe.toJson())) as Map<String, dynamic>,
+        );
+
+        expect(decoded, equals(recipe));
+        expect(decoded.imageFileName, equals('a.jpg'));
       });
 
       test('serializes nested ingredients as plain maps', () {
@@ -318,6 +362,7 @@ void main() {
         expect(decoded.tags, isEmpty);
         expect(decoded.notes, isEmpty);
         expect(decoded.fieldValues, isEmpty);
+        expect(decoded.imageFileName, isNull);
       });
     });
   });

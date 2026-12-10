@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:recipe_image_store/recipe_image_store.dart';
 import 'package:recipes_api/recipes_api.dart';
 
 /// {@template recipes_repository}
@@ -6,13 +9,23 @@ import 'package:recipes_api/recipes_api.dart';
 ///
 /// It owns no storage of its own: the [RecipesApi] handed to it decides where
 /// the data lives, so swapping local storage for a remote source changes
-/// nothing above this layer.
+/// nothing above this layer. Cover photo files live in the [RecipeImageStore]
+/// handed to it, and this repository keeps them in step with the recipes that
+/// name them.
 /// {@endtemplate}
 class RecipesRepository {
   /// {@macro recipes_repository}
-  const RecipesRepository({required this._recipesApi});
+  RecipesRepository({
+    required this._recipesApi,
+    required this._imageStore,
+  });
 
   final RecipesApi _recipesApi;
+  final RecipeImageStore _imageStore;
+
+  /// The absolute path of the directory a recipe's `imageFileName` is
+  /// relative to.
+  String get imageDirectory => _imageStore.directory.path;
 
   /// Emits a [RecipesSnapshot] whenever libraries, recipes, ingredient
   /// libraries, catalog entries, or the active library change.
@@ -20,20 +33,61 @@ class RecipesRepository {
 
   /// Stores [recipe], replacing any recipe that already carries its id.
   ///
+  /// A non-null [imageSourcePath] always wins: the file there is copied in and
+  /// the recipe is stored under the copy's name, whatever `imageFileName`
+  /// [recipe] carries. Otherwise [recipe]'s `imageFileName` is kept as given,
+  /// so a null one removes the photo.
+  ///
+  /// The copy lands first, then the recipe, and only then is the photo the
+  /// recipe no longer names deleted. A failed recipe write deletes the copy
+  /// again; a failed delete leaves the old file behind, which nothing shows.
+  ///
   /// Every row must reference a catalog entry in the ingredient library of
   /// the recipe's library, and no other recipe in that library may carry the
   /// same name without regard to case. Throws a [LibraryNotFoundException]
   /// when that library does not exist, an [IngredientNotFoundException] when a
   /// row references an entry that does not exist or belongs to another
   /// ingredient library, a [RecipeNameTakenException] when the name is taken,
-  /// and a [RecipesPersistenceException] when the write fails.
-  Future<void> saveRecipe(Recipe recipe) => _recipesApi.saveRecipe(recipe);
+  /// and a [RecipesPersistenceException] when the copy or the write fails.
+  Future<void> saveRecipe(Recipe recipe, {String? imageSourcePath}) async {
+    final previous = (await _storedRecipes())
+        .where((stored) => stored.id == recipe.id)
+        .firstOrNull
+        ?.imageFileName;
 
-  /// Removes the recipe carrying [id].
+    String? copied;
+    if (imageSourcePath != null) {
+      try {
+        copied = await _imageStore.save(imageSourcePath);
+      } on FileSystemException catch (error) {
+        throw RecipesPersistenceException('could not copy the photo ($error).');
+      }
+    }
+    final stored = copied == null ? recipe : recipe.withImageFileName(copied);
+
+    try {
+      await _recipesApi.saveRecipe(stored);
+    } on Object {
+      if (copied != null) await _discardImages([copied]);
+      rethrow;
+    }
+    if (previous != null && previous != stored.imageFileName) {
+      await _discardImages([previous]);
+    }
+  }
+
+  /// Removes the recipe carrying [id], then its cover photo. A failed photo
+  /// delete leaves the file behind.
   ///
   /// Throws a [RecipeNotFoundException] when no such recipe exists, and a
   /// [RecipesPersistenceException] when the write fails.
-  Future<void> deleteRecipe(String id) => _recipesApi.deleteRecipe(id);
+  Future<void> deleteRecipe(String id) async {
+    final fileNames = _imageFileNames(
+      (await _storedRecipes()).where((recipe) => recipe.id == id),
+    );
+    await _recipesApi.deleteRecipe(id);
+    await _discardImages(fileNames);
+  }
 
   /// Stores [ingredient] in the catalog, replacing any entry that already
   /// carries its id.
@@ -121,7 +175,8 @@ class RecipesRepository {
     recipes: recipes,
   );
 
-  /// Removes the library carrying [id] along with every recipe in it.
+  /// Removes the library carrying [id] along with every recipe in it, then
+  /// those recipes' cover photos. A failed photo delete leaves the file behind.
   ///
   /// [successorId] names the library that becomes the active one when [id]
   /// was. The library's ingredient library and its entries stay.
@@ -129,8 +184,13 @@ class RecipesRepository {
   /// Throws a [LibraryNotFoundException] when [id] matches no library or
   /// [successorId] matches no *other* library, and a
   /// [RecipesPersistenceException] when a write fails.
-  Future<void> deleteLibrary(String id, {required String successorId}) =>
-      _recipesApi.deleteLibrary(id, successorId: successorId);
+  Future<void> deleteLibrary(String id, {required String successorId}) async {
+    final fileNames = _imageFileNames(
+      (await _storedRecipes()).where((recipe) => recipe.libraryId == id),
+    );
+    await _recipesApi.deleteLibrary(id, successorId: successorId);
+    await _discardImages(fileNames);
+  }
 
   /// Releases everything the underlying api holds. It cannot be used
   /// afterwards.
@@ -139,4 +199,23 @@ class RecipesRepository {
   /// lifetime — but a test that constructs one must, or its api's stream
   /// outlives the test file.
   Future<void> close() => _recipesApi.close();
+
+  Future<List<Recipe>> _storedRecipes() async =>
+      (await _recipesApi.watch().first).recipes;
+
+  static List<String> _imageFileNames(Iterable<Recipe> recipes) => [
+    for (final recipe in recipes) ?recipe.imageFileName,
+  ];
+
+  // Every photo delete goes through here, so a later "recently deleted" hold
+  // has one place to move files aside instead.
+  Future<void> _discardImages(Iterable<String> fileNames) async {
+    for (final fileName in fileNames) {
+      try {
+        await _imageStore.delete(fileName);
+      } on FileSystemException {
+        // A file no recipe names is never shown; known issues records it.
+      }
+    }
+  }
 }

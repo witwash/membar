@@ -24,6 +24,7 @@ Recipe _$RecipeFromJson(Map<String, dynamic> json) => Recipe(
       const [],
   notes: json['notes'] as String? ?? '',
   fieldValues: json['fieldValues'] as Map<String, dynamic>? ?? const {},
+  imageFileName: json['imageFileName'] as String?,
 );
 
 Map<String, dynamic> _$RecipeToJson(Recipe instance) => <String, dynamic>{
@@ -35,4 +36,5 @@ Map<String, dynamic> _$RecipeToJson(Recipe instance) => <String, dynamic>{
   'tags': instance.tags,
   'notes': instance.notes,
   'fieldValues': instance.fieldValues,
+  'imageFileName': instance.imageFileName,
 };

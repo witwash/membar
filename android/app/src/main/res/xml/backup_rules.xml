@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 (API 30) and below. Auto Backup skips the whole backup, recipes
+     included, once it passes 25 MB, so cover photos stay out of it. -->
+<full-backup-content>
+    <exclude domain="file" path="recipe_images/" />
+</full-backup-content>

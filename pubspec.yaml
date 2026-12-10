@@ -28,8 +28,11 @@ dependencies:
   # forui 0.26+ is built on material_ui, so Material widgets must come from it:
   # flutter/material.dart's types and Theme are a separate, incompatible set.
   material_ui: ^1.5.0
+  path_provider: ^2.1.6
   quiz_stats_repository:
     path: packages/quiz_stats_repository
+  recipe_image_store:
+    path: packages/recipe_image_store
   recipes_repository:
     path: packages/recipes_repository
   shared_preferences: ^2.5.3

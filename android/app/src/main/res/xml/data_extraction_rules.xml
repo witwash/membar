@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 (API 31) and above. Cloud backup skips the whole backup,
+     recipes included, once it passes 25 MB, so cover photos stay out of it.
+     Device-to-device transfer has no such cap and keeps them. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="recipe_images/" />
+    </cloud-backup>
+</data-extraction-rules>
