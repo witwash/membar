@@ -53,6 +53,34 @@ void main() {
         RecipesState(ingredientLibraries: [cocktailsPantry]),
         isNot(RecipesState(ingredientLibraries: [coffeeShelf])),
       );
+      expect(
+        const RecipesState(imageDirectory: '/a'),
+        isNot(const RecipesState(imageDirectory: '/b')),
+      );
+    });
+
+    group('imagePath', () {
+      const withDirectory = RecipesState(imageDirectory: '/support/images');
+
+      test('is null without a file name', () {
+        expect(withDirectory.imagePath(null), isNull);
+        expect(withDirectory.imagePath(''), isNull);
+      });
+
+      test('is null without a directory', () {
+        expect(const RecipesState().imagePath('a.jpg'), isNull);
+      });
+
+      test('joins the directory and the file name', () {
+        expect(withDirectory.imagePath('a.jpg'), '/support/images/a.jpg');
+      });
+
+      test('survives copyWith', () {
+        expect(
+          withDirectory.copyWith(searchTerm: 'neg').imagePath('a.jpg'),
+          '/support/images/a.jpg',
+        );
+      });
     });
 
     group('activeLibrary', () {

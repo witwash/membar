@@ -19,7 +19,9 @@ class RecipesBloc extends Bloc<RecipesEvent, RecipesState> {
   RecipesBloc({
     required this._recipesRepository,
     required this._starterRecipesRepository,
-  }) : super(const RecipesState()) {
+  }) : super(
+         RecipesState(imageDirectory: _recipesRepository.imageDirectory),
+       ) {
     on<RecipesSubscriptionRequested>(
       _onSubscriptionRequested,
       transformer: restartable(),

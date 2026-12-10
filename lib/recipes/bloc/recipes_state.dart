@@ -41,6 +41,7 @@ final class RecipesState extends Equatable {
     this.searchTerm = '',
     this.activeTags = const {},
     this.movedFieldId,
+    this.imageDirectory = '',
   });
 
   /// How the subscription to the repository is faring.
@@ -83,6 +84,22 @@ final class RecipesState extends Equatable {
   /// move: moves queue, so by the time one reports back the screen may have
   /// dispatched another.
   final String? movedFieldId;
+
+  /// The absolute path of the directory a recipe's `imageFileName` is
+  /// relative to. Blank until the bloc seeds it.
+  final String imageDirectory;
+
+  /// The absolute path of the photo stored as [fileName], or null when there
+  /// is no file name or no [imageDirectory] to resolve it against.
+  ///
+  /// Takes a name rather than a recipe, so the editor can resolve a name it
+  /// holds that no stored recipe carries yet.
+  String? imagePath(String? fileName) {
+    if (fileName == null || fileName.isEmpty || imageDirectory.isEmpty) {
+      return null;
+    }
+    return '$imageDirectory/$fileName';
+  }
 
   /// The library being browsed, or null before the first snapshot arrives.
   ///
@@ -324,6 +341,7 @@ final class RecipesState extends Equatable {
     String? searchTerm,
     Set<String>? activeTags,
     String? movedFieldId,
+    String? imageDirectory,
   }) {
     return RecipesState(
       status: status ?? this.status,
@@ -337,6 +355,7 @@ final class RecipesState extends Equatable {
       searchTerm: searchTerm ?? this.searchTerm,
       activeTags: activeTags ?? this.activeTags,
       movedFieldId: movedFieldId ?? this.movedFieldId,
+      imageDirectory: imageDirectory ?? this.imageDirectory,
     );
   }
 
@@ -353,5 +372,6 @@ final class RecipesState extends Equatable {
     searchTerm,
     activeTags,
     movedFieldId,
+    imageDirectory,
   ];
 }

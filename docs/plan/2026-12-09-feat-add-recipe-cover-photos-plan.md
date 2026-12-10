@@ -365,7 +365,7 @@ Future<void> _discardImages(Iterable<String> fileNames);           // swallows F
 
 ### Phase 2: Show the photo
 
-- **Status:** Not started
+- **Status:** Done
 - **Scope:** `RecipesState.imageDirectory`, the `RecipeImage` widget, and the photo on the list
   tile and on details, with the placeholder fallback.
 - **Files touched:** `lib/recipes/bloc/recipes_{bloc,state}.dart`, `lib/recipes/widgets/{recipe_image,recipe_tile,recipe_placeholder_image,widgets}.dart`, `lib/recipes/view/{recipes_view,recipe_details_page}.dart`, `lib/l10n/arb/app_en.arb`, `test/app/view/app_test.dart`, `test/recipes/**`

@@ -2,11 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
 import 'package:membar/l10n/l10n.dart';
 
-/// The image slot a recipe reserves, standing in for a photo until image
-/// picking ships.
-///
-/// It always renders the placeholder: `Recipe` carries no image path this
-/// slice, so there is nothing else it could render.
+/// The image slot of a recipe with no photo, or with one that cannot be read.
 class RecipePlaceholderImage extends StatelessWidget {
   /// Creates a [RecipePlaceholderImage] of [size] logical pixels square.
   const RecipePlaceholderImage({this.size = 48, super.key});

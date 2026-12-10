@@ -110,6 +110,31 @@ void main() {
       expect(find.byType(RecipePlaceholderImage), findsOneWidget);
     });
 
+    testWidgets('renders the photo, labelled with the name, when the recipe '
+        'has one', (tester) async {
+      whenListen(
+        recipesBloc,
+        states.stream,
+        initialState: RecipesState(
+          ingredientLibraries: [cocktailsPantry],
+          ingredients: [ginIngredient, ice],
+          imageDirectory: '/support/images',
+        ),
+      );
+
+      await pumpDetails(
+        tester,
+        recipe: negroni.withImageFileName('negroni.jpg'),
+        library: cocktailsLibrary,
+      );
+
+      final image = tester.widget<RecipeImage>(find.byType(RecipeImage));
+      expect(image.path, '/support/images/negroni.jpg');
+      expect(image.size, 120);
+      expect(find.byType(RecipePlaceholderImage), findsNothing);
+      expect(find.bySemanticsLabel('Photo of Negroni'), findsOneWidget);
+    });
+
     testWidgets('does not render the library switcher', (tester) async {
       await pumpDetails(
         tester,

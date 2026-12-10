@@ -17,6 +17,7 @@ void main() {
 
     setUp(() {
       recipesRepository = _MockRecipesRepository();
+      when(() => recipesRepository.imageDirectory).thenReturn('');
       when(recipesRepository.watch).thenAnswer(
         (_) => Stream.value(
           RecipesSnapshot(

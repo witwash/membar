@@ -103,7 +103,13 @@ class _RecipeDetailsPageState extends State<RecipeDetailsPage> {
         child: ListView(
           children: [
             if (_deleteFailed) FailureBanner(l10n.recipeDeleteFailure),
-            const Center(child: RecipePlaceholderImage(size: 120)),
+            Center(
+              child: RecipeImage(
+                path: state.imagePath(recipe.imageFileName),
+                semanticLabel: l10n.recipePhotoLabel(recipe.name),
+                size: 120,
+              ),
+            ),
             if (schemaFields.isNotEmpty)
               _Section(
                 title: l10n.recipeDetailsSectionTitle,

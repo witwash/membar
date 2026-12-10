@@ -28,6 +28,7 @@ void main() {
 
     setUp(() {
       recipesRepository = _MockRecipesRepository();
+      when(() => recipesRepository.imageDirectory).thenReturn('');
       starterRecipesRepository = _MockStarterRecipesRepository();
       quizStatsRepository = _MockQuizStatsRepository();
       when(

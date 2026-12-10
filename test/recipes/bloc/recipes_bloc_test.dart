@@ -68,6 +68,7 @@ void main() {
     setUp(() {
       repository = _MockRecipesRepository();
       starterRepository = _MockStarterRecipesRepository();
+      when(() => repository.imageDirectory).thenReturn('');
     });
 
     test('initial state has nothing loaded', () {
@@ -75,6 +76,14 @@ void main() {
       addTearDown(bloc.close);
 
       expect(bloc.state, const RecipesState());
+    });
+
+    test("initial state carries the repository's image directory", () {
+      when(() => repository.imageDirectory).thenReturn('/support/images');
+      final bloc = buildBloc();
+      addTearDown(bloc.close);
+
+      expect(bloc.state.imageDirectory, '/support/images');
     });
 
     group('RecipesSubscriptionRequested', () {
@@ -1138,7 +1147,9 @@ void main() {
         ],
         verify: (_) {
           verifyZeroInteractions(starterRepository);
-          verifyZeroInteractions(repository);
+          // The bloc reads the image directory once, as it is built.
+          verify(() => repository.imageDirectory).called(1);
+          verifyNoMoreInteractions(repository);
         },
       );
 

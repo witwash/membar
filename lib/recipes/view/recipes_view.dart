@@ -177,8 +177,12 @@ class _RecipeListTile extends StatelessWidget {
     final problematic = context.select<QuizStatsBloc, bool>(
       (bloc) => bloc.state.statsFor(recipe.id)?.isProblematic ?? false,
     );
+    final imagePath = context.select<RecipesBloc, String?>(
+      (bloc) => bloc.state.imagePath(recipe.imageFileName),
+    );
     return RecipeTile(
       recipe: recipe,
+      imagePath: imagePath,
       problematic: problematic,
       onPress: () => Navigator.of(context).push(
         RecipeDetailsPage.route(

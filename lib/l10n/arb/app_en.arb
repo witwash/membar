@@ -54,6 +54,16 @@
     "@recipeImagePlaceholderLabel": {
         "description": "Accessibility label for the placeholder standing in for a recipe photo"
     },
+    "recipePhotoLabel": "Photo of {recipe}",
+    "@recipePhotoLabel": {
+        "description": "Accessibility label for a recipe's cover photo",
+        "placeholders": {
+            "recipe": {
+                "type": "String",
+                "example": "Negroni"
+            }
+        }
+    },
     "recipeDetailsSectionTitle": "Details",
     "@recipeDetailsSectionTitle": {
         "description": "Heading above the schema fields on the recipe details screen"
