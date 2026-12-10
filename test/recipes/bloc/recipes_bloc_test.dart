@@ -152,6 +152,26 @@ void main() {
         verify: (_) => verify(() => repository.saveRecipe(negroni)).called(1),
       );
 
+      blocTest<RecipesBloc, RecipesState>(
+        'forwards the image source path to the repository',
+        setUp: () => when(
+          () => repository.saveRecipe(
+            any(),
+            imageSourcePath: any(named: 'imageSourcePath'),
+          ),
+        ).thenAnswer((_) async {}),
+        build: buildBloc,
+        act: (bloc) => bloc.add(
+          RecipesRecipeSaved(negroni, imageSourcePath: '/tmp/picked.jpg'),
+        ),
+        verify: (_) => verify(
+          () => repository.saveRecipe(
+            negroni,
+            imageSourcePath: '/tmp/picked.jpg',
+          ),
+        ).called(1),
+      );
+
       for (final (reason, exception) in <(String, Exception)>[
         ('its library is gone', const LibraryNotFoundException('l1')),
         ("a row's entry is gone", const IngredientNotFoundException('i1')),

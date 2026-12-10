@@ -246,6 +246,42 @@
     "@recipeEditorSaveFailure": {
         "description": "Shown in the editor when a save fails, keeping the user on the form"
     },
+    "recipeEditorPhotoAdd": "Add photo",
+    "@recipeEditorPhotoAdd": {
+        "description": "Button in the recipe editor that adds a cover photo to a recipe that has none"
+    },
+    "recipeEditorPhotoChange": "Change photo",
+    "@recipeEditorPhotoChange": {
+        "description": "Button in the recipe editor that replaces the recipe's cover photo"
+    },
+    "recipeEditorPhotoRemove": "Remove photo",
+    "@recipeEditorPhotoRemove": {
+        "description": "Button in the recipe editor that removes the recipe's cover photo"
+    },
+    "recipeEditorPhotoPreviewLabel": "Cover photo",
+    "@recipeEditorPhotoPreviewLabel": {
+        "description": "Accessibility label for the cover photo preview in the recipe editor"
+    },
+    "recipeEditorPhotoAccessDenied": "Allow access in Settings to add a photo.",
+    "@recipeEditorPhotoAccessDenied": {
+        "description": "Shown under the cover photo when the user has refused the app access to the camera or photo library"
+    },
+    "recipeEditorPhotoFailure": "Couldn't get that photo. Try again.",
+    "@recipeEditorPhotoFailure": {
+        "description": "Shown under the cover photo when picking or taking a photo failed for any reason other than refused access"
+    },
+    "recipePhotoSourceTitle": "Add a cover photo",
+    "@recipePhotoSourceTitle": {
+        "description": "Title of the sheet asking where a recipe's cover photo comes from"
+    },
+    "recipePhotoSourceCamera": "Take photo",
+    "@recipePhotoSourceCamera": {
+        "description": "Sheet option that opens the camera to take a recipe's cover photo"
+    },
+    "recipePhotoSourceGallery": "Choose from library",
+    "@recipePhotoSourceGallery": {
+        "description": "Sheet option that opens the photo library to pick a recipe's cover photo"
+    },
     "recipeEditorDiscardTitle": "Discard changes?",
     "@recipeEditorDiscardTitle": {
         "description": "Title of the dialog shown when leaving a dirty editor"

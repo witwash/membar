@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/l10n/l10n.dart';
@@ -22,7 +23,8 @@ class RecipeEditorPage extends StatefulWidget {
   /// [recipe] is null when adding, and the recipe being changed when editing.
   const RecipeEditorPage({required this.library, this.recipe, super.key});
 
-  /// The route that pushes this page, re-providing [bloc].
+  /// The route that pushes this page, re-providing [bloc] and creating the
+  /// [RecipeCoverCubit] for [recipe]'s photo.
   ///
   /// The pushed route sits above the provider `RecipesPage` created, so without
   /// re-providing it here the page would throw `ProviderNotFoundException`.
@@ -33,8 +35,16 @@ class RecipeEditorPage extends StatefulWidget {
   }) {
     return MaterialPageRoute<void>(
       settings: const RouteSettings(name: 'recipe-editor'),
-      builder: (_) => BlocProvider.value(
-        value: bloc,
+      builder: (_) => MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: bloc),
+          BlocProvider(
+            create: (context) => RecipeCoverCubit(
+              imagePicker: context.read<ImagePicker>(),
+              keptFileName: recipe?.imageFileName,
+            ),
+          ),
+        ],
         child: RecipeEditorPage(library: library, recipe: recipe),
       ),
     );
@@ -161,6 +171,9 @@ class _RecipeEditorPageState extends State<RecipeEditorPage> {
           bloc.state.mutation == RecipesMutation.recipeSaved &&
           bloc.state.mutationStatus == RecipesMutationStatus.loading,
     );
+    final picking = context.select<RecipeCoverCubit, bool>(
+      (cubit) => cubit.state.status == RecipeCoverStatus.picking,
+    );
 
     return RecipesMutationListener(
       mutation: RecipesMutation.recipeSaved,
@@ -185,7 +198,7 @@ class _RecipeEditorPageState extends State<RecipeEditorPage> {
               FHeaderAction(
                 icon: const Icon(FLucideIcons.check),
                 semanticsLabel: l10n.recipeEditorSaveLabel,
-                onPress: saving ? null : _save,
+                onPress: saving || picking ? null : _save,
               ),
             ],
           ),
@@ -201,6 +214,7 @@ class _RecipeEditorPageState extends State<RecipeEditorPage> {
                 spacing: 16,
                 children: [
                   if (_saveFailed) FailureBanner(l10n.recipeEditorSaveFailure),
+                  const RecipeCoverField(),
                   KeyedSubtree(
                     key: _nameKey,
                     child: FTextFormField(
@@ -314,7 +328,12 @@ class _RecipeEditorPageState extends State<RecipeEditorPage> {
     }
 
     setState(() => _saveFailed = false);
-    context.read<RecipesBloc>().add(RecipesRecipeSaved(_buildRecipe()));
+    context.read<RecipesBloc>().add(
+      RecipesRecipeSaved(
+        _buildRecipe(),
+        imageSourcePath: context.read<RecipeCoverCubit>().state.pickedPath,
+      ),
+    );
   }
 
   Future<void> _onPopInvoked(bool didPop) async {
@@ -409,6 +428,7 @@ class _RecipeEditorPageState extends State<RecipeEditorPage> {
       tags: _tagsController.value.toList(),
       notes: _notesController.text.trim(),
       fieldValues: fieldValues,
+      imageFileName: context.read<RecipeCoverCubit>().state.keptFileName,
     );
   }
 
@@ -419,17 +439,21 @@ class _RecipeEditorPageState extends State<RecipeEditorPage> {
   /// Comparing one of these against the snapshot taken when the form opened is
   /// what tells a dirty editor from a clean one, without needing a listener on
   /// every controller.
-  String _snapshot() => jsonEncode({
-    'name': _nameController.text.trim(),
-    'notes': _notesController.text.trim(),
-    'ingredients': [for (final row in _ingredientRows) row.state],
-    'steps': [for (final row in _stepRows) row.text.text.trim()],
-    'tags': _tagsController.value.toList()..sort(compareCaseInsensitive),
-    'fields': [
-      for (final field in widget.library.fields)
-        if (_fieldControllers[field.id]!.isDirty) field.id,
-    ],
-  });
+  String _snapshot() {
+    final cover = context.read<RecipeCoverCubit>().state;
+    return jsonEncode({
+      'name': _nameController.text.trim(),
+      'notes': _notesController.text.trim(),
+      'ingredients': [for (final row in _ingredientRows) row.state],
+      'steps': [for (final row in _stepRows) row.text.text.trim()],
+      'tags': _tagsController.value.toList()..sort(compareCaseInsensitive),
+      'fields': [
+        for (final field in widget.library.fields)
+          if (_fieldControllers[field.id]!.isDirty) field.id,
+      ],
+      'photo': [cover.keptFileName, cover.pickedPath],
+    });
+  }
 }
 
 class _IngredientsSection extends StatelessWidget {

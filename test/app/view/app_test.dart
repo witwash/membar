@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/app/app.dart';
 import 'package:membar/logging/logging.dart';
@@ -20,13 +21,17 @@ class _MockStarterRecipesRepository extends Mock
 
 class _MockQuizStatsRepository extends Mock implements QuizStatsRepository {}
 
+class _MockImagePicker extends Mock implements ImagePicker {}
+
 void main() {
   group('App', () {
     late RecipesRepository recipesRepository;
     late StarterRecipesRepository starterRecipesRepository;
     late QuizStatsRepository quizStatsRepository;
+    late ImagePicker imagePicker;
 
     setUp(() {
+      imagePicker = _MockImagePicker();
       recipesRepository = _MockRecipesRepository();
       when(() => recipesRepository.imageDirectory).thenReturn('');
       starterRecipesRepository = _MockStarterRecipesRepository();
@@ -51,6 +56,7 @@ void main() {
       recipesRepository: recipesRepository,
       starterRecipesRepository: starterRecipesRepository,
       quizStatsRepository: quizStatsRepository,
+      imagePicker: imagePicker,
       talker: talker,
     );
 
@@ -69,6 +75,7 @@ void main() {
         same(starterRecipesRepository),
       );
       expect(context.read<QuizStatsRepository>(), same(quizStatsRepository));
+      expect(context.read<ImagePicker>(), same(imagePicker));
     });
 
     testWidgets('provides a stats bloc subscribed to the repository', (

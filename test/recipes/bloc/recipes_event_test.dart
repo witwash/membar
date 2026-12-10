@@ -21,6 +21,19 @@ void main() {
       expect(RecipesRecipeSaved(recipe), isNot(RecipesRecipeSaved(other)));
     });
 
+    test('RecipesRecipeSaved carries the image source path', () {
+      final recipe = Recipe(id: 'r1', libraryId: 'l1', name: 'Negroni');
+
+      expect(
+        RecipesRecipeSaved(recipe, imageSourcePath: '/tmp/a.jpg'),
+        RecipesRecipeSaved(recipe, imageSourcePath: '/tmp/a.jpg'),
+      );
+      expect(
+        RecipesRecipeSaved(recipe, imageSourcePath: '/tmp/a.jpg'),
+        isNot(RecipesRecipeSaved(recipe)),
+      );
+    });
+
     test('RecipesRecipeDeleted carries the id', () {
       expect(
         const RecipesRecipeDeleted('r1'),

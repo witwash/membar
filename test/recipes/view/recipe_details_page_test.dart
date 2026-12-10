@@ -4,6 +4,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -12,6 +13,8 @@ import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 
 import '../../helpers/helpers.dart';
+
+class _MockImagePicker extends Mock implements ImagePicker {}
 
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
     implements RecipesBloc {}
@@ -73,6 +76,8 @@ void main() {
       RecipeDetailsPage(recipe: recipe, library: library),
       recipesBloc: recipesBloc,
       quizStatsBloc: quizStatsBloc,
+      // Opening the editor creates its cover cubit from the picker.
+      imagePicker: _MockImagePicker(),
     );
 
     /// Pumps details on a pushed route, so popping it can be observed.

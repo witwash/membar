@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/quiz_stats/quiz_stats.dart';
@@ -20,6 +21,7 @@ extension PumpApp on WidgetTester {
     QuizStatsRepository? quizStatsRepository,
     RecipesBloc? recipesBloc,
     QuizStatsBloc? quizStatsBloc,
+    ImagePicker? imagePicker,
   }) {
     var home = widget;
     if (recipesBloc != null) {
@@ -53,6 +55,9 @@ extension PumpApp on WidgetTester {
     }
     if (quizStatsRepository != null) {
       app = RepositoryProvider.value(value: quizStatsRepository, child: app);
+    }
+    if (imagePicker != null) {
+      app = RepositoryProvider.value(value: imagePicker, child: app);
     }
 
     return pumpWidget(app);

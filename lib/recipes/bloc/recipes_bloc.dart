@@ -92,7 +92,10 @@ class RecipesBloc extends Bloc<RecipesEvent, RecipesState> {
     );
 
     try {
-      await _recipesRepository.saveRecipe(event.recipe);
+      await _recipesRepository.saveRecipe(
+        event.recipe,
+        imageSourcePath: event.imageSourcePath,
+      );
       // Every emission names its own mutation: another mutation may have taken
       // the slot while this one awaited, and a bare status would report on it.
       emit(

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:leak_tracker_flutter_testing/leak_tracker_flutter_testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -16,10 +17,13 @@ import '../../helpers/helpers.dart';
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
     implements RecipesBloc {}
 
+class _MockImagePicker extends Mock implements ImagePicker {}
+
 void main() {
   group('RecipeEditorPage', () {
     late RecipesBloc recipesBloc;
     late StreamController<RecipesState> states;
+    late ImagePicker imagePicker;
 
     final negroni = Recipe(
       id: 'recipe-negroni',
@@ -37,11 +41,13 @@ void main() {
       },
     );
 
-    setUpAll(
-      () => registerFallbackValue(const RecipesSubscriptionRequested()),
-    );
+    setUpAll(() {
+      registerFallbackValue(const RecipesSubscriptionRequested());
+      registerFallbackValue(ImageSource.camera);
+    });
 
     setUp(() {
+      imagePicker = _MockImagePicker();
       recipesBloc = _MockRecipesBloc();
       states = StreamController<RecipesState>.broadcast();
       addTearDown(states.close);
@@ -55,6 +61,7 @@ void main() {
           ingredientLibraries: [cocktailsPantry],
           ingredients: [ginIngredient],
           activeLibraryId: cocktailsLibrary.id,
+          imageDirectory: '/support/images',
         ),
       );
     });
@@ -64,7 +71,16 @@ void main() {
       Library? library,
       Recipe? recipe,
     }) => tester.pumpApp(
-      RecipeEditorPage(library: library ?? cocktailsLibrary, recipe: recipe),
+      BlocProvider(
+        create: (_) => RecipeCoverCubit(
+          imagePicker: imagePicker,
+          keptFileName: recipe?.imageFileName,
+        ),
+        child: RecipeEditorPage(
+          library: library ?? cocktailsLibrary,
+          recipe: recipe,
+        ),
+      ),
       recipesBloc: recipesBloc,
     );
 
@@ -86,6 +102,7 @@ void main() {
           ),
         ),
         recipesBloc: recipesBloc,
+        imagePicker: imagePicker,
       );
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
@@ -117,11 +134,13 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    /// Every save event the editor dispatched, oldest first.
+    List<RecipesRecipeSaved> savedEvents() => verify(
+      () => recipesBloc.add(captureAny()),
+    ).captured.whereType<RecipesRecipeSaved>().toList();
+
     /// The recipe carried by the save event the editor dispatched.
-    Recipe savedRecipe() {
-      final events = verify(() => recipesBloc.add(captureAny())).captured;
-      return events.whereType<RecipesRecipeSaved>().single.recipe;
-    }
+    Recipe savedRecipe() => savedEvents().single.recipe;
 
     testWidgets('marks the name as required', (tester) async {
       await pumpEditor(tester);
@@ -959,6 +978,155 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(RecipeEditorPage), findsNothing);
+      });
+    });
+
+    group('cover photo', () {
+      final photographed = negroni.withImageFileName('kept.jpg');
+
+      void stubPick(Future<XFile?> Function() answer) => when(
+        () => imagePicker.pickImage(
+          source: any(named: 'source'),
+          maxWidth: any(named: 'maxWidth'),
+          maxHeight: any(named: 'maxHeight'),
+          imageQuality: any(named: 'imageQuality'),
+        ),
+      ).thenAnswer((_) => answer());
+
+      String? previewPath(WidgetTester tester) => tester
+          .widget<RecipeImage>(
+            find.descendant(
+              of: find.byType(RecipeCoverField),
+              matching: find.byType(RecipeImage),
+            ),
+          )
+          .path;
+
+      bool saveEnabled(WidgetTester tester) =>
+          tester
+              .widget<FHeaderAction>(
+                find.ancestor(
+                  of: find.byIcon(FLucideIcons.check),
+                  matching: find.byType(FHeaderAction),
+                ),
+              )
+              .onPress !=
+          null;
+
+      Future<void> takePhoto(WidgetTester tester, String label) async {
+        await tapVisible(tester, find.text(label));
+        await tester.tap(find.text('Take photo'));
+        // Not pumpAndSettle: the progress indicator shown while the picker is
+        // open animates for as long as it is.
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+      }
+
+      testWidgets('sends a photo taken with the camera with the save', (
+        tester,
+      ) async {
+        stubPick(() async => XFile('/tmp/picked.jpg'));
+        await pushEditor(tester);
+
+        await tester.enterText(nameField(), 'Martini');
+        await takePhoto(tester, 'Add photo');
+
+        expect(previewPath(tester), '/tmp/picked.jpg');
+        verify(
+          () => imagePicker.pickImage(
+            source: ImageSource.camera,
+            maxWidth: 1600,
+            maxHeight: 1600,
+            imageQuality: 85,
+          ),
+        ).called(1);
+
+        await tapSave(tester);
+
+        final saved = savedEvents().single;
+        expect(saved.imageSourcePath, '/tmp/picked.jpg');
+        expect(saved.recipe.imageFileName, isNull);
+      });
+
+      testWidgets('disables Save while the picker is open', (tester) async {
+        final picked = Completer<XFile?>();
+        stubPick(() => picked.future);
+        await pushEditor(tester);
+
+        await takePhoto(tester, 'Add photo');
+        expect(saveEnabled(tester), isFalse);
+
+        picked.complete(XFile('/tmp/picked.jpg'));
+        await tester.pumpAndSettle();
+        expect(saveEnabled(tester), isTrue);
+      });
+
+      testWidgets("previews a recipe's stored photo", (tester) async {
+        await pushEditor(tester, recipe: photographed);
+
+        expect(previewPath(tester), '/support/images/kept.jpg');
+      });
+
+      testWidgets('keeps the stored photo on an untouched save', (
+        tester,
+      ) async {
+        await pushEditor(tester, recipe: photographed);
+
+        await tapSave(tester);
+
+        final saved = savedEvents().single;
+        expect(saved.recipe.imageFileName, 'kept.jpg');
+        expect(saved.imageSourcePath, isNull);
+      });
+
+      testWidgets('saves without a photo once it is removed', (tester) async {
+        await pushEditor(tester, recipe: photographed);
+
+        await tapVisible(tester, find.text('Remove photo'));
+        await tapSave(tester);
+
+        final saved = savedEvents().single;
+        expect(saved.recipe.imageFileName, isNull);
+        expect(saved.imageSourcePath, isNull);
+      });
+
+      testWidgets('sends the same picked photo again after a failed save', (
+        tester,
+      ) async {
+        stubPick(() async => XFile('/tmp/picked.jpg'));
+        await pushEditor(tester, recipe: photographed);
+
+        await takePhoto(tester, 'Change photo');
+        await tapSave(tester);
+        states.add(
+          recipesBloc.state.copyWith(
+            mutation: RecipesMutation.recipeSaved,
+            mutationStatus: RecipesMutationStatus.failure,
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(previewPath(tester), '/tmp/picked.jpg');
+        await tapSave(tester);
+
+        final saves = savedEvents();
+        expect(saves, hasLength(2));
+        expect(
+          saves.map((event) => event.imageSourcePath),
+          everyElement('/tmp/picked.jpg'),
+        );
+        expect(saves.last.recipe.imageFileName, 'kept.jpg');
+      });
+
+      testWidgets('prompts before discarding a picked photo', (tester) async {
+        stubPick(() async => XFile('/tmp/picked.jpg'));
+        await pushEditor(tester, recipe: negroni);
+
+        await takePhoto(tester, 'Add photo');
+        await tester.tap(find.byType(FHeaderAction).first);
+        await tester.pumpAndSettle();
+
+        expect(find.text('Discard changes?'), findsOneWidget);
       });
     });
 

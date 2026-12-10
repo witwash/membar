@@ -4,6 +4,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/ingredients/ingredients.dart';
 import 'package:membar/quiz/quiz.dart';
@@ -16,6 +17,8 @@ import 'package:recipes_repository/recipes_repository.dart';
 import 'package:starter_recipes_repository/starter_recipes_repository.dart';
 
 import '../../helpers/helpers.dart';
+
+class _MockImagePicker extends Mock implements ImagePicker {}
 
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
     implements RecipesBloc {}
@@ -61,6 +64,8 @@ void main() {
       const RecipesView(),
       recipesBloc: recipesBloc,
       quizStatsBloc: quizStatsBloc,
+      // Opening the editor creates its cover cubit from the picker.
+      imagePicker: _MockImagePicker(),
     );
 
     testWidgets('renders a progress indicator before the first snapshot', (

@@ -375,7 +375,7 @@ Future<void> _discardImages(Iterable<String> fileNames);           // swallows F
 
 ### Phase 3: Edit the photo
 
-- **Status:** Not started
+- **Status:** Done
 - **Scope:** `image_picker`, the iOS usage strings, the injected picker, `RecipeCoverCubit`,
   the editor's cover control and source sheet, the saved event's source path, and the
   known-issues entries.

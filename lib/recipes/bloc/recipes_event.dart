@@ -13,13 +13,21 @@ final class RecipesSubscriptionRequested extends RecipesEvent {
 }
 
 /// Stores [recipe], replacing any recipe that already carries its id.
+///
+/// The recipe's `imageFileName` is the photo to keep: its existing name, or
+/// null to remove it. A non-null [imageSourcePath] always wins: the file there
+/// is copied in and replaces whatever name the recipe carries.
 final class RecipesRecipeSaved extends RecipesEvent {
-  const RecipesRecipeSaved(this.recipe);
+  const RecipesRecipeSaved(this.recipe, {this.imageSourcePath});
 
   final Recipe recipe;
 
+  /// The newly picked photo to store with [recipe], or null to keep what the
+  /// recipe names.
+  final String? imageSourcePath;
+
   @override
-  List<Object?> get props => [recipe];
+  List<Object?> get props => [recipe, imageSourcePath];
 }
 
 /// Removes the recipe carrying [id].

@@ -220,3 +220,52 @@ storage.
 **Closing it:** prune the stats against the recipes snapshot, either when a
 recipe or library is deleted or on startup, and test that the surfaces keep
 filtering on read while the two stores disagree.
+
+## Photo files can outlive their recipes
+
+A recipe's cover photo is a file under `recipe_images/`, written apart from the
+recipes JSON. A crash between copying the file in and writing the JSON, a
+schema reseed, a corrupt-blob recovery or a failed delete leaves files that no
+recipe names.
+
+**Why it was left:** an orphan is never shown and costs a few hundred
+kilobytes. Every delete goes through `RecipesRepository._discardImages`, so the
+cases that can be handled in line already are.
+
+**Closing it:** a startup sweep that deletes every file in `recipe_images/`
+the first snapshot does not name.
+
+## Photos are not in Android cloud backup
+
+`recipe_images/` is excluded from Android Auto Backup, because Auto Backup
+skips the whole backup, recipes included, once it passes 25 MB (about 80
+photos). An Android restore shows placeholders where the photos were. iOS
+backs the photos up with everything else.
+
+**Why it was left:** losing photos on restore is better than losing every
+recipe once a library grows.
+
+**Closing it:** one policy for both platforms, such as a size-capped export of
+the photos alongside the recipes.
+
+## Cover photos are center-cropped, not framed
+
+A photo fills the square slot and is cropped to its center, so a subject off
+to one side can be cut off. The user cannot choose the crop.
+
+**Why it was left:** a crop step is a separate interaction and a further
+dependency; most cover shots are centered.
+
+**Closing it:** add a square-crop step after the pick, such as `image_cropper`.
+
+## A camera capture is lost if Android kills the app
+
+While the camera is open, Android may kill the app to reclaim memory. The
+photo taken is then returned through `ImagePicker.retrieveLostData`, which the
+app never calls, so the capture is lost.
+
+**Why it was left:** the editor's unsaved state dies with the app too, so a
+recovered photo would have no form to return to.
+
+**Closing it:** restore the editor's state after a kill, then hand it the
+photo from `retrieveLostData`.

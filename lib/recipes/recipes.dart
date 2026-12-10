@@ -1,4 +1,5 @@
 export 'bloc/recipes_bloc.dart';
+export 'cubit/recipe_cover_cubit.dart';
 export 'view/recipe_details_page.dart';
 export 'view/recipe_editor_page.dart';
 export 'view/recipes_page.dart';
@@ -8,6 +9,8 @@ export 'widgets/ingredient_line.dart';
 export 'widgets/ingredient_picker.dart';
 export 'widgets/ingredient_row_field.dart';
 export 'widgets/library_switcher.dart';
+export 'widgets/photo_source_sheet.dart';
+export 'widgets/recipe_cover_field.dart';
 export 'widgets/recipe_image.dart';
 export 'widgets/recipe_placeholder_image.dart';
 export 'widgets/recipe_tile.dart';
