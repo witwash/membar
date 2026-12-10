@@ -1,5 +1,5 @@
+import 'package:cover_photo_picker/cover_photo_picker.dart';
 import 'package:forui/forui.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/ui/ui.dart';
@@ -7,8 +7,8 @@ import 'package:membar/ui/ui.dart';
 /// Asks where a cover photo comes from: the camera or the photo library.
 ///
 /// Resolves to the chosen source, or null when the sheet was dismissed.
-Future<ImageSource?> showPhotoSourceSheet(BuildContext context) {
-  return showFSheet<ImageSource>(
+Future<CoverPhotoSource?> showPhotoSourceSheet(BuildContext context) {
+  return showFSheet<CoverPhotoSource>(
     context: context,
     side: FLayout.btt,
     mainAxisMaxRatio: null,
@@ -36,21 +36,26 @@ class _PhotoSourceSheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: AppSpacing.spacing200,
           children: [
-            Text(
-              l10n.recipePhotoSourceTitle,
-              style: theme.typography.display.xs,
+            Semantics(
+              header: true,
+              child: Text(
+                l10n.recipePhotoSourceTitle,
+                style: theme.typography.display.xs,
+              ),
             ),
             FItemGroup(
               children: [
                 FItem(
                   prefix: const Icon(FLucideIcons.camera),
                   title: Text(l10n.recipePhotoSourceCamera),
-                  onPress: () => Navigator.of(context).pop(ImageSource.camera),
+                  onPress: () =>
+                      Navigator.of(context).pop(CoverPhotoSource.camera),
                 ),
                 FItem(
                   prefix: const Icon(FLucideIcons.image),
                   title: Text(l10n.recipePhotoSourceGallery),
-                  onPress: () => Navigator.of(context).pop(ImageSource.gallery),
+                  onPress: () =>
+                      Navigator.of(context).pop(CoverPhotoSource.gallery),
                 ),
               ],
             ),

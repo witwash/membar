@@ -235,8 +235,22 @@ void main() {
       test('sets the file name and keeps every other field', () {
         final withPhoto = recipe.withImageFileName('a.jpg');
 
-        expect(withPhoto.imageFileName, equals('a.jpg'));
-        expect(withPhoto.withImageFileName(null), equals(recipe));
+        expect(
+          withPhoto,
+          equals(
+            Recipe(
+              id: 'r1',
+              libraryId: 'l1',
+              name: 'Negroni',
+              ingredients: [Ingredient(catalogId: 'i1')],
+              steps: const ['Stir'],
+              tags: const ['bitter'],
+              notes: 'Classic',
+              fieldValues: const {'f1': 'Coupe'},
+              imageFileName: 'a.jpg',
+            ),
+          ),
+        );
       });
 
       test('clears the file name', () {

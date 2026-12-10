@@ -258,6 +258,10 @@
     "@recipeEditorPhotoRemove": {
         "description": "Button in the recipe editor that removes the recipe's cover photo"
     },
+    "recipeEditorPhotoAdded": "Photo added",
+    "@recipeEditorPhotoAdded": {
+        "description": "Announced to screen readers when a newly taken or picked cover photo appears in the recipe editor"
+    },
     "recipeEditorPhotoPreviewLabel": "Cover photo",
     "@recipeEditorPhotoPreviewLabel": {
         "description": "Accessibility label for the cover photo preview in the recipe editor"

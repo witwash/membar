@@ -5,7 +5,7 @@ import 'package:recipe_image_store/recipe_image_store.dart';
 import 'package:test/test.dart';
 
 void main() {
-  group('RecipeImageStore', () {
+  group(RecipeImageStore, () {
     late Directory root;
     late Directory directory;
     late RecipeImageStore store;
@@ -47,9 +47,9 @@ void main() {
         },
       );
 
-      test('throws a FileSystemException for a missing source', () {
-        expect(
-          () => store.save(p.join(root.path, 'gone.jpg')),
+      test('throws a $FileSystemException for a missing source', () async {
+        await expectLater(
+          store.save(p.join(root.path, 'gone.jpg')),
           throwsA(isA<FileSystemException>()),
         );
       });
@@ -66,6 +66,16 @@ void main() {
 
       test('completes for a file that is already gone', () async {
         await expectLater(store.delete('gone.jpg'), completes);
+      });
+
+      test('deletes nothing outside its directory', () async {
+        final outside = File(p.join(root.path, 'outside.jpg'))
+          ..writeAsBytesSync([1]);
+        directory.createSync();
+
+        await store.delete('../outside.jpg');
+
+        expect(outside.existsSync(), isTrue);
       });
     });
   });

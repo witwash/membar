@@ -83,7 +83,7 @@ void main() {
       final bloc = buildBloc();
       addTearDown(bloc.close);
 
-      expect(bloc.state.imageDirectory, '/support/images');
+      expect(bloc.state.imageDirectory, equals('/support/images'));
     });
 
     group('RecipesSubscriptionRequested', () {

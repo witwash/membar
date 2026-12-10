@@ -10,6 +10,8 @@ environment:
 dependencies:
   bloc: ^9.2.1
   bloc_concurrency: ^0.3.0
+  cover_photo_picker:
+    path: packages/cover_photo_picker
   equatable: ^2.1.0
   flutter:
     sdk: flutter
@@ -20,7 +22,6 @@ dependencies:
   # checked against 0.27.4. A caret would admit later 0.27.x releases, which
   # is the drift this pin exists to prevent. Treat a bump as its own PR.
   forui: 0.27.4
-  image_picker: ^1.2.4
   intl: ^0.20.2
   local_storage_quiz_stats_api:
     path: packages/local_storage_quiz_stats_api
@@ -42,6 +43,7 @@ dependencies:
   talker: ^5.1.20
   talker_bloc_logger: ^5.1.20
 dev_dependencies:
+  alchemist: ^0.15.0
   bloc_lint: ^0.4.1
   bloc_test: ^10.0.0
   bloc_tools: ^0.1.0-dev.24

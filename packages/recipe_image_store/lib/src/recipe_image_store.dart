@@ -30,9 +30,14 @@ class RecipeImageStore {
   /// Deletes the file stored as [fileName]. A file that is already gone is
   /// not an error.
   ///
+  /// A name that resolves outside [directory], such as one a corrupt recipe
+  /// blob carries, deletes nothing.
+  ///
   /// Throws a [FileSystemException] when the delete fails.
   Future<void> delete(String fileName) async {
-    final file = File(p.join(directory.path, fileName));
+    final path = p.join(directory.path, fileName);
+    if (!p.isWithin(directory.path, path)) return;
+    final file = File(path);
     if (file.existsSync()) await file.delete();
   }
 }

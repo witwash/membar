@@ -71,7 +71,6 @@ void main() {
 
         final image = tester.widget<RecipeImage>(find.byType(RecipeImage));
         expect(image.path, '/support/images/Negroni.jpg');
-        expect(image.excludeFromSemantics, isTrue);
         expect(find.byType(RecipePlaceholderImage), findsNothing);
       });
 

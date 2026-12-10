@@ -212,7 +212,7 @@ void main() {
         );
 
         test(
-          'throws RecipesPersistenceException and never writes when the copy '
+          'throws $RecipesPersistenceException and never writes when the copy '
           'fails',
           () async {
             when(
@@ -271,6 +271,42 @@ void main() {
           () => imageStore.delete('a.jpg'),
         ]);
         verifyNever(() => imageStore.delete('b.jpg'));
+      });
+
+      test('swallows a failed discard', () async {
+        stubRecipes([
+          Recipe(
+            id: 'r1',
+            libraryId: 'l1',
+            name: 'Negroni',
+          ).withImageFileName('a.jpg'),
+        ]);
+        when(() => api.deleteRecipe(any())).thenAnswer((_) async {});
+        when(
+          () => imageStore.delete(any()),
+        ).thenThrow(const FileSystemException('busy', 'a.jpg'));
+
+        await expectLater(repository.deleteRecipe('r1'), completes);
+      });
+
+      test('discards no photo when the delete fails', () async {
+        stubRecipes([
+          Recipe(
+            id: 'r1',
+            libraryId: 'l1',
+            name: 'Negroni',
+          ).withImageFileName('a.jpg'),
+        ]);
+        when(
+          () => api.deleteRecipe(any()),
+        ).thenThrow(const RecipesPersistenceException('disk full'));
+
+        await expectLater(
+          () => repository.deleteRecipe('r1'),
+          throwsA(isA<RecipesPersistenceException>()),
+        );
+
+        verifyNever(() => imageStore.delete(any()));
       });
 
       test('passes a RecipeNotFoundException through untranslated', () {
@@ -497,6 +533,29 @@ void main() {
           verifyNever(() => imageStore.delete('c.jpg'));
         },
       );
+
+      test('discards no photo when the delete fails', () async {
+        stubRecipes([
+          Recipe(
+            id: 'r1',
+            libraryId: 'l1',
+            name: 'Negroni',
+          ).withImageFileName('a.jpg'),
+        ]);
+        when(
+          () => api.deleteLibrary(
+            any(),
+            successorId: any(named: 'successorId'),
+          ),
+        ).thenThrow(const RecipesPersistenceException('disk full'));
+
+        await expectLater(
+          () => repository.deleteLibrary('l1', successorId: 'l2'),
+          throwsA(isA<RecipesPersistenceException>()),
+        );
+
+        verifyNever(() => imageStore.delete(any()));
+      });
 
       test('passes a LibraryNotFoundException through untranslated', () {
         when(

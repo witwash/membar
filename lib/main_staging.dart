@@ -1,7 +1,7 @@
 import 'dart:io';
 
+import 'package:cover_photo_picker/cover_photo_picker.dart';
 import 'package:flutter/services.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:local_storage_quiz_stats_api/local_storage_quiz_stats_api.dart';
 import 'package:local_storage_recipes_api/local_storage_recipes_api.dart';
 import 'package:membar/app/app.dart';
@@ -45,7 +45,7 @@ Future<void> main() async {
       recipesRepository: recipesRepository,
       starterRecipesRepository: starterRecipesRepository,
       quizStatsRepository: quizStatsRepository,
-      imagePicker: ImagePicker(),
+      coverPhotoPicker: CoverPhotoPicker(),
       talker: talker,
     );
   });

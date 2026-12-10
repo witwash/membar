@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:cover_photo_picker/cover_photo_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:leak_tracker_flutter_testing/leak_tracker_flutter_testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -17,13 +17,18 @@ import '../../helpers/helpers.dart';
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
     implements RecipesBloc {}
 
-class _MockImagePicker extends Mock implements ImagePicker {}
+class _MockCoverPhotoPicker extends Mock implements CoverPhotoPicker {}
+
+class _MockRecipeCoverCubit extends MockCubit<RecipeCoverState>
+    implements RecipeCoverCubit {}
 
 void main() {
   group('RecipeEditorPage', () {
     late RecipesBloc recipesBloc;
     late StreamController<RecipesState> states;
-    late ImagePicker imagePicker;
+    late CoverPhotoPicker coverPhotoPicker;
+    late RecipeCoverCubit coverCubit;
+    late StreamController<RecipeCoverState> coverStates;
 
     final negroni = Recipe(
       id: 'recipe-negroni',
@@ -43,11 +48,14 @@ void main() {
 
     setUpAll(() {
       registerFallbackValue(const RecipesSubscriptionRequested());
-      registerFallbackValue(ImageSource.camera);
+      registerFallbackValue(CoverPhotoSource.camera);
     });
 
     setUp(() {
-      imagePicker = _MockImagePicker();
+      coverPhotoPicker = _MockCoverPhotoPicker();
+      coverCubit = _MockRecipeCoverCubit();
+      coverStates = StreamController<RecipeCoverState>.broadcast();
+      addTearDown(coverStates.close);
       recipesBloc = _MockRecipesBloc();
       states = StreamController<RecipesState>.broadcast();
       addTearDown(states.close);
@@ -66,23 +74,25 @@ void main() {
       );
     });
 
+    /// Pumps the editor over a mocked [RecipeCoverCubit] holding [cover].
     Future<void> pumpEditor(
       WidgetTester tester, {
       Library? library,
       Recipe? recipe,
-    }) => tester.pumpApp(
-      BlocProvider(
-        create: (_) => RecipeCoverCubit(
-          imagePicker: imagePicker,
-          keptFileName: recipe?.imageFileName,
+      RecipeCoverState cover = const RecipeCoverState(),
+    }) {
+      whenListen(coverCubit, coverStates.stream, initialState: cover);
+      return tester.pumpApp(
+        BlocProvider<RecipeCoverCubit>.value(
+          value: coverCubit,
+          child: RecipeEditorPage(
+            library: library ?? cocktailsLibrary,
+            recipe: recipe,
+          ),
         ),
-        child: RecipeEditorPage(
-          library: library ?? cocktailsLibrary,
-          recipe: recipe,
-        ),
-      ),
-      recipesBloc: recipesBloc,
-    );
+        recipesBloc: recipesBloc,
+      );
+    }
 
     /// Pumps the editor on a pushed route, so popping it can be observed.
     Future<void> pushEditor(
@@ -102,7 +112,7 @@ void main() {
           ),
         ),
         recipesBloc: recipesBloc,
-        imagePicker: imagePicker,
+        coverPhotoPicker: coverPhotoPicker,
       );
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
@@ -984,14 +994,39 @@ void main() {
     group('cover photo', () {
       final photographed = negroni.withImageFileName('kept.jpg');
 
-      void stubPick(Future<XFile?> Function() answer) => when(
-        () => imagePicker.pickImage(
-          source: any(named: 'source'),
-          maxWidth: any(named: 'maxWidth'),
-          maxHeight: any(named: 'maxHeight'),
-          imageQuality: any(named: 'imageQuality'),
-        ),
-      ).thenAnswer((_) => answer());
+      /// Pushes the editor over a mocked [RecipeCoverCubit] holding [cover],
+      /// so popping it can be observed.
+      Future<void> pushEditorWithCover(
+        WidgetTester tester, {
+        required Recipe recipe,
+        RecipeCoverState cover = const RecipeCoverState(),
+      }) async {
+        whenListen(coverCubit, coverStates.stream, initialState: cover);
+        await tester.pumpApp(
+          Builder(
+            builder: (context) => FButton(
+              onPress: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => MultiBlocProvider(
+                    providers: [
+                      BlocProvider.value(value: recipesBloc),
+                      BlocProvider<RecipeCoverCubit>.value(value: coverCubit),
+                    ],
+                    child: RecipeEditorPage(
+                      library: cocktailsLibrary,
+                      recipe: recipe,
+                    ),
+                  ),
+                ),
+              ),
+              child: const Text('Open'),
+            ),
+          ),
+          recipesBloc: recipesBloc,
+        );
+        await tester.tap(find.text('Open'));
+        await tester.pumpAndSettle();
+      }
 
       String? previewPath(WidgetTester tester) => tester
           .widget<RecipeImage>(
@@ -1013,76 +1048,72 @@ void main() {
               .onPress !=
           null;
 
-      Future<void> takePhoto(WidgetTester tester, String label) async {
-        await tapVisible(tester, find.text(label));
-        await tester.tap(find.text('Take photo'));
-        // Not pumpAndSettle: the progress indicator shown while the picker is
-        // open animates for as long as it is.
-        await tester.pump();
-        await tester.pump(const Duration(seconds: 1));
+      Future<void> tapBack(WidgetTester tester) async {
+        await tester.tap(find.byType(FHeaderAction).first);
+        await tester.pumpAndSettle();
       }
 
-      testWidgets('sends a photo taken with the camera with the save', (
-        tester,
-      ) async {
-        stubPick(() async => XFile('/tmp/picked.jpg'));
-        await pushEditor(tester);
+      testWidgets('sends a picked photo with the save', (tester) async {
+        await pumpEditor(
+          tester,
+          cover: const RecipeCoverState(pickedPath: '/tmp/picked.jpg'),
+        );
 
         await tester.enterText(nameField(), 'Martini');
-        await takePhoto(tester, 'Add photo');
-
-        expect(previewPath(tester), '/tmp/picked.jpg');
-        verify(
-          () => imagePicker.pickImage(
-            source: ImageSource.camera,
-            maxWidth: 1600,
-            maxHeight: 1600,
-            imageQuality: 85,
-          ),
-        ).called(1);
-
         await tapSave(tester);
 
         final saved = savedEvents().single;
-        expect(saved.imageSourcePath, '/tmp/picked.jpg');
+        expect(saved.imageSourcePath, equals('/tmp/picked.jpg'));
         expect(saved.recipe.imageFileName, isNull);
       });
 
       testWidgets('disables Save while the picker is open', (tester) async {
-        final picked = Completer<XFile?>();
-        stubPick(() => picked.future);
-        await pushEditor(tester);
-
-        await takePhoto(tester, 'Add photo');
+        await pumpEditor(
+          tester,
+          cover: const RecipeCoverState(status: RecipeCoverStatus.picking),
+        );
         expect(saveEnabled(tester), isFalse);
 
-        picked.complete(XFile('/tmp/picked.jpg'));
-        await tester.pumpAndSettle();
+        coverStates.add(const RecipeCoverState(pickedPath: '/tmp/picked.jpg'));
+        await tester.pump();
         expect(saveEnabled(tester), isTrue);
       });
 
       testWidgets("previews a recipe's stored photo", (tester) async {
-        await pushEditor(tester, recipe: photographed);
+        await pumpEditor(
+          tester,
+          recipe: photographed,
+          cover: const RecipeCoverState(keptFileName: 'kept.jpg'),
+        );
 
-        expect(previewPath(tester), '/support/images/kept.jpg');
+        expect(previewPath(tester), equals('/support/images/kept.jpg'));
       });
 
       testWidgets('keeps the stored photo on an untouched save', (
         tester,
       ) async {
-        await pushEditor(tester, recipe: photographed);
+        await pumpEditor(
+          tester,
+          recipe: photographed,
+          cover: const RecipeCoverState(keptFileName: 'kept.jpg'),
+        );
 
         await tapSave(tester);
 
         final saved = savedEvents().single;
-        expect(saved.recipe.imageFileName, 'kept.jpg');
+        expect(saved.recipe.imageFileName, equals('kept.jpg'));
         expect(saved.imageSourcePath, isNull);
       });
 
       testWidgets('saves without a photo once it is removed', (tester) async {
-        await pushEditor(tester, recipe: photographed);
+        await pumpEditor(
+          tester,
+          recipe: photographed,
+          cover: const RecipeCoverState(keptFileName: 'kept.jpg'),
+        );
 
-        await tapVisible(tester, find.text('Remove photo'));
+        coverStates.add(const RecipeCoverState());
+        await tester.pump();
         await tapSave(tester);
 
         final saved = savedEvents().single;
@@ -1093,10 +1124,15 @@ void main() {
       testWidgets('sends the same picked photo again after a failed save', (
         tester,
       ) async {
-        stubPick(() async => XFile('/tmp/picked.jpg'));
-        await pushEditor(tester, recipe: photographed);
+        await pumpEditor(
+          tester,
+          recipe: photographed,
+          cover: const RecipeCoverState(
+            keptFileName: 'kept.jpg',
+            pickedPath: '/tmp/picked.jpg',
+          ),
+        );
 
-        await takePhoto(tester, 'Change photo');
         await tapSave(tester);
         states.add(
           recipesBloc.state.copyWith(
@@ -1105,28 +1141,63 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-
-        expect(previewPath(tester), '/tmp/picked.jpg');
         await tapSave(tester);
 
         final saves = savedEvents();
         expect(saves, hasLength(2));
         expect(
           saves.map((event) => event.imageSourcePath),
-          everyElement('/tmp/picked.jpg'),
+          everyElement(equals('/tmp/picked.jpg')),
         );
-        expect(saves.last.recipe.imageFileName, 'kept.jpg');
+        expect(saves.last.recipe.imageFileName, equals('kept.jpg'));
       });
 
       testWidgets('prompts before discarding a picked photo', (tester) async {
-        stubPick(() async => XFile('/tmp/picked.jpg'));
-        await pushEditor(tester, recipe: negroni);
+        await pushEditorWithCover(tester, recipe: negroni);
 
-        await takePhoto(tester, 'Add photo');
-        await tester.tap(find.byType(FHeaderAction).first);
-        await tester.pumpAndSettle();
+        coverStates.add(const RecipeCoverState(pickedPath: '/tmp/picked.jpg'));
+        await tapBack(tester);
 
         expect(find.text('Discard changes?'), findsOneWidget);
+      });
+
+      testWidgets('prompts before discarding a removed photo', (tester) async {
+        await pushEditorWithCover(
+          tester,
+          recipe: photographed,
+          cover: const RecipeCoverState(keptFileName: 'kept.jpg'),
+        );
+
+        coverStates.add(const RecipeCoverState());
+        await tapBack(tester);
+
+        expect(find.text('Discard changes?'), findsOneWidget);
+      });
+
+      testWidgets("route gives the cover cubit the recipe's photo", (
+        tester,
+      ) async {
+        await pushEditor(tester, recipe: photographed);
+
+        final context = tester.element(find.byType(RecipeEditorPage));
+        expect(
+          context.read<RecipeCoverCubit>().state.keptFileName,
+          equals('kept.jpg'),
+        );
+      });
+
+      testWidgets('route picks through the provided picker', (tester) async {
+        when(
+          () => coverPhotoPicker.pick(any()),
+        ).thenAnswer((_) async => '/tmp/picked.jpg');
+        await pushEditor(tester);
+
+        await tapVisible(tester, find.text(tester.l10n.recipeEditorPhotoAdd));
+        await tester.tap(find.text(tester.l10n.recipePhotoSourceCamera));
+        await tester.pumpAndSettle();
+
+        verify(() => coverPhotoPicker.pick(CoverPhotoSource.camera)).called(1);
+        expect(previewPath(tester), equals('/tmp/picked.jpg'));
       });
     });
 

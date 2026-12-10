@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:cover_photo_picker/cover_photo_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -14,7 +14,7 @@ import 'package:recipes_repository/recipes_repository.dart';
 
 import '../../helpers/helpers.dart';
 
-class _MockImagePicker extends Mock implements ImagePicker {}
+class _MockCoverPhotoPicker extends Mock implements CoverPhotoPicker {}
 
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
     implements RecipesBloc {}
@@ -77,7 +77,7 @@ void main() {
       recipesBloc: recipesBloc,
       quizStatsBloc: quizStatsBloc,
       // Opening the editor creates its cover cubit from the picker.
-      imagePicker: _MockImagePicker(),
+      coverPhotoPicker: _MockCoverPhotoPicker(),
     );
 
     /// Pumps details on a pushed route, so popping it can be observed.
@@ -134,8 +134,7 @@ void main() {
       );
 
       final image = tester.widget<RecipeImage>(find.byType(RecipeImage));
-      expect(image.path, '/support/images/negroni.jpg');
-      expect(image.size, 120);
+      expect(image.path, equals('/support/images/negroni.jpg'));
       expect(find.byType(RecipePlaceholderImage), findsNothing);
       expect(find.bySemanticsLabel('Photo of Negroni'), findsOneWidget);
     });

@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:cover_photo_picker/cover_photo_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/ingredients/ingredients.dart';
 import 'package:membar/quiz/quiz.dart';
@@ -18,7 +18,7 @@ import 'package:starter_recipes_repository/starter_recipes_repository.dart';
 
 import '../../helpers/helpers.dart';
 
-class _MockImagePicker extends Mock implements ImagePicker {}
+class _MockCoverPhotoPicker extends Mock implements CoverPhotoPicker {}
 
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
     implements RecipesBloc {}
@@ -65,7 +65,7 @@ void main() {
       recipesBloc: recipesBloc,
       quizStatsBloc: quizStatsBloc,
       // Opening the editor creates its cover cubit from the picker.
-      imagePicker: _MockImagePicker(),
+      coverPhotoPicker: _MockCoverPhotoPicker(),
     );
 
     testWidgets('renders a progress indicator before the first snapshot', (
@@ -136,6 +136,26 @@ void main() {
         tiles.map((tile) => tile.recipe.name),
         orderedEquals(['Daiquiri', 'Negroni']),
       );
+    });
+
+    testWidgets("passes each recipe's photo path to its tile", (
+      tester,
+    ) async {
+      mockState(
+        RecipesState(
+          status: RecipesStatus.success,
+          libraries: [cocktailsLibrary],
+          recipes: [negroni.withImageFileName('negroni.jpg'), daiquiri],
+          activeLibraryId: cocktailsLibrary.id,
+          imageDirectory: '/support/images',
+        ),
+      );
+      await pumpView(tester);
+
+      final paths = tester
+          .widgetList<RecipeImage>(find.byType(RecipeImage))
+          .map((image) => image.path);
+      expect(paths, orderedEquals([null, '/support/images/negroni.jpg']));
     });
 
     testWidgets('flags only the problematic recipes', (tester) async {

@@ -72,13 +72,54 @@ void main() {
       });
 
       test('joins the directory and the file name', () {
-        expect(withDirectory.imagePath('a.jpg'), '/support/images/a.jpg');
+        expect(
+          withDirectory.imagePath('a.jpg'),
+          equals('/support/images/a.jpg'),
+        );
       });
 
       test('survives copyWith', () {
         expect(
           withDirectory.copyWith(searchTerm: 'neg').imagePath('a.jpg'),
-          '/support/images/a.jpg',
+          equals('/support/images/a.jpg'),
+        );
+      });
+
+      for (final name in ['../secrets.db', 'nested/a.jpg', r'..\a.jpg', '..']) {
+        test('is null for $name, which is not a plain file name', () {
+          expect(withDirectory.imagePath(name), isNull);
+        });
+      }
+    });
+
+    group('isSavingRecipe', () {
+      test('is true while a recipe save is in flight', () {
+        expect(
+          const RecipesState(
+            mutation: RecipesMutation.recipeSaved,
+            mutationStatus: RecipesMutationStatus.loading,
+          ).isSavingRecipe,
+          isTrue,
+        );
+      });
+
+      test('is false once the save has settled', () {
+        expect(
+          const RecipesState(
+            mutation: RecipesMutation.recipeSaved,
+            mutationStatus: RecipesMutationStatus.failure,
+          ).isSavingRecipe,
+          isFalse,
+        );
+      });
+
+      test('is false while another mutation is in flight', () {
+        expect(
+          const RecipesState(
+            mutation: RecipesMutation.recipeDeleted,
+            mutationStatus: RecipesMutationStatus.loading,
+          ).isSavingRecipe,
+          isFalse,
         );
       });
     });

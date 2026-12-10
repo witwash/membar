@@ -1,55 +1,43 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
-import 'package:flutter/services.dart';
+import 'package:cover_photo_picker/cover_photo_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:mocktail/mocktail.dart';
 
-class _MockImagePicker extends Mock implements ImagePicker {}
+class _MockCoverPhotoPicker extends Mock implements CoverPhotoPicker {}
 
 void main() {
-  group('RecipeCoverCubit', () {
-    late ImagePicker imagePicker;
+  group(RecipeCoverCubit, () {
+    late CoverPhotoPicker picker;
 
-    setUpAll(() => registerFallbackValue(ImageSource.camera));
+    setUpAll(() => registerFallbackValue(CoverPhotoSource.camera));
 
-    setUp(() => imagePicker = _MockImagePicker());
+    setUp(() => picker = _MockCoverPhotoPicker());
 
     RecipeCoverCubit buildCubit({String? keptFileName}) =>
-        RecipeCoverCubit(imagePicker: imagePicker, keptFileName: keptFileName);
+        RecipeCoverCubit(picker: picker, keptFileName: keptFileName);
 
-    void stubPick(Future<XFile?> Function() answer) => when(
-      () => imagePicker.pickImage(
-        source: any(named: 'source'),
-        maxWidth: any(named: 'maxWidth'),
-        maxHeight: any(named: 'maxHeight'),
-        imageQuality: any(named: 'imageQuality'),
-      ),
-    ).thenAnswer((_) => answer());
+    void stubPick(Future<String?> Function() answer) =>
+        when(() => picker.pick(any())).thenAnswer((_) => answer());
 
     test('initial state carries the kept file name', () {
       final cubit = buildCubit(keptFileName: 'kept.jpg');
       addTearDown(cubit.close);
 
-      expect(cubit.state, const RecipeCoverState(keptFileName: 'kept.jpg'));
-      expect(cubit.state.hasPhoto, isTrue);
-    });
-
-    test('initial state without a kept file has no photo', () {
-      final cubit = buildCubit();
-      addTearDown(cubit.close);
-
-      expect(cubit.state.hasPhoto, isFalse);
+      expect(
+        cubit.state,
+        equals(const RecipeCoverState(keptFileName: 'kept.jpg')),
+      );
     });
 
     group('pick', () {
       blocTest<RecipeCoverCubit, RecipeCoverState>(
-        'emits picking, then the picked path, asking for a downscaled photo',
-        setUp: () => stubPick(() async => XFile('/tmp/picked.jpg')),
+        'emits picking, then the picked path, from the chosen source',
+        setUp: () => stubPick(() async => '/tmp/picked.jpg'),
         build: () => buildCubit(keptFileName: 'kept.jpg'),
-        act: (cubit) => cubit.pick(ImageSource.gallery),
+        act: (cubit) => cubit.pick(CoverPhotoSource.gallery),
         expect: () => const [
           RecipeCoverState(
             keptFileName: 'kept.jpg',
@@ -60,21 +48,15 @@ void main() {
             pickedPath: '/tmp/picked.jpg',
           ),
         ],
-        verify: (_) => verify(
-          () => imagePicker.pickImage(
-            source: ImageSource.gallery,
-            maxWidth: 1600,
-            maxHeight: 1600,
-            imageQuality: 85,
-          ),
-        ).called(1),
+        verify: (_) =>
+            verify(() => picker.pick(CoverPhotoSource.gallery)).called(1),
       );
 
       blocTest<RecipeCoverCubit, RecipeCoverState>(
         'returns to idle with nothing changed when the user cancels',
         setUp: () => stubPick(() async => null),
         build: () => buildCubit(keptFileName: 'kept.jpg'),
-        act: (cubit) => cubit.pick(ImageSource.camera),
+        act: (cubit) => cubit.pick(CoverPhotoSource.camera),
         expect: () => const [
           RecipeCoverState(
             keptFileName: 'kept.jpg',
@@ -84,41 +66,88 @@ void main() {
         ],
       );
 
-      for (final code in ['camera_access_denied', 'photo_access_denied']) {
-        blocTest<RecipeCoverCubit, RecipeCoverState>(
-          'reports refused access on $code',
-          setUp: () =>
-              stubPick(() async => throw PlatformException(code: code)),
-          build: buildCubit,
-          act: (cubit) => cubit.pick(ImageSource.camera),
-          expect: () => const [
-            RecipeCoverState(status: RecipeCoverStatus.picking),
-            RecipeCoverState(failure: RecipeCoverFailure.accessDenied),
-          ],
-        );
-      }
-
       blocTest<RecipeCoverCubit, RecipeCoverState>(
-        'reports any other platform failure as other',
+        'reports refused access',
         setUp: () => stubPick(
-          () async => throw PlatformException(code: 'no_available_camera'),
+          () async => throw const CoverPhotoAccessDeniedException(),
         ),
         build: buildCubit,
-        act: (cubit) => cubit.pick(ImageSource.camera),
+        act: (cubit) => cubit.pick(CoverPhotoSource.camera),
+        expect: () => const [
+          RecipeCoverState(status: RecipeCoverStatus.picking),
+          RecipeCoverState(failure: RecipeCoverFailure.accessDenied),
+        ],
+      );
+
+      blocTest<RecipeCoverCubit, RecipeCoverState>(
+        'reports any other failure as other, and through addError',
+        setUp: () => stubPick(
+          () async => throw const CoverPhotoPickException('no camera'),
+        ),
+        build: buildCubit,
+        act: (cubit) => cubit.pick(CoverPhotoSource.camera),
         expect: () => const [
           RecipeCoverState(status: RecipeCoverStatus.picking),
           RecipeCoverState(failure: RecipeCoverFailure.other),
+        ],
+        errors: () => [isA<CoverPhotoPickException>()],
+      );
+
+      blocTest<RecipeCoverCubit, RecipeCoverState>(
+        'returns to idle when the picker throws something unexpected',
+        setUp: () => stubPick(() async => throw StateError('plugin bug')),
+        build: buildCubit,
+        act: (cubit) => cubit.pick(CoverPhotoSource.camera),
+        expect: () => const [
+          RecipeCoverState(status: RecipeCoverStatus.picking),
+          RecipeCoverState(failure: RecipeCoverFailure.other),
+        ],
+        errors: () => [isA<StateError>()],
+      );
+
+      blocTest<RecipeCoverCubit, RecipeCoverState>(
+        'keeps an earlier pick when the next one is cancelled',
+        setUp: () => stubPick(() async => null),
+        build: buildCubit,
+        seed: () => const RecipeCoverState(pickedPath: '/tmp/picked.jpg'),
+        act: (cubit) => cubit.pick(CoverPhotoSource.camera),
+        expect: () => const [
+          RecipeCoverState(
+            pickedPath: '/tmp/picked.jpg',
+            status: RecipeCoverStatus.picking,
+          ),
+          RecipeCoverState(pickedPath: '/tmp/picked.jpg'),
+        ],
+      );
+
+      blocTest<RecipeCoverCubit, RecipeCoverState>(
+        'keeps an earlier pick when the next one fails',
+        setUp: () => stubPick(
+          () async => throw const CoverPhotoAccessDeniedException(),
+        ),
+        build: buildCubit,
+        seed: () => const RecipeCoverState(pickedPath: '/tmp/picked.jpg'),
+        act: (cubit) => cubit.pick(CoverPhotoSource.camera),
+        expect: () => const [
+          RecipeCoverState(
+            pickedPath: '/tmp/picked.jpg',
+            status: RecipeCoverStatus.picking,
+          ),
+          RecipeCoverState(
+            pickedPath: '/tmp/picked.jpg',
+            failure: RecipeCoverFailure.accessDenied,
+          ),
         ],
       );
 
       blocTest<RecipeCoverCubit, RecipeCoverState>(
         'clears a failure once a pick succeeds',
-        setUp: () => stubPick(() async => XFile('/tmp/picked.jpg')),
+        setUp: () => stubPick(() async => '/tmp/picked.jpg'),
         build: buildCubit,
         seed: () => const RecipeCoverState(
           failure: RecipeCoverFailure.accessDenied,
         ),
-        act: (cubit) => cubit.pick(ImageSource.camera),
+        act: (cubit) => cubit.pick(CoverPhotoSource.camera),
         expect: () => const [
           RecipeCoverState(
             status: RecipeCoverStatus.picking,
@@ -128,34 +157,58 @@ void main() {
         ],
       );
 
-      test('emits nothing once closed while the picker is open', () async {
-        final picked = Completer<XFile?>();
-        stubPick(() => picked.future);
-        final cubit = buildCubit();
-        final states = <RecipeCoverState>[];
-        final subscription = cubit.stream.listen(states.add);
-        addTearDown(subscription.cancel);
+      group('once closed while the picker is open', () {
+        // The completer is made inside act, in blocTest's error zone: an
+        // error completed from another zone never reaches the cubit.
+        Future<void> closeMidPick(
+          RecipeCoverCubit cubit,
+          void Function(Completer<String?> picked) finish,
+        ) async {
+          final picked = Completer<String?>();
+          stubPick(() => picked.future);
+          final pick = cubit.pick(CoverPhotoSource.camera);
+          await cubit.close();
+          finish(picked);
+          await pick;
+        }
 
-        final pick = cubit.pick(ImageSource.camera);
-        await cubit.close();
-        picked.complete(XFile('/tmp/picked.jpg'));
-        await pick;
+        blocTest<RecipeCoverCubit, RecipeCoverState>(
+          'emits nothing when a photo arrives',
+          build: buildCubit,
+          act: (cubit) => closeMidPick(
+            cubit,
+            (picked) => picked.complete('/tmp/picked.jpg'),
+          ),
+          expect: () => const [
+            RecipeCoverState(status: RecipeCoverStatus.picking),
+          ],
+        );
 
-        expect(states, const [
-          RecipeCoverState(status: RecipeCoverStatus.picking),
-        ]);
-      });
+        blocTest<RecipeCoverCubit, RecipeCoverState>(
+          'emits nothing when access is refused',
+          build: buildCubit,
+          act: (cubit) => closeMidPick(
+            cubit,
+            (picked) =>
+                picked.completeError(const CoverPhotoAccessDeniedException()),
+          ),
+          expect: () => const [
+            RecipeCoverState(status: RecipeCoverStatus.picking),
+          ],
+        );
 
-      test('emits nothing once closed when the picker then fails', () async {
-        final picked = Completer<XFile?>();
-        stubPick(() => picked.future);
-        final cubit = buildCubit();
-
-        final pick = cubit.pick(ImageSource.camera);
-        await cubit.close();
-        picked.completeError(PlatformException(code: 'camera_access_denied'));
-
-        await expectLater(pick, completes);
+        blocTest<RecipeCoverCubit, RecipeCoverState>(
+          'emits nothing when the pick fails',
+          build: buildCubit,
+          act: (cubit) => closeMidPick(
+            cubit,
+            (picked) =>
+                picked.completeError(const CoverPhotoPickException('gone')),
+          ),
+          expect: () => const [
+            RecipeCoverState(status: RecipeCoverStatus.picking),
+          ],
+        );
       });
     });
 

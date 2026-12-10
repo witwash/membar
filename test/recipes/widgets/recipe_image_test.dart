@@ -1,19 +1,32 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:alchemist/alchemist.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forui/forui.dart';
+import 'package:membar/l10n/l10n.dart';
 import 'package:membar/recipes/recipes.dart';
 
 import '../../helpers/helpers.dart';
 
 void main() {
-  group('RecipeImage', () {
+  group(RecipeImage, () {
     late Directory directory;
 
     final onePixelPng = base64Decode(
       'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA'
       '60e6kgAAAABJRU5ErkJggg==',
+    );
+    // Solid red, 40 by 20 and 20 by 40 pixels.
+    final landscapePng = base64Decode(
+      'iVBORw0KGgoAAAANSUhEUgAAACgAAAAUCAIAAABwJOjsAAAAJElEQVR4nO3NMQ0AAAwEofdv'
+      'upVxCwk7uy3RrGKxWCwWi8WJB336HQ594lo5AAAAAElFTkSuQmCC',
+    );
+    final portraitPng = base64Decode(
+      'iVBORw0KGgoAAAANSUhEUgAAABQAAAAoCAIAAABxU02MAAAAJElEQVR4nGP4z8BANiJf56jm'
+      'Uc2jmkc1j2oe1TyqeVTziNcMAKCfHQ6SlAp5AAAAAElFTkSuQmCC',
     );
 
     setUp(() {
@@ -42,6 +55,12 @@ void main() {
       await tester.pump();
     }
 
+    /// The pixel size the photo was decoded at.
+    Size decodedSize(WidgetTester tester) {
+      final image = tester.widget<RawImage>(find.byType(RawImage)).image!;
+      return Size(image.width.toDouble(), image.height.toDouble());
+    }
+
     testWidgets('renders the placeholder without a path', (tester) async {
       await tester.pumpApp(
         const Center(
@@ -53,7 +72,7 @@ void main() {
       expect(find.byType(Image), findsNothing);
     });
 
-    testWidgets('renders a readable file clipped and center-filled', (
+    testWidgets('renders a readable file in the slot, labelled', (
       tester,
     ) async {
       await pumpImage(
@@ -65,15 +84,77 @@ void main() {
         ),
       );
 
-      final image = tester.widget<Image>(find.byType(Image));
-      expect(image.fit, BoxFit.cover);
       expect(
-        find.ancestor(of: find.byType(Image), matching: find.byType(ClipRRect)),
-        findsOneWidget,
+        tester.getSize(find.byType(Image)),
+        equals(const Size.square(120)),
       );
-      expect(tester.getSize(find.byType(Image)), const Size.square(120));
       expect(find.byType(RecipePlaceholderImage), findsNothing);
       expect(find.bySemanticsLabel('Photo of Negroni'), findsOneWidget);
+    });
+
+    group('decodes so the shorter side fills the slot', () {
+      // The test view's device pixel ratio is 3, so a 4-point slot needs 12
+      // pixels on its shorter side.
+      testWidgets('for a landscape photo', (tester) async {
+        await pumpImage(
+          tester,
+          RecipeImage(
+            path: writeFile('landscape.png', landscapePng),
+            semanticLabel: 'Photo of Negroni',
+            size: 4,
+          ),
+        );
+
+        expect(decodedSize(tester), equals(const Size(24, 12)));
+      });
+
+      testWidgets('for a portrait photo', (tester) async {
+        await pumpImage(
+          tester,
+          RecipeImage(
+            path: writeFile('portrait.png', portraitPng),
+            semanticLabel: 'Photo of Negroni',
+            size: 4,
+          ),
+        );
+
+        expect(decodedSize(tester), equals(const Size(12, 24)));
+      });
+
+      testWidgets('without upscaling a photo smaller than the slot', (
+        tester,
+      ) async {
+        await pumpImage(
+          tester,
+          RecipeImage(
+            path: writeFile('landscape.png', landscapePng),
+            semanticLabel: 'Photo of Negroni',
+            size: 120,
+          ),
+        );
+
+        expect(decodedSize(tester), equals(const Size(40, 20)));
+      });
+    });
+
+    testWidgets('paints a cached photo on its first frame', (tester) async {
+      final path = writeFile('photo.png', onePixelPng);
+      await pumpImage(
+        tester,
+        RecipeImage(path: path, semanticLabel: 'Photo of Negroni'),
+      );
+
+      await tester.pumpApp(
+        Center(
+          key: const ValueKey('rebuilt'),
+          child: RecipeImage(path: path, semanticLabel: 'Photo of Negroni'),
+        ),
+      );
+
+      expect(
+        tester.widget<RawImage>(find.byType(RawImage)).image,
+        isNotNull,
+      );
     });
 
     testWidgets('contributes no label when excluded from semantics', (
@@ -104,7 +185,10 @@ void main() {
       );
 
       expect(find.byType(RecipePlaceholderImage), findsOneWidget);
-      expect(find.bySemanticsLabel('No photo yet'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(tester.l10n.recipeImagePlaceholderLabel),
+        findsOneWidget,
+      );
       expect(find.bySemanticsLabel('Photo of Negroni'), findsNothing);
     });
 
@@ -120,7 +204,61 @@ void main() {
       );
 
       expect(find.byType(RecipePlaceholderImage), findsOneWidget);
-      expect(find.bySemanticsLabel('No photo yet'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(tester.l10n.recipeImagePlaceholderLabel),
+        findsOneWidget,
+      );
     });
+
+    unawaited(
+      goldenTest(
+        'renders a photo center-filled and clipped, or the placeholder',
+        fileName: 'recipe_image',
+        tags: [TestTag.golden],
+        // Pumped outside the fake clock, so the photo's file load can finish:
+        // a load started under it never completes.
+        pumpWidget: (tester, widget) async {
+          await tester.runAsync(() async {
+            await tester.pumpWidget(widget);
+            for (final element in find.byType(Image).evaluate()) {
+              await precacheImage((element.widget as Image).image, element);
+            }
+          });
+          await tester.pump();
+        },
+        builder: () {
+          final directory = Directory.systemTemp.createTempSync('golden');
+          final landscape = File('${directory.path}/landscape.png')
+            ..writeAsBytesSync(landscapePng);
+          return Localizations(
+            locale: const Locale('en'),
+            delegates: AppLocalizations.localizationsDelegates,
+            child: FTheme(
+              data: FTheme.neutral.light.touch,
+              child: GoldenTestGroup(
+                children: [
+                  GoldenTestScenario(
+                    name: 'landscape photo',
+                    child: RecipeImage(
+                      path: landscape.path,
+                      semanticLabel: 'Photo of Negroni',
+                      size: 120,
+                    ),
+                  ),
+                  GoldenTestScenario(
+                    name: 'no photo',
+                    child: const RecipeImage(
+                      path: null,
+                      semanticLabel: 'Photo of Negroni',
+                      size: 120,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
   });
 }

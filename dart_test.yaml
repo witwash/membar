@@ -1,0 +1,3 @@
+tags:
+  golden:
+    description: Compares a rendering against a stored golden image.

@@ -1,6 +1,6 @@
+import 'package:cover_photo_picker/cover_photo_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/logging/logging.dart';
@@ -16,12 +16,12 @@ import 'package:talker/talker.dart';
 class App extends StatelessWidget {
   /// Creates an [App] backed by [recipesRepository],
   /// [starterRecipesRepository] and [quizStatsRepository], picking photos
-  /// through [imagePicker] and logging through [talker].
+  /// through [coverPhotoPicker] and logging through [talker].
   const App({
     required this.recipesRepository,
     required this.starterRecipesRepository,
     required this.quizStatsRepository,
-    required this.imagePicker,
+    required this.coverPhotoPicker,
     this.talker,
     super.key,
   });
@@ -35,8 +35,8 @@ class App extends StatelessWidget {
   /// The repository quiz answers are recorded in and stats are read from.
   final QuizStatsRepository quizStatsRepository;
 
-  /// The plugin the recipe editor takes and picks cover photos through.
-  final ImagePicker imagePicker;
+  /// What the recipe editor takes and picks cover photos through.
+  final CoverPhotoPicker coverPhotoPicker;
 
   /// The logger navigation changes are reported to.
   ///
@@ -53,7 +53,7 @@ class App extends StatelessWidget {
         RepositoryProvider.value(value: recipesRepository),
         RepositoryProvider.value(value: starterRecipesRepository),
         RepositoryProvider.value(value: quizStatsRepository),
-        RepositoryProvider.value(value: imagePicker),
+        RepositoryProvider.value(value: coverPhotoPicker),
       ],
       // Above the navigator, so every pushed route reads the same stats
       // without re-providing them.

@@ -94,12 +94,26 @@ final class RecipesState extends Equatable {
   ///
   /// Takes a name rather than a recipe, so the editor can resolve a name it
   /// holds that no stored recipe carries yet.
+  ///
+  /// A name that is not a plain file name, such as one a corrupt recipe blob
+  /// carries, resolves to null rather than to a path outside the directory.
   String? imagePath(String? fileName) {
-    if (fileName == null || fileName.isEmpty || imageDirectory.isEmpty) {
+    if (fileName == null ||
+        fileName.isEmpty ||
+        imageDirectory.isEmpty ||
+        fileName.contains('/') ||
+        fileName.contains(r'\') ||
+        fileName == '..') {
       return null;
     }
     return '$imageDirectory/$fileName';
   }
+
+  /// Whether a recipe save is in flight, which locks the editor's Save and
+  /// photo controls.
+  bool get isSavingRecipe =>
+      mutation == RecipesMutation.recipeSaved &&
+      mutationStatus == RecipesMutationStatus.loading;
 
   /// The library being browsed, or null before the first snapshot arrives.
   ///

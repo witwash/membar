@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:cover_photo_picker/cover_photo_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/l10n/l10n.dart';
@@ -40,7 +40,7 @@ class RecipeEditorPage extends StatefulWidget {
           BlocProvider.value(value: bloc),
           BlocProvider(
             create: (context) => RecipeCoverCubit(
-              imagePicker: context.read<ImagePicker>(),
+              picker: context.read<CoverPhotoPicker>(),
               keptFileName: recipe?.imageFileName,
             ),
           ),
@@ -167,9 +167,7 @@ class _RecipeEditorPageState extends State<RecipeEditorPage> {
     final l10n = context.l10n;
     final adding = widget.recipe == null;
     final saving = context.select<RecipesBloc, bool>(
-      (bloc) =>
-          bloc.state.mutation == RecipesMutation.recipeSaved &&
-          bloc.state.mutationStatus == RecipesMutationStatus.loading,
+      (bloc) => bloc.state.isSavingRecipe,
     );
     final picking = context.select<RecipeCoverCubit, bool>(
       (cubit) => cubit.state.status == RecipeCoverStatus.picking,

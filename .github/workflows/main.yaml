@@ -37,6 +37,12 @@ jobs:
     with:
       working_directory: packages/recipe_image_store
 
+  build-cover-photo-picker:
+    uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/flutter_package.yml@v1
+    with:
+      flutter_version: "3.47.x"
+      working_directory: packages/cover_photo_picker
+
   build-local-storage-recipes-api:
     uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/flutter_package.yml@v1
     with:
