@@ -9,7 +9,7 @@ import 'package:membar/recipes/recipes.dart';
 import '../../helpers/helpers.dart';
 
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
-    implements RecipesBloc {}
+    implements RecipesBloc;
 
 void main() {
   group('LibrariesPage', () {

@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mocktail/mocktail.dart';
 
-class _MockImagePicker extends Mock implements ImagePicker {}
+class _MockImagePicker extends Mock implements ImagePicker;
 
 void main() {
   group(CoverPhotoPicker, () {

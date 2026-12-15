@@ -47,7 +47,7 @@ class _RecordingStore extends InMemorySharedPreferencesStore {
     final written = key.replaceFirst('flutter.', '');
     if (written == failingKey) return false;
     writtenKeys.add(written);
-    return super.setValue(valueType, key, value);
+    return await super.setValue(valueType, key, value);
   }
 }
 

@@ -3,7 +3,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:recipes_api/recipes_api.dart';
 import 'package:starter_recipes_repository/starter_recipes_repository.dart';
 
-class _MockStarterRecipesLoader extends Mock implements StarterRecipesLoader {}
+class _MockStarterRecipesLoader extends Mock implements StarterRecipesLoader;
 
 const _lime = StarterIngredient(
   key: 'lime-juice',

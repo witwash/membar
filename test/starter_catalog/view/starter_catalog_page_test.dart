@@ -13,10 +13,10 @@ import 'package:starter_recipes_repository/starter_recipes_repository.dart';
 import '../../helpers/helpers.dart';
 
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
-    implements RecipesBloc {}
+    implements RecipesBloc;
 
 class _MockStarterRecipesRepository extends Mock
-    implements StarterRecipesRepository {}
+    implements StarterRecipesRepository;
 
 void main() {
   group('StarterCatalogPage', () {

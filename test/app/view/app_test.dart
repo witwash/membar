@@ -14,14 +14,14 @@ import 'package:talker/talker.dart';
 
 import '../../helpers/helpers.dart';
 
-class _MockRecipesRepository extends Mock implements RecipesRepository {}
+class _MockRecipesRepository extends Mock implements RecipesRepository;
 
 class _MockStarterRecipesRepository extends Mock
-    implements StarterRecipesRepository {}
+    implements StarterRecipesRepository;
 
-class _MockQuizStatsRepository extends Mock implements QuizStatsRepository {}
+class _MockQuizStatsRepository extends Mock implements QuizStatsRepository;
 
-class _MockCoverPhotoPicker extends Mock implements CoverPhotoPicker {}
+class _MockCoverPhotoPicker extends Mock implements CoverPhotoPicker;
 
 void main() {
   group('App', () {

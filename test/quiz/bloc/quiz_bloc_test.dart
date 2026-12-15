@@ -9,7 +9,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 
-class _MockQuizStatsRepository extends Mock implements QuizStatsRepository {}
+class _MockQuizStatsRepository extends Mock implements QuizStatsRepository;
 
 /// Collects the errors every bloc reports, so a test can tell an error
 /// reported after close from one that was lost.

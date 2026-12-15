@@ -11,7 +11,7 @@ import 'package:recipes_repository/recipes_repository.dart';
 import '../../helpers/helpers.dart';
 
 class _MockQuizBloc extends MockBloc<QuizEvent, QuizState>
-    implements QuizBloc {}
+    implements QuizBloc;
 
 void main() {
   group('QuizSummary', () {

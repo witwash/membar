@@ -9,7 +9,7 @@ import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 import '../../helpers/helpers.dart';
 
 class _MockQuizStatsBloc extends MockBloc<QuizStatsEvent, QuizStatsState>
-    implements QuizStatsBloc {}
+    implements QuizStatsBloc;
 
 void main() {
   group('RecipeStatsSection', () {

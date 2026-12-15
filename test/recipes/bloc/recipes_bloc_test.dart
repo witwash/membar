@@ -7,18 +7,18 @@ import 'package:mocktail/mocktail.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 import 'package:starter_recipes_repository/starter_recipes_repository.dart';
 
-class _MockRecipesRepository extends Mock implements RecipesRepository {}
+class _MockRecipesRepository extends Mock implements RecipesRepository;
 
 class _MockStarterRecipesRepository extends Mock
-    implements StarterRecipesRepository {}
+    implements StarterRecipesRepository;
 
-class _FakeRecipe extends Fake implements Recipe {}
+class _FakeRecipe extends Fake implements Recipe;
 
-class _FakeCatalogIngredient extends Fake implements CatalogIngredient {}
+class _FakeCatalogIngredient extends Fake implements CatalogIngredient;
 
-class _FakeLibrary extends Fake implements Library {}
+class _FakeLibrary extends Fake implements Library;
 
-class _FakeIngredientLibrary extends Fake implements IngredientLibrary {}
+class _FakeIngredientLibrary extends Fake implements IngredientLibrary;
 
 void main() {
   setUpAll(() {

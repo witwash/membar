@@ -15,12 +15,12 @@ import 'package:recipes_repository/recipes_repository.dart';
 import '../../helpers/helpers.dart';
 
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
-    implements RecipesBloc {}
+    implements RecipesBloc;
 
-class _MockCoverPhotoPicker extends Mock implements CoverPhotoPicker {}
+class _MockCoverPhotoPicker extends Mock implements CoverPhotoPicker;
 
 class _MockRecipeCoverCubit extends MockCubit<RecipeCoverState>
-    implements RecipeCoverCubit {}
+    implements RecipeCoverCubit;
 
 void main() {
   group('RecipeEditorPage', () {

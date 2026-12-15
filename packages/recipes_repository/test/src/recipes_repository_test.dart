@@ -6,17 +6,17 @@ import 'package:recipes_api/recipes_api.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 import 'package:test/test.dart';
 
-class _MockRecipesApi extends Mock implements RecipesApi {}
+class _MockRecipesApi extends Mock implements RecipesApi;
 
-class _MockRecipeImageStore extends Mock implements RecipeImageStore {}
+class _MockRecipeImageStore extends Mock implements RecipeImageStore;
 
-class _FakeRecipe extends Fake implements Recipe {}
+class _FakeRecipe extends Fake implements Recipe;
 
-class _FakeCatalogIngredient extends Fake implements CatalogIngredient {}
+class _FakeCatalogIngredient extends Fake implements CatalogIngredient;
 
-class _FakeLibrary extends Fake implements Library {}
+class _FakeLibrary extends Fake implements Library;
 
-class _FakeIngredientLibrary extends Fake implements IngredientLibrary {}
+class _FakeIngredientLibrary extends Fake implements IngredientLibrary;
 
 void main() {
   setUpAll(() {

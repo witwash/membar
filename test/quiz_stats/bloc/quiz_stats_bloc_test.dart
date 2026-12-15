@@ -6,7 +6,7 @@ import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 
-class _MockQuizStatsRepository extends Mock implements QuizStatsRepository {}
+class _MockQuizStatsRepository extends Mock implements QuizStatsRepository;
 
 void main() {
   group('QuizStatsBloc', () {

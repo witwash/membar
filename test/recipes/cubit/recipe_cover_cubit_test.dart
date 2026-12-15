@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:mocktail/mocktail.dart';
 
-class _MockCoverPhotoPicker extends Mock implements CoverPhotoPicker {}
+class _MockCoverPhotoPicker extends Mock implements CoverPhotoPicker;
 
 void main() {
   group(RecipeCoverCubit, () {

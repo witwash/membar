@@ -6,10 +6,10 @@ import 'package:starter_recipes_repository/starter_recipes_repository.dart';
 
 import '../../helpers/helpers.dart';
 
-class _MockRecipesRepository extends Mock implements RecipesRepository {}
+class _MockRecipesRepository extends Mock implements RecipesRepository;
 
 class _MockStarterRecipesRepository extends Mock
-    implements StarterRecipesRepository {}
+    implements StarterRecipesRepository;
 
 void main() {
   group('RecipesPage', () {
