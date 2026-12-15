@@ -74,9 +74,7 @@ void main() {
         expect(find.byType(RecipePlaceholderImage), findsNothing);
       });
 
-      testWidgets('reads as the name alone, without the photo', (
-        tester,
-      ) async {
+      testWidgets('reads as the name alone, without the photo', (tester) async {
         await pumpTile(tester, tile(negroni));
 
         expect(find.bySemanticsLabel(RegExp('Photo of')), findsNothing);
@@ -144,9 +142,7 @@ void main() {
       expect(find.text('Needs practice'), findsNothing);
     });
 
-    testWidgets('renders a destructive badge when problematic', (
-      tester,
-    ) async {
+    testWidgets('renders a destructive badge when problematic', (tester) async {
       await pumpTile(
         tester,
         RecipeTile(
@@ -158,10 +154,7 @@ void main() {
 
       final badge = find.widgetWithText(FBadge, 'Needs practice');
       expect(badge, findsOneWidget);
-      expect(
-        tester.widget<FBadge>(badge).variant,
-        FBadgeVariant.destructive,
-      );
+      expect(tester.widget<FBadge>(badge).variant, FBadgeVariant.destructive);
     });
 
     testWidgets('calls onPress when tapped', (tester) async {

@@ -15,16 +15,13 @@ part 'ingredient.g.dart';
 @JsonSerializable()
 class Ingredient extends Equatable {
   /// {@macro ingredient}
-  Ingredient({
-    required this.catalogId,
-    String quantity = '',
-    String unit = '',
-  }) : assert(
-         catalogId.trim().isNotEmpty,
-         'An ingredient row must reference a catalog entry.',
-       ),
-       quantity = quantity.trim(),
-       unit = unit.trim();
+  Ingredient({required this.catalogId, String quantity = '', String unit = ''})
+    : assert(
+        catalogId.trim().isNotEmpty,
+        'An ingredient row must reference a catalog entry.',
+      ),
+      quantity = quantity.trim(),
+      unit = unit.trim();
 
   /// Converts a JSON [Map] into an [Ingredient].
   factory Ingredient.fromJson(Map<String, dynamic> json) =>

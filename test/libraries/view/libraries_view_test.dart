@@ -14,7 +14,7 @@ import 'package:recipes_repository/recipes_repository.dart';
 import '../../helpers/helpers.dart';
 
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
-    implements RecipesBloc {}
+    implements RecipesBloc;
 
 void main() {
   group('LibrariesView', () {
@@ -38,9 +38,7 @@ void main() {
 
     final onlyCocktails = loaded.copyWith(libraries: [cocktailsLibrary]);
 
-    setUpAll(
-      () => registerFallbackValue(const RecipesSubscriptionRequested()),
-    );
+    setUpAll(() => registerFallbackValue(const RecipesSubscriptionRequested()));
 
     setUp(() {
       recipesBloc = _MockRecipesBloc();
@@ -277,10 +275,7 @@ void main() {
 
         await fail(tester, RecipesMutation.libraryDeleted);
 
-        expect(
-          find.text('Your library could not be deleted.'),
-          findsOneWidget,
-        );
+        expect(find.text('Your library could not be deleted.'), findsOneWidget);
         expect(
           find.byType(FailureBanner),
           findsOneWidget,

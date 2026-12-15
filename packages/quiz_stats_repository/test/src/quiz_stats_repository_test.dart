@@ -3,7 +3,7 @@ import 'package:quiz_stats_api/quiz_stats_api.dart';
 import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 import 'package:test/test.dart';
 
-class _MockQuizStatsApi extends Mock implements QuizStatsApi {}
+class _MockQuizStatsApi extends Mock implements QuizStatsApi;
 
 void main() {
   setUpAll(() {

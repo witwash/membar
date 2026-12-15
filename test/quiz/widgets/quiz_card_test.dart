@@ -15,12 +15,11 @@ import 'package:recipes_repository/recipes_repository.dart';
 import '../../helpers/helpers.dart';
 
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
-    implements RecipesBloc {}
+    implements RecipesBloc;
 
-class _MockQuizBloc extends MockBloc<QuizEvent, QuizState>
-    implements QuizBloc {}
+class _MockQuizBloc extends MockBloc<QuizEvent, QuizState> implements QuizBloc;
 
-class _MockQuizStatsRepository extends Mock implements QuizStatsRepository {}
+class _MockQuizStatsRepository extends Mock implements QuizStatsRepository;
 
 void main() {
   group('QuizCard', () {
@@ -65,9 +64,8 @@ void main() {
           value: quizBloc,
           child: Builder(
             builder: (context) => MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(disableAnimations: disableAnimations),
+              data: MediaQuery.of(context)
+                  .copyWith(disableAnimations: disableAnimations),
               child: QuizCard(recipe: negroni, flipped: flipped),
             ),
           ),
@@ -163,9 +161,8 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        verify(
-          () => quizBloc.add(const QuizCardGraded(remembered: true)),
-        ).called(1);
+        verify(() => quizBloc.add(const QuizCardGraded(remembered: true)))
+            .called(1);
       });
 
       testWidgets('grades a drag left past the threshold as not remembered', (
@@ -179,9 +176,8 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        verify(
-          () => quizBloc.add(const QuizCardGraded(remembered: false)),
-        ).called(1);
+        verify(() => quizBloc.add(const QuizCardGraded(remembered: false)))
+            .called(1);
       });
 
       testWidgets('springs back from a drag just short of the threshold', (
@@ -210,9 +206,8 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        verify(
-          () => quizBloc.add(const QuizCardGraded(remembered: false)),
-        ).called(1);
+        verify(() => quizBloc.add(const QuizCardGraded(remembered: false)))
+            .called(1);
       });
 
       testWidgets('grades a short fling right as remembered', (tester) async {
@@ -225,9 +220,8 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        verify(
-          () => quizBloc.add(const QuizCardGraded(remembered: true)),
-        ).called(1);
+        verify(() => quizBloc.add(const QuizCardGraded(remembered: true)))
+            .called(1);
       });
 
       testWidgets('springs back from a fling back toward the centre', (
@@ -318,9 +312,8 @@ void main() {
         await slowDrag(tester, -(threshold(tester) + 40));
         await tester.pumpAndSettle();
 
-        verify(
-          () => quizBloc.add(const QuizCardGraded(remembered: true)),
-        ).called(1);
+        verify(() => quizBloc.add(const QuizCardGraded(remembered: true)))
+            .called(1);
         verifyNever(
           () => quizBloc.add(const QuizCardGraded(remembered: false)),
         );
@@ -333,9 +326,8 @@ void main() {
 
         await slowDrag(tester, cardWidth(tester));
 
-        verify(
-          () => quizBloc.add(const QuizCardGraded(remembered: true)),
-        ).called(1);
+        verify(() => quizBloc.add(const QuizCardGraded(remembered: true)))
+            .called(1);
         expect(tester.hasRunningAnimations, isFalse);
       });
     });
@@ -369,38 +361,35 @@ void main() {
       verifyNever(() => quizBloc.add(any(that: isA<QuizCardGraded>())));
     });
 
-    testWidgets(
-      'keeps the swipe grade when a button is pressed mid-flight',
-      (
-        tester,
-      ) async {
-        final bloc = QuizBloc(
-          recipes: [negroni, daiquiri],
-          quizStatsRepository: quizStatsRepository,
-          random: Random(1),
-        );
-        addTearDown(bloc.close);
-        await tester.pumpApp(
-          BlocProvider.value(value: bloc, child: const QuizView()),
-          recipesBloc: recipesBloc,
-        );
+    testWidgets('keeps the swipe grade when a button is pressed mid-flight', (
+      tester,
+    ) async {
+      final bloc = QuizBloc(
+        recipes: [negroni, daiquiri],
+        quizStatsRepository: quizStatsRepository,
+        random: Random(1),
+      );
+      addTearDown(bloc.close);
+      await tester.pumpApp(
+        BlocProvider.value(value: bloc, child: const QuizView()),
+        recipesBloc: recipesBloc,
+      );
 
-        await tester.tap(find.text(bloc.state.currentRecipe!.name));
-        await tester.pumpAndSettle();
-        await tester.timedDrag(
-          find.byType(QuizCard),
-          Offset(-cardWidth(tester), 0),
-          const Duration(seconds: 1),
-        );
-        await tester.pump(QuizCard.flyOffDuration ~/ 4);
-        await tester.tap(find.text('Remembered'));
-        await tester.pumpAndSettle();
+      await tester.tap(find.text(bloc.state.currentRecipe!.name));
+      await tester.pumpAndSettle();
+      await tester.timedDrag(
+        find.byType(QuizCard),
+        Offset(-cardWidth(tester), 0),
+        const Duration(seconds: 1),
+      );
+      await tester.pump(QuizCard.flyOffDuration ~/ 4);
+      await tester.tap(find.text('Remembered'));
+      await tester.pumpAndSettle();
 
-        expect(bloc.state.outcomes, hasLength(1));
-        expect(bloc.state.outcomes.single.remembered, isFalse);
-        expect(bloc.state.index, 1);
-      },
-    );
+      expect(bloc.state.outcomes, hasLength(1));
+      expect(bloc.state.outcomes.single.remembered, isFalse);
+      expect(bloc.state.index, 1);
+    });
 
     group('grade', () {
       Future<GlobalKey<QuizCardState>> pumpKeyed(WidgetTester tester) async {
@@ -429,9 +418,8 @@ void main() {
 
         await tester.pumpAndSettle();
 
-        verify(
-          () => quizBloc.add(const QuizCardGraded(remembered: true)),
-        ).called(1);
+        verify(() => quizBloc.add(const QuizCardGraded(remembered: true)))
+            .called(1);
       });
 
       testWidgets('ignores a second grade while flying off', (tester) async {
@@ -442,12 +430,9 @@ void main() {
         key.currentState!.grade(remembered: true);
         await tester.pumpAndSettle();
 
-        verify(
-          () => quizBloc.add(const QuizCardGraded(remembered: false)),
-        ).called(1);
-        verifyNever(
-          () => quizBloc.add(const QuizCardGraded(remembered: true)),
-        );
+        verify(() => quizBloc.add(const QuizCardGraded(remembered: false)))
+            .called(1);
+        verifyNever(() => quizBloc.add(const QuizCardGraded(remembered: true)));
       });
     });
   });

@@ -131,10 +131,7 @@ void main() {
 
       test('is the library the active id points at', () {
         expect(loaded.activeLibrary, cocktails);
-        expect(
-          loaded.copyWith(activeLibraryId: 'l2').activeLibrary,
-          coffee,
-        );
+        expect(loaded.copyWith(activeLibraryId: 'l2').activeLibrary, coffee);
       });
     });
 
@@ -353,10 +350,9 @@ void main() {
       });
 
       test('matches any selected tag, case-insensitively', () {
-        expect(
-          loaded.copyWith(activeTags: const {'bitter'}).visibleRecipes,
-          [negroni],
-        );
+        expect(loaded.copyWith(activeTags: const {'bitter'}).visibleRecipes, [
+          negroni,
+        ]);
         expect(
           loaded
               .copyWith(activeTags: const {'Bitter', 'Classic'})
@@ -447,9 +443,7 @@ void main() {
         test('is empty when no recipe has a row', () {
           expect(
             catalog
-                .copyWith(
-                  recipes: [recipeUsing('r1', cocktailsLibrary.id, [])],
-                )
+                .copyWith(recipes: [recipeUsing('r1', cocktailsLibrary.id, [])])
                 .ingredientUsage,
             isEmpty,
           );
@@ -489,36 +483,22 @@ void main() {
       });
 
       group('recipesUsingIngredient', () {
-        final aviation = recipeUsing(
-          'r1',
-          barLibrary.id,
-          [ginIngredient.id],
-          name: 'Aviation',
-        );
-        final negroni = recipeUsing(
-          'r2',
-          cocktailsLibrary.id,
-          [ginIngredient.id],
-          name: 'Negroni',
-        );
-        final martinez = recipeUsing(
-          'r3',
-          cocktailsLibrary.id,
-          [ginIngredient.id, ginIngredient.id],
-          name: 'martinez',
-        );
-        final daiquiri = recipeUsing(
-          'r4',
-          cocktailsLibrary.id,
-          [sugarIngredient.id],
-          name: 'Daiquiri',
-        );
-        final orphan = recipeUsing(
-          'r5',
-          'library-gone',
-          [ginIngredient.id],
-          name: 'Orphan',
-        );
+        final aviation = recipeUsing('r1', barLibrary.id, [
+          ginIngredient.id,
+        ], name: 'Aviation');
+        final negroni = recipeUsing('r2', cocktailsLibrary.id, [
+          ginIngredient.id,
+        ], name: 'Negroni');
+        final martinez = recipeUsing('r3', cocktailsLibrary.id, [
+          ginIngredient.id,
+          ginIngredient.id,
+        ], name: 'martinez');
+        final daiquiri = recipeUsing('r4', cocktailsLibrary.id, [
+          sugarIngredient.id,
+        ], name: 'Daiquiri');
+        final orphan = recipeUsing('r5', 'library-gone', [
+          ginIngredient.id,
+        ], name: 'Orphan');
         final using = catalog.copyWith(
           recipes: [aviation, negroni, martinez, daiquiri, orphan],
         );

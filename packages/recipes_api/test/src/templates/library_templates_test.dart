@@ -34,9 +34,8 @@ void main() {
 
     group('cocktails', () {
       test('declares Glassware as a select and Garnish as text', () {
-        final cocktails = LibraryTemplates(
-          idBuilder: _counterIds(),
-        ).cocktails(ingredientLibraryId: 'il1');
+        final cocktails = LibraryTemplates(idBuilder: _counterIds())
+            .cocktails(ingredientLibraryId: 'il1');
 
         expect(cocktails.name, equals('Cocktails'));
         expect(
@@ -73,9 +72,8 @@ void main() {
       });
 
       test('leaves every field optional', () {
-        final cocktails = LibraryTemplates(
-          idBuilder: _counterIds(),
-        ).cocktails(ingredientLibraryId: 'il1');
+        final cocktails = LibraryTemplates(idBuilder: _counterIds())
+            .cocktails(ingredientLibraryId: 'il1');
 
         expect(cocktails.fields.every((field) => !field.required), isTrue);
       });
@@ -83,9 +81,8 @@ void main() {
 
     group('coffee', () {
       test('declares one field per brewing variable', () {
-        final coffee = LibraryTemplates(
-          idBuilder: _counterIds(),
-        ).coffee(ingredientLibraryId: 'il1');
+        final coffee = LibraryTemplates(idBuilder: _counterIds())
+            .coffee(ingredientLibraryId: 'il1');
 
         expect(coffee.name, equals('Coffee'));
         expect(
@@ -118,9 +115,8 @@ void main() {
       });
 
       test('carries units on its number fields', () {
-        final coffee = LibraryTemplates(
-          idBuilder: _counterIds(),
-        ).coffee(ingredientLibraryId: 'il1');
+        final coffee = LibraryTemplates(idBuilder: _counterIds())
+            .coffee(ingredientLibraryId: 'il1');
 
         expect(coffee.fields[1].unit, equals('g'));
         expect(coffee.fields[2].unit, equals('°C'));

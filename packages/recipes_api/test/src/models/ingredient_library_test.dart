@@ -18,10 +18,7 @@ void main() {
     });
 
     test('trims the name', () {
-      expect(
-        IngredientLibrary(name: '  Cocktails ').name,
-        equals('Cocktails'),
-      );
+      expect(IngredientLibrary(name: '  Cocktails ').name, equals('Cocktails'));
     });
 
     test('asserts on a blank name', () {

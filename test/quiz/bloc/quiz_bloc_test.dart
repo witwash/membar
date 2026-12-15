@@ -9,7 +9,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 
-class _MockQuizStatsRepository extends Mock implements QuizStatsRepository {}
+class _MockQuizStatsRepository extends Mock implements QuizStatsRepository;
 
 /// Collects the errors every bloc reports, so a test can tell an error
 /// reported after close from one that was lost.
@@ -216,9 +216,9 @@ void main() {
 
       blocTest<QuizBloc, QuizState>(
         'lets an error other than a failed save propagate',
-        setUp: () => when(
-          () => quizStatsRepository.record(any()),
-        ).thenAnswer((_) async => throw StateError('unexpected')),
+        setUp: () =>
+            when(() => quizStatsRepository.record(any()))
+                .thenAnswer((_) async => throw StateError('unexpected')),
         build: buildBloc,
         seed: () => QuizState(deck: recipes, flipped: true),
         act: (bloc) => bloc.add(const QuizCardGraded(remembered: true)),
@@ -258,9 +258,8 @@ void main() {
 
       test('emits the grade before the save resolves', () async {
         final save = Completer<void>();
-        when(
-          () => quizStatsRepository.record(any()),
-        ).thenAnswer((_) => save.future);
+        when(() => quizStatsRepository.record(any()))
+            .thenAnswer((_) => save.future);
         final bloc = buildBloc()
           ..emit(QuizState(deck: recipes, flipped: true))
           ..add(const QuizCardGraded(remembered: true));
@@ -312,34 +311,30 @@ void main() {
         ],
       );
 
-      test(
-        'closing while a save is in flight reports its failure, emitting '
-        'nothing',
-        () async {
-          final observer = _ErrorRecordingObserver();
-          final previous = Bloc.observer;
-          Bloc.observer = observer;
-          addTearDown(() => Bloc.observer = previous);
-          final save = Completer<void>();
-          when(
-            () => quizStatsRepository.record(any()),
-          ).thenAnswer((_) => save.future);
-          final bloc = buildBloc()
-            ..emit(QuizState(deck: recipes, flipped: true))
-            ..add(const QuizCardGraded(remembered: true));
-          await pumpEventQueue();
-          final states = <QuizState>[];
-          final subscription = bloc.stream.listen(states.add);
+      test('closing while a save is in flight reports its failure, emitting '
+          'nothing', () async {
+        final observer = _ErrorRecordingObserver();
+        final previous = Bloc.observer;
+        Bloc.observer = observer;
+        addTearDown(() => Bloc.observer = previous);
+        final save = Completer<void>();
+        when(() => quizStatsRepository.record(any()))
+            .thenAnswer((_) => save.future);
+        final bloc = buildBloc()
+          ..emit(QuizState(deck: recipes, flipped: true))
+          ..add(const QuizCardGraded(remembered: true));
+        await pumpEventQueue();
+        final states = <QuizState>[];
+        final subscription = bloc.stream.listen(states.add);
 
-          await bloc.close();
-          save.completeError(const QuizStatsPersistenceException('disk full'));
-          await pumpEventQueue();
+        await bloc.close();
+        save.completeError(const QuizStatsPersistenceException('disk full'));
+        await pumpEventQueue();
 
-          expect(states, isEmpty);
-          expect(observer.errors, [isA<QuizStatsPersistenceException>()]);
-          await subscription.cancel();
-        },
-      );
+        expect(states, isEmpty);
+        expect(observer.errors, [isA<QuizStatsPersistenceException>()]);
+        await subscription.cancel();
+      });
     });
 
     group('QuizMissedRetried', () {

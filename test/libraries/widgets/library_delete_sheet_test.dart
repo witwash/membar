@@ -13,7 +13,7 @@ import 'package:recipes_repository/recipes_repository.dart';
 import '../../helpers/helpers.dart';
 
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
-    implements RecipesBloc {}
+    implements RecipesBloc;
 
 void main() {
   group('LibraryDeleteSheet', () {
@@ -43,9 +43,7 @@ void main() {
       activeLibraryId: cocktailsLibrary.id,
     );
 
-    setUpAll(
-      () => registerFallbackValue(const RecipesSubscriptionRequested()),
-    );
+    setUpAll(() => registerFallbackValue(const RecipesSubscriptionRequested()));
 
     setUp(() {
       recipesBloc = _MockRecipesBloc();
@@ -82,10 +80,7 @@ void main() {
       find.ancestor(of: find.text('Delete'), matching: find.byType(FButton)),
     );
 
-    Future<void> emit(
-      WidgetTester tester,
-      RecipesMutationStatus status,
-    ) async {
+    Future<void> emit(WidgetTester tester, RecipesMutationStatus status) async {
       states.add(
         initialState.copyWith(
           mutation: RecipesMutation.libraryDeleted,

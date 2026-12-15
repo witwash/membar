@@ -9,7 +9,7 @@ import 'package:membar/recipes/recipes.dart';
 import '../../helpers/helpers.dart';
 
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
-    implements RecipesBloc {}
+    implements RecipesBloc;
 
 void main() {
   group('LibrariesPage', () {
@@ -35,9 +35,9 @@ void main() {
       await tester.pumpApp(
         Builder(
           builder: (context) => FButton(
-            onPress: () => Navigator.of(
-              context,
-            ).push(LibrariesPage.route(bloc: recipesBloc)),
+            onPress: () =>
+                Navigator.of(context)
+                    .push(LibrariesPage.route(bloc: recipesBloc)),
             child: const Text('Open'),
           ),
         ),

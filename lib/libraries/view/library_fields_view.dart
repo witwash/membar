@@ -169,11 +169,7 @@ class _LibraryFieldsViewState extends State<LibraryFieldsView> {
   void _move(Library library, FieldDefinition field, int delta) {
     setState(() => _failure = null);
     context.read<RecipesBloc>().add(
-      RecipesFieldMoved(
-        libraryId: library.id,
-        fieldId: field.id,
-        delta: delta,
-      ),
+      RecipesFieldMoved(libraryId: library.id, fieldId: field.id, delta: delta),
     );
   }
 

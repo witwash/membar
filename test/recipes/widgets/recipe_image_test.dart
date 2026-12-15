@@ -151,10 +151,7 @@ void main() {
         ),
       );
 
-      expect(
-        tester.widget<RawImage>(find.byType(RawImage)).image,
-        isNotNull,
-      );
+      expect(tester.widget<RawImage>(find.byType(RawImage)).image, isNotNull);
     });
 
     testWidgets('contributes no label when excluded from semantics', (

@@ -19,10 +19,8 @@ Future<void> showQuizDeckSheet(
     context: context,
     side: FLayout.btt,
     mainAxisMaxRatio: null,
-    builder: (_) => BlocProvider.value(
-      value: bloc,
-      child: const QuizDeckSheet(),
-    ),
+    builder: (_) =>
+        BlocProvider.value(value: bloc, child: const QuizDeckSheet()),
   );
 }
 

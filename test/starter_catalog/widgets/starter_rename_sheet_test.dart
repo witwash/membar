@@ -10,7 +10,7 @@ import 'package:starter_recipes_repository/starter_recipes_repository.dart';
 import '../../helpers/helpers.dart';
 
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
-    implements RecipesBloc {}
+    implements RecipesBloc;
 
 void main() {
   group('StarterRenameSheet', () {
@@ -210,9 +210,7 @@ void main() {
       expect(result(), {'negroni': 'Negroni (mine)', 'manhattan': null});
     });
 
-    testWidgets('can skip every clash when other picks remain', (
-      tester,
-    ) async {
+    testWidgets('can skip every clash when other picks remain', (tester) async {
       final result = await openSheet(tester);
 
       await tap(tester, 'Skip all');

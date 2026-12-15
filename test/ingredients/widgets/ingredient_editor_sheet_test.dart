@@ -14,7 +14,7 @@ import 'package:recipes_repository/recipes_repository.dart';
 import '../../helpers/helpers.dart';
 
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
-    implements RecipesBloc {}
+    implements RecipesBloc;
 
 void main() {
   group('IngredientEditorSheet', () {
@@ -34,9 +34,7 @@ void main() {
       activeLibraryId: cocktailsLibrary.id,
     );
 
-    setUpAll(
-      () => registerFallbackValue(const RecipesSubscriptionRequested()),
-    );
+    setUpAll(() => registerFallbackValue(const RecipesSubscriptionRequested()));
 
     setUp(() {
       recipesBloc = _MockRecipesBloc();
@@ -92,10 +90,7 @@ void main() {
       () => recipesBloc.add(any(that: isA<RecipesIngredientSaved>())),
     );
 
-    Future<void> emit(
-      WidgetTester tester,
-      RecipesMutationStatus status,
-    ) async {
+    Future<void> emit(WidgetTester tester, RecipesMutationStatus status) async {
       states.add(
         initialState.copyWith(
           mutation: RecipesMutation.ingredientSaved,
@@ -288,17 +283,13 @@ void main() {
       expectNothingSaved();
     });
 
-    testWidgets(
-      'disposes its controllers when it closes',
-      (tester) async {
-        await openSheet(tester, entry: cinnamonIngredient);
+    testWidgets('disposes its controllers when it closes', (tester) async {
+      await openSheet(tester, entry: cinnamonIngredient);
 
-        await tap(tester, 'Cancel');
+      await tap(tester, 'Cancel');
 
-        expect(find.byType(IngredientEditorSheet), findsNothing);
-      },
-      experimentalLeakTesting: LeakTesting.settings.withTrackedAll(),
-    );
+      expect(find.byType(IngredientEditorSheet), findsNothing);
+    }, experimentalLeakTesting: LeakTesting.settings.withTrackedAll());
 
     testWidgets('re-provides the bloc to the sheet', (tester) async {
       await openSheet(tester);

@@ -57,9 +57,7 @@ const Set<StandardUnit> _measuredUnits = {
 Library _template(LibraryTemplate template) {
   const templates = LibraryTemplates();
   return switch (template) {
-    LibraryTemplate.cocktails => templates.cocktails(
-      ingredientLibraryId: 'x',
-    ),
+    LibraryTemplate.cocktails => templates.cocktails(ingredientLibraryId: 'x'),
     LibraryTemplate.coffee => templates.coffee(ingredientLibraryId: 'x'),
   };
 }
@@ -136,14 +134,11 @@ void main() {
 
       test('resolves every row to a listed ingredient', () {
         final keys = set.ingredients.map((i) => i.key).toSet();
-        expect(
-          [
-            for (final (recipe, row) in rows())
-              if (!keys.contains(row.ingredient))
-                '${recipe.key}: ${row.ingredient}',
-          ],
-          isEmpty,
-        );
+        expect([
+          for (final (recipe, row) in rows())
+            if (!keys.contains(row.ingredient))
+              '${recipe.key}: ${row.ingredient}',
+        ], isEmpty);
       });
 
       test('uses every listed ingredient', () {
@@ -155,39 +150,30 @@ void main() {
       });
 
       test('uses each ingredient at most once per recipe', () {
-        expect(
-          [
-            for (final recipe in set.recipes)
-              for (final key in _duplicates(
-                recipe.rows.map((row) => row.ingredient),
-              ))
-                '${recipe.key}: $key',
-          ],
-          isEmpty,
-        );
+        expect([
+          for (final recipe in set.recipes)
+            for (final key in _duplicates(
+              recipe.rows.map((row) => row.ingredient),
+            ))
+              '${recipe.key}: $key',
+        ], isEmpty);
       });
 
       test('writes every quantity as a positive decimal', () {
-        expect(
-          [
-            for (final (recipe, row) in rows())
-              for (final quantity in _quantities(row))
-                if (!((num.tryParse(quantity) ?? 0) > 0))
-                  '${recipe.key}: ${row.ingredient} $quantity',
-          ],
-          isEmpty,
-        );
+        expect([
+          for (final (recipe, row) in rows())
+            for (final quantity in _quantities(row))
+              if (!((num.tryParse(quantity) ?? 0) > 0))
+                '${recipe.key}: ${row.ingredient} $quantity',
+        ], isEmpty);
       });
 
       test('names only fields the template declares', () {
-        expect(
-          [
-            for (final recipe in set.recipes)
-              for (final label in recipe.fields.keys)
-                if (!fields.containsKey(label)) '${recipe.key}: $label',
-          ],
-          isEmpty,
-        );
+        expect([
+          for (final recipe in set.recipes)
+            for (final label in recipe.fields.keys)
+              if (!fields.containsKey(label)) '${recipe.key}: $label',
+        ], isEmpty);
       });
 
       test('gives every field a value its type accepts', () {
@@ -200,26 +186,20 @@ void main() {
               FieldType.longText => value is String && value.trim().isNotEmpty,
             };
 
-        expect(
-          [
-            for (final recipe in set.recipes)
-              for (final MapEntry(:key, :value) in recipe.fields.entries)
-                if (fields[key] case final field? when !accepts(field, value))
-                  '${recipe.key}: $key = $value',
-          ],
-          isEmpty,
-        );
+        expect([
+          for (final recipe in set.recipes)
+            for (final MapEntry(:key, :value) in recipe.fields.entries)
+              if (fields[key] case final field? when !accepts(field, value))
+                '${recipe.key}: $key = $value',
+        ], isEmpty);
       });
 
       test('tags every recipe from the fixed vocabulary', () {
-        expect(
-          [
-            for (final recipe in set.recipes)
-              for (final tag in recipe.tags)
-                if (!_tags[template]!.contains(tag)) '${recipe.key}: $tag',
-          ],
-          isEmpty,
-        );
+        expect([
+          for (final recipe in set.recipes)
+            for (final tag in recipe.tags)
+              if (!_tags[template]!.contains(tag)) '${recipe.key}: $tag',
+        ], isEmpty);
         expect(
           set.recipes.where((r) => r.tags.isEmpty).map((r) => r.key),
           isEmpty,
@@ -249,27 +229,20 @@ void main() {
       switch (template) {
         case LibraryTemplate.cocktails:
           test('writes every volume as ml = oz × 30', () {
-            expect(
-              [
-                for (final (recipe, row) in rows())
-                  if (row.ml != null &&
-                      (num.parse(row.ml!) - num.parse(row.oz!) * 30).abs() >
-                          0.01)
-                    '${recipe.key}: ${row.ingredient}',
-              ],
-              isEmpty,
-            );
+            expect([
+              for (final (recipe, row) in rows())
+                if (row.ml != null &&
+                    (num.parse(row.ml!) - num.parse(row.oz!) * 30).abs() > 0.01)
+                  '${recipe.key}: ${row.ingredient}',
+            ], isEmpty);
           });
 
           test('counts no row in a volume or weight unit', () {
-            expect(
-              [
-                for (final (recipe, row) in rows())
-                  if (_measuredUnits.contains(row.unit))
-                    '${recipe.key}: ${row.ingredient}',
-              ],
-              isEmpty,
-            );
+            expect([
+              for (final (recipe, row) in rows())
+                if (_measuredUnits.contains(row.unit))
+                  '${recipe.key}: ${row.ingredient}',
+            ], isEmpty);
           });
 
           test('sets Glassware on every recipe', () {
@@ -283,15 +256,12 @@ void main() {
 
         case LibraryTemplate.coffee:
           test('writes every row metric, in gram or ml', () {
-            expect(
-              [
-                for (final (recipe, row) in rows())
-                  if (row.ml != null ||
-                      !{StandardUnit.gram, StandardUnit.ml}.contains(row.unit))
-                    '${recipe.key}: ${row.ingredient}',
-              ],
-              isEmpty,
-            );
+            expect([
+              for (final (recipe, row) in rows())
+                if (row.ml != null ||
+                    !{StandardUnit.gram, StandardUnit.ml}.contains(row.unit))
+                  '${recipe.key}: ${row.ingredient}',
+            ], isEmpty);
           });
 
           test('sets Brew method and a Coffee beans row on every recipe', () {

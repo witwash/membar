@@ -166,15 +166,13 @@ void main() {
       });
     });
 
-    testWidgets(
-      'leaves nothing behind once its controller is disposed',
-      (tester) async {
-        final controller = DefaultUnitController(CustomUnit('pinch'));
-        await pumpField(tester, DefaultUnitField(controller: controller));
-        await tester.pumpWidget(const SizedBox());
-        controller.dispose();
-      },
-      experimentalLeakTesting: LeakTesting.settings.withTrackedAll(),
-    );
+    testWidgets('leaves nothing behind once its controller is disposed', (
+      tester,
+    ) async {
+      final controller = DefaultUnitController(CustomUnit('pinch'));
+      await pumpField(tester, DefaultUnitField(controller: controller));
+      await tester.pumpWidget(const SizedBox());
+      controller.dispose();
+    }, experimentalLeakTesting: LeakTesting.settings.withTrackedAll());
   });
 }

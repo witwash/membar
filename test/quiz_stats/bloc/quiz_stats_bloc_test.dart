@@ -6,7 +6,7 @@ import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 
-class _MockQuizStatsRepository extends Mock implements QuizStatsRepository {}
+class _MockQuizStatsRepository extends Mock implements QuizStatsRepository;
 
 void main() {
   group('QuizStatsBloc', () {
@@ -69,9 +69,8 @@ void main() {
         'a repeated request drops the earlier subscription',
         setUp: () {
           final streams = [first.stream, second.stream];
-          when(
-            quizStatsRepository.watch,
-          ).thenAnswer((_) => streams.removeAt(0));
+          when(quizStatsRepository.watch)
+              .thenAnswer((_) => streams.removeAt(0));
         },
         build: buildBloc,
         act: (bloc) async {

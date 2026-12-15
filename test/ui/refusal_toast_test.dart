@@ -26,9 +26,7 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    testWidgets('renders the title and description in a toast', (
-      tester,
-    ) async {
+    testWidgets('renders the title and description in a toast', (tester) async {
       await raise(tester);
 
       expect(inToast('Nope'), findsOneWidget);

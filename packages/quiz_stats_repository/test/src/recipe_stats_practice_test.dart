@@ -49,10 +49,7 @@ void main() {
       final oneOfOne = _statsFrom([true]);
       final threeOfFive = _statsFrom([true, true, true, false, false]);
 
-      expect(
-        sorted([threeOfFive, oneOfOne]),
-        equals([oneOfOne, threeOfFive]),
-      );
+      expect(sorted([threeOfFive, oneOfOne]), equals([oneOfOne, threeOfFive]));
     });
 
     test('ranks 2 of 5 missed above 1 of 5', () {

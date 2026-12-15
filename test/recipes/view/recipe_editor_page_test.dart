@@ -15,12 +15,12 @@ import 'package:recipes_repository/recipes_repository.dart';
 import '../../helpers/helpers.dart';
 
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
-    implements RecipesBloc {}
+    implements RecipesBloc;
 
-class _MockCoverPhotoPicker extends Mock implements CoverPhotoPicker {}
+class _MockCoverPhotoPicker extends Mock implements CoverPhotoPicker;
 
 class _MockRecipeCoverCubit extends MockCubit<RecipeCoverState>
-    implements RecipeCoverCubit {}
+    implements RecipeCoverCubit;
 
 void main() {
   group('RecipeEditorPage', () {
@@ -145,9 +145,10 @@ void main() {
     }
 
     /// Every save event the editor dispatched, oldest first.
-    List<RecipesRecipeSaved> savedEvents() => verify(
-      () => recipesBloc.add(captureAny()),
-    ).captured.whereType<RecipesRecipeSaved>().toList();
+    List<RecipesRecipeSaved> savedEvents() =>
+        verify(() => recipesBloc.add(captureAny())).captured
+            .whereType<RecipesRecipeSaved>()
+            .toList();
 
     /// The recipe carried by the save event the editor dispatched.
     Recipe savedRecipe() => savedEvents().single.recipe;
@@ -221,9 +222,7 @@ void main() {
       verifyNever(() => recipesBloc.add(any(that: isA<RecipesRecipeSaved>())));
     });
 
-    testWidgets('accepts a name only another library carries', (
-      tester,
-    ) async {
+    testWidgets('accepts a name only another library carries', (tester) async {
       await pumpEditor(tester, library: coffeeLibrary);
 
       await tester.enterText(nameField(), 'Negroni');
@@ -404,21 +403,17 @@ void main() {
         expect(recipe.steps, ['Stir.']);
       });
 
-      testWidgets(
-        'disposes the controllers of a removed row',
-        (tester) async {
-          await pumpEditor(tester);
+      testWidgets('disposes the controllers of a removed row', (tester) async {
+        await pumpEditor(tester);
 
-          await tapVisible(tester, find.text('Add ingredient'));
-          await tapVisible(tester, find.text('Add step'));
-          await tapVisible(tester, find.bySemanticsLabel('Remove ingredient'));
-          await tapVisible(tester, find.bySemanticsLabel('Remove step'));
+        await tapVisible(tester, find.text('Add ingredient'));
+        await tapVisible(tester, find.text('Add step'));
+        await tapVisible(tester, find.bySemanticsLabel('Remove ingredient'));
+        await tapVisible(tester, find.bySemanticsLabel('Remove step'));
 
-          expect(find.byType(IngredientRowField), findsNothing);
-          expect(find.byType(StepRowField), findsNothing);
-        },
-        experimentalLeakTesting: LeakTesting.settings.withTrackedAll(),
-      );
+        expect(find.byType(IngredientRowField), findsNothing);
+        expect(find.byType(StepRowField), findsNothing);
+      }, experimentalLeakTesting: LeakTesting.settings.withTrackedAll());
     });
 
     group('catalog links', () {
@@ -496,22 +491,21 @@ void main() {
         );
       });
 
-      testWidgets(
-        "links a name to its own ingredient library's entry",
-        (tester) async {
-          await pumpEditor(tester, library: coffeeLibrary);
+      testWidgets("links a name to its own ingredient library's entry", (
+        tester,
+      ) async {
+        await pumpEditor(tester, library: coffeeLibrary);
 
-          await fillName(tester);
-          await addRow(tester);
-          await tester.enterText(ingredientField(0), 'Sugar');
-          await tapSave(tester);
+        await fillName(tester);
+        await addRow(tester);
+        await tester.enterText(ingredientField(0), 'Sugar');
+        await tapSave(tester);
 
-          expect(
-            savedRecipe().ingredients.single.catalogId,
-            coffeeSugarIngredient.id,
-          );
-        },
-      );
+        expect(
+          savedRecipe().ingredients.single.catalogId,
+          coffeeSugarIngredient.id,
+        );
+      });
 
       testWidgets('blocks the save when an edited name matches no entry', (
         tester,
@@ -561,10 +555,10 @@ void main() {
         await tester.enterText(ingredientField(1), 'GIN');
         await tapSave(tester);
 
-        expect(
-          savedRecipe().ingredients.map((row) => row.catalogId),
-          [ginIngredient.id, ginIngredient.id],
-        );
+        expect(savedRecipe().ingredients.map((row) => row.catalogId), [
+          ginIngredient.id,
+          ginIngredient.id,
+        ]);
       });
 
       testWidgets('blocks the save once a typed entry is deleted', (
@@ -631,9 +625,7 @@ void main() {
           id: 'recipe-martini',
           libraryId: cocktailsLibrary.id,
           name: 'Martini',
-          ingredients: [
-            Ingredient(catalogId: ginIngredient.id, quantity: '2'),
-          ],
+          ingredients: [Ingredient(catalogId: ginIngredient.id, quantity: '2')],
         );
 
         setUp(() {
@@ -696,9 +688,8 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(RecipeEditorPage), findsNothing);
-        verify(
-          () => recipesBloc.add(any(that: isA<RecipesIngredientSaved>())),
-        ).called(1);
+        verify(() => recipesBloc.add(any(that: isA<RecipesIngredientSaved>())))
+            .called(1);
         verifyNever(
           () => recipesBloc.add(any(that: isA<RecipesIngredientDeleted>())),
         );
@@ -890,9 +881,7 @@ void main() {
         states.add(
           RecipesState(
             libraries: [cocktailsLibrary],
-            recipes: [
-              Recipe(libraryId: cocktailsLibrary.id, name: 'Martini'),
-            ],
+            recipes: [Recipe(libraryId: cocktailsLibrary.id, name: 'Martini')],
             mutation: RecipesMutation.recipeSaved,
             mutationStatus: RecipesMutationStatus.failure,
           ),
@@ -1187,9 +1176,8 @@ void main() {
       });
 
       testWidgets('route picks through the provided picker', (tester) async {
-        when(
-          () => coverPhotoPicker.pick(any()),
-        ).thenAnswer((_) async => '/tmp/picked.jpg');
+        when(() => coverPhotoPicker.pick(any()))
+            .thenAnswer((_) async => '/tmp/picked.jpg');
         await pushEditor(tester);
 
         await tapVisible(tester, find.text(tester.l10n.recipeEditorPhotoAdd));

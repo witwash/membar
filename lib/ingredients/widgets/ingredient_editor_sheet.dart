@@ -45,9 +45,7 @@ class IngredientEditorSheet extends StatefulWidget {
 class _IngredientEditorSheetState extends State<IngredientEditorSheet> {
   final _formKey = GlobalKey<FormState>();
   late final _nameController = TextEditingController(text: widget.entry.name);
-  late final _unitController = DefaultUnitController(
-    widget.entry.defaultUnit,
-  );
+  late final _unitController = DefaultUnitController(widget.entry.defaultUnit);
   var _submitted = false;
   var _saveFailed = false;
 

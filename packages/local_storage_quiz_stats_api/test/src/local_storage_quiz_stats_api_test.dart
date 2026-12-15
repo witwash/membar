@@ -84,9 +84,8 @@ void main() {
       });
 
       test('restores the stored stats, keyed by recipe id', () async {
-        final negroni = RecipeStats(
-          recipeId: 'r1',
-        ).recorded(outcome('r1', remembered: false));
+        final negroni = RecipeStats(recipeId: 'r1')
+            .recorded(outcome('r1', remembered: false));
         final daiquiri = RecipeStats(recipeId: 'r2').recorded(outcome('r2'));
         await setUpPrefs({
           LocalStorageQuizStatsApi.kStatsKey: jsonEncode([
@@ -208,9 +207,8 @@ void main() {
         expect(
           await api.watch().first,
           equals({
-            'r1': RecipeStats(
-              recipeId: 'r1',
-            ).recorded(outcome('r1', remembered: false)),
+            'r1': RecipeStats(recipeId: 'r1')
+                .recorded(outcome('r1', remembered: false)),
           }),
         );
       });
@@ -233,10 +231,7 @@ void main() {
         await api.record(outcome('r2', remembered: false));
 
         final restored = buildApi();
-        expect(
-          await restored.watch().first,
-          equals(await api.watch().first),
-        );
+        expect(await restored.watch().first, equals(await api.watch().first));
       });
 
       test('lands two overlapping records for the same recipe', () async {

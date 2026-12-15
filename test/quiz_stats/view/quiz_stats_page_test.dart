@@ -11,10 +11,10 @@ import 'package:recipes_repository/recipes_repository.dart';
 import '../../helpers/helpers.dart';
 
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
-    implements RecipesBloc {}
+    implements RecipesBloc;
 
 class _MockQuizStatsBloc extends MockBloc<QuizStatsEvent, QuizStatsState>
-    implements QuizStatsBloc {}
+    implements QuizStatsBloc;
 
 void main() {
   group('QuizStatsPage', () {
@@ -50,10 +50,7 @@ void main() {
       );
     });
 
-    Future<void> pumpPage(
-      WidgetTester tester,
-      Map<String, RecipeStats> stats,
-    ) {
+    Future<void> pumpPage(WidgetTester tester, Map<String, RecipeStats> stats) {
       when(() => quizStatsBloc.state).thenReturn(QuizStatsState(stats: stats));
       return tester.pumpApp(
         const QuizStatsPage(),
@@ -156,9 +153,9 @@ void main() {
       await tester.pumpApp(
         Builder(
           builder: (context) => FButton(
-            onPress: () => Navigator.of(context).push(
-              QuizStatsPage.route(bloc: recipesBloc),
-            ),
+            onPress: () =>
+                Navigator.of(context)
+                    .push(QuizStatsPage.route(bloc: recipesBloc)),
             child: const Text('Open'),
           ),
         ),

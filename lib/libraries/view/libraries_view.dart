@@ -53,9 +53,7 @@ class _LibrariesViewState extends State<LibrariesView> {
             subtitle: Text(
               [
                 l10n.librariesFieldCount(library.fields.length),
-                l10n.librariesRecipeCount(
-                  state.recipeCountIn(library.id),
-                ),
+                l10n.librariesRecipeCount(state.recipeCountIn(library.id)),
               ].join(' · '),
             ),
             suffix: Row(

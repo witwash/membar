@@ -6,17 +6,17 @@ import 'package:recipes_api/recipes_api.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 import 'package:test/test.dart';
 
-class _MockRecipesApi extends Mock implements RecipesApi {}
+class _MockRecipesApi extends Mock implements RecipesApi;
 
-class _MockRecipeImageStore extends Mock implements RecipeImageStore {}
+class _MockRecipeImageStore extends Mock implements RecipeImageStore;
 
-class _FakeRecipe extends Fake implements Recipe {}
+class _FakeRecipe extends Fake implements Recipe;
 
-class _FakeCatalogIngredient extends Fake implements CatalogIngredient {}
+class _FakeCatalogIngredient extends Fake implements CatalogIngredient;
 
-class _FakeLibrary extends Fake implements Library {}
+class _FakeLibrary extends Fake implements Library;
 
-class _FakeIngredientLibrary extends Fake implements IngredientLibrary {}
+class _FakeIngredientLibrary extends Fake implements IngredientLibrary;
 
 void main() {
   setUpAll(() {
@@ -75,9 +75,7 @@ void main() {
           ingredients: [],
           activeLibraryId: 'l1',
         );
-        when(() => api.watch()).thenAnswer(
-          (_) => Stream.value(snapshot),
-        );
+        when(() => api.watch()).thenAnswer((_) => Stream.value(snapshot));
 
         expect(repository.watch(), emitsInOrder([snapshot, emitsDone]));
         verify(() => api.watch()).called(1);
@@ -95,9 +93,8 @@ void main() {
       });
 
       test('passes an IngredientNotFoundException through untranslated', () {
-        when(
-          () => api.saveRecipe(any()),
-        ).thenThrow(const IngredientNotFoundException('i1'));
+        when(() => api.saveRecipe(any()))
+            .thenThrow(const IngredientNotFoundException('i1'));
 
         expect(
           () => repository.saveRecipe(Recipe(libraryId: 'l1', name: 'Negroni')),
@@ -110,9 +107,7 @@ void main() {
 
         setUp(() {
           when(() => api.saveRecipe(any())).thenAnswer((_) async {});
-          when(
-            () => imageStore.save(any()),
-          ).thenAnswer((_) async => 'new.jpg');
+          when(() => imageStore.save(any())).thenAnswer((_) async => 'new.jpg');
         });
 
         test(
@@ -133,9 +128,8 @@ void main() {
             imageSourcePath: '/tmp/a.jpg',
           );
 
-          verify(
-            () => api.saveRecipe(negroni.withImageFileName('new.jpg')),
-          ).called(1);
+          verify(() => api.saveRecipe(negroni.withImageFileName('new.jpg')))
+              .called(1);
         });
 
         test('discards the replaced photo after the recipe write', () async {
@@ -178,9 +172,8 @@ void main() {
           'discards the copy and rethrows when the recipe write fails',
           () async {
             stubRecipes([negroni.withImageFileName('old.jpg')]);
-            when(
-              () => api.saveRecipe(any()),
-            ).thenThrow(const RecipeNameTakenException('Negroni'));
+            when(() => api.saveRecipe(any()))
+                .thenThrow(const RecipeNameTakenException('Negroni'));
 
             await expectLater(
               () => repository.saveRecipe(
@@ -198,9 +191,8 @@ void main() {
         test(
           'rethrows without a discard when a photo-less write fails',
           () async {
-            when(
-              () => api.saveRecipe(any()),
-            ).thenThrow(const RecipesPersistenceException('disk full'));
+            when(() => api.saveRecipe(any()))
+                .thenThrow(const RecipesPersistenceException('disk full'));
 
             await expectLater(
               () => repository.saveRecipe(negroni),
@@ -215,9 +207,8 @@ void main() {
           'throws $RecipesPersistenceException and never writes when the copy '
           'fails',
           () async {
-            when(
-              () => imageStore.save(any()),
-            ).thenThrow(const FileSystemException('gone', '/tmp/a.jpg'));
+            when(() => imageStore.save(any()))
+                .thenThrow(const FileSystemException('gone', '/tmp/a.jpg'));
 
             await expectLater(
               () =>
@@ -231,9 +222,8 @@ void main() {
 
         test('swallows a failed discard', () async {
           stubRecipes([negroni.withImageFileName('old.jpg')]);
-          when(
-            () => imageStore.delete(any()),
-          ).thenThrow(const FileSystemException('busy', 'old.jpg'));
+          when(() => imageStore.delete(any()))
+              .thenThrow(const FileSystemException('busy', 'old.jpg'));
 
           await expectLater(repository.saveRecipe(negroni), completes);
         });
@@ -282,9 +272,8 @@ void main() {
           ).withImageFileName('a.jpg'),
         ]);
         when(() => api.deleteRecipe(any())).thenAnswer((_) async {});
-        when(
-          () => imageStore.delete(any()),
-        ).thenThrow(const FileSystemException('busy', 'a.jpg'));
+        when(() => imageStore.delete(any()))
+            .thenThrow(const FileSystemException('busy', 'a.jpg'));
 
         await expectLater(repository.deleteRecipe('r1'), completes);
       });
@@ -297,9 +286,8 @@ void main() {
             name: 'Negroni',
           ).withImageFileName('a.jpg'),
         ]);
-        when(
-          () => api.deleteRecipe(any()),
-        ).thenThrow(const RecipesPersistenceException('disk full'));
+        when(() => api.deleteRecipe(any()))
+            .thenThrow(const RecipesPersistenceException('disk full'));
 
         await expectLater(
           () => repository.deleteRecipe('r1'),
@@ -310,9 +298,8 @@ void main() {
       });
 
       test('passes a RecipeNotFoundException through untranslated', () {
-        when(
-          () => api.deleteRecipe(any()),
-        ).thenThrow(const RecipeNotFoundException('r1'));
+        when(() => api.deleteRecipe(any()))
+            .thenThrow(const RecipeNotFoundException('r1'));
 
         expect(
           () => repository.deleteRecipe('r1'),
@@ -335,9 +322,8 @@ void main() {
       });
 
       test('passes an IngredientNameTakenException through untranslated', () {
-        when(
-          () => api.saveIngredient(any()),
-        ).thenThrow(const IngredientNameTakenException('Gin'));
+        when(() => api.saveIngredient(any()))
+            .thenThrow(const IngredientNameTakenException('Gin'));
 
         expect(
           () => repository.saveIngredient(
@@ -358,9 +344,8 @@ void main() {
       });
 
       test('passes an IngredientNotFoundException through untranslated', () {
-        when(
-          () => api.deleteIngredient(any()),
-        ).thenThrow(const IngredientNotFoundException('i1'));
+        when(() => api.deleteIngredient(any()))
+            .thenThrow(const IngredientNotFoundException('i1'));
 
         expect(
           () => repository.deleteIngredient('i1'),
@@ -407,9 +392,8 @@ void main() {
 
         await repository.saveLibrary(tea, ingredientLibrary: teaShelf);
 
-        verify(
-          () => api.saveLibrary(tea, ingredientLibrary: teaShelf),
-        ).called(1);
+        verify(() => api.saveLibrary(tea, ingredientLibrary: teaShelf))
+            .called(1);
       });
 
       test(
@@ -490,10 +474,8 @@ void main() {
     group('deleteLibrary', () {
       test('delegates to the api', () async {
         when(
-          () => api.deleteLibrary(
-            any(),
-            successorId: any(named: 'successorId'),
-          ),
+          () =>
+              api.deleteLibrary(any(), successorId: any(named: 'successorId')),
         ).thenAnswer((_) async {});
 
         await repository.deleteLibrary('l1', successorId: 'l2');
@@ -501,38 +483,33 @@ void main() {
         verify(() => api.deleteLibrary('l1', successorId: 'l2')).called(1);
       });
 
-      test(
-        "discards its own recipes' photos after the delete",
-        () async {
-          stubRecipes([
-            Recipe(
-              id: 'r1',
-              libraryId: 'l1',
-              name: 'Negroni',
-            ).withImageFileName('a.jpg'),
-            Recipe(id: 'r2', libraryId: 'l1', name: 'Americano'),
-            Recipe(
-              id: 'r3',
-              libraryId: 'l2',
-              name: 'V60',
-            ).withImageFileName('c.jpg'),
-          ]);
-          when(
-            () => api.deleteLibrary(
-              any(),
-              successorId: any(named: 'successorId'),
-            ),
-          ).thenAnswer((_) async {});
+      test("discards its own recipes' photos after the delete", () async {
+        stubRecipes([
+          Recipe(
+            id: 'r1',
+            libraryId: 'l1',
+            name: 'Negroni',
+          ).withImageFileName('a.jpg'),
+          Recipe(id: 'r2', libraryId: 'l1', name: 'Americano'),
+          Recipe(
+            id: 'r3',
+            libraryId: 'l2',
+            name: 'V60',
+          ).withImageFileName('c.jpg'),
+        ]);
+        when(
+          () =>
+              api.deleteLibrary(any(), successorId: any(named: 'successorId')),
+        ).thenAnswer((_) async {});
 
-          await repository.deleteLibrary('l1', successorId: 'l2');
+        await repository.deleteLibrary('l1', successorId: 'l2');
 
-          verifyInOrder([
-            () => api.deleteLibrary('l1', successorId: 'l2'),
-            () => imageStore.delete('a.jpg'),
-          ]);
-          verifyNever(() => imageStore.delete('c.jpg'));
-        },
-      );
+        verifyInOrder([
+          () => api.deleteLibrary('l1', successorId: 'l2'),
+          () => imageStore.delete('a.jpg'),
+        ]);
+        verifyNever(() => imageStore.delete('c.jpg'));
+      });
 
       test('discards no photo when the delete fails', () async {
         stubRecipes([
@@ -543,10 +520,8 @@ void main() {
           ).withImageFileName('a.jpg'),
         ]);
         when(
-          () => api.deleteLibrary(
-            any(),
-            successorId: any(named: 'successorId'),
-          ),
+          () =>
+              api.deleteLibrary(any(), successorId: any(named: 'successorId')),
         ).thenThrow(const RecipesPersistenceException('disk full'));
 
         await expectLater(
@@ -559,10 +534,8 @@ void main() {
 
       test('passes a LibraryNotFoundException through untranslated', () {
         when(
-          () => api.deleteLibrary(
-            any(),
-            successorId: any(named: 'successorId'),
-          ),
+          () =>
+              api.deleteLibrary(any(), successorId: any(named: 'successorId')),
         ).thenThrow(const LibraryNotFoundException('l1'));
 
         expect(

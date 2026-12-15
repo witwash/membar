@@ -18,10 +18,8 @@ class IngredientsPage extends StatelessWidget {
   /// `ProviderNotFoundException`.
   static Route<void> route({required RecipesBloc bloc}) {
     return MaterialPageRoute<void>(
-      builder: (_) => BlocProvider.value(
-        value: bloc,
-        child: const IngredientsPage(),
-      ),
+      builder: (_) =>
+          BlocProvider.value(value: bloc, child: const IngredientsPage()),
     );
   }
 

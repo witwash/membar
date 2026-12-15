@@ -3,7 +3,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:recipes_api/recipes_api.dart';
 import 'package:starter_recipes_repository/starter_recipes_repository.dart';
 
-class _MockStarterRecipesLoader extends Mock implements StarterRecipesLoader {}
+class _MockStarterRecipesLoader extends Mock implements StarterRecipesLoader;
 
 const _lime = StarterIngredient(
   key: 'lime-juice',
@@ -195,9 +195,9 @@ void main() {
       });
 
       test('imports a recipe under the name it was given', () {
-        final recipe = build(
-          names: {'daiquiri': 'Daiquiri (mine)'},
-        ).recipes.single;
+        final recipe = build(names: {'daiquiri': 'Daiquiri (mine)'})
+            .recipes
+            .single;
 
         expect(recipe.name, equals('Daiquiri (mine)'));
       });

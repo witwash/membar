@@ -14,14 +14,14 @@ import 'package:talker/talker.dart';
 
 import '../../helpers/helpers.dart';
 
-class _MockRecipesRepository extends Mock implements RecipesRepository {}
+class _MockRecipesRepository extends Mock implements RecipesRepository;
 
 class _MockStarterRecipesRepository extends Mock
-    implements StarterRecipesRepository {}
+    implements StarterRecipesRepository;
 
-class _MockQuizStatsRepository extends Mock implements QuizStatsRepository {}
+class _MockQuizStatsRepository extends Mock implements QuizStatsRepository;
 
-class _MockCoverPhotoPicker extends Mock implements CoverPhotoPicker {}
+class _MockCoverPhotoPicker extends Mock implements CoverPhotoPicker;
 
 void main() {
   group('App', () {
@@ -36,9 +36,7 @@ void main() {
       when(() => recipesRepository.imageDirectory).thenReturn('');
       starterRecipesRepository = _MockStarterRecipesRepository();
       quizStatsRepository = _MockQuizStatsRepository();
-      when(
-        quizStatsRepository.watch,
-      ).thenAnswer((_) => const Stream.empty());
+      when(quizStatsRepository.watch).thenAnswer((_) => const Stream.empty());
       when(recipesRepository.watch).thenAnswer(
         (_) => Stream.value(
           RecipesSnapshot(

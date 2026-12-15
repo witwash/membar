@@ -14,7 +14,7 @@ import 'package:recipes_repository/recipes_repository.dart';
 import '../../helpers/helpers.dart';
 
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
-    implements RecipesBloc {}
+    implements RecipesBloc;
 
 void main() {
   group('LibraryEditorSheet', () {
@@ -33,9 +33,7 @@ void main() {
     const templates = LibraryTemplates();
     const anyIngredientLibraryId = 'ingredient-library-any';
 
-    setUpAll(
-      () => registerFallbackValue(const RecipesSubscriptionRequested()),
-    );
+    setUpAll(() => registerFallbackValue(const RecipesSubscriptionRequested()));
 
     setUp(() {
       recipesBloc = _MockRecipesBloc();
@@ -95,10 +93,7 @@ void main() {
       for (final field in library.fields) field.label,
     ];
 
-    Future<void> emit(
-      WidgetTester tester,
-      RecipesMutationStatus status,
-    ) async {
+    Future<void> emit(WidgetTester tester, RecipesMutationStatus status) async {
       states.add(
         initialState.copyWith(
           mutation: RecipesMutation.librarySaved,
@@ -260,9 +255,7 @@ void main() {
       });
 
       testWidgets('saves the new name under the same id, fields, template and '
-          'ingredient library', (
-        tester,
-      ) async {
+          'ingredient library', (tester) async {
         await openSheet(tester, library: cocktailsLibrary);
 
         await tester.enterText(nameField, 'Drinks');
@@ -392,17 +385,13 @@ void main() {
       expectNothingSaved();
     });
 
-    testWidgets(
-      'disposes its controller when it closes',
-      (tester) async {
-        await openSheet(tester, library: cocktailsLibrary);
+    testWidgets('disposes its controller when it closes', (tester) async {
+      await openSheet(tester, library: cocktailsLibrary);
 
-        await tap(tester, 'Cancel');
+      await tap(tester, 'Cancel');
 
-        expect(find.byType(LibraryEditorSheet), findsNothing);
-      },
-      experimentalLeakTesting: LeakTesting.settings.withTrackedAll(),
-    );
+      expect(find.byType(LibraryEditorSheet), findsNothing);
+    }, experimentalLeakTesting: LeakTesting.settings.withTrackedAll());
 
     testWidgets('re-provides the bloc to the sheet', (tester) async {
       await openSheet(tester);

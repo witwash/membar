@@ -53,11 +53,7 @@ class LibraryTemplates {
           'Mug',
         ],
       ),
-      FieldDefinition(
-        id: idBuilder(),
-        label: 'Garnish',
-        type: FieldType.text,
-      ),
+      FieldDefinition(id: idBuilder(), label: 'Garnish', type: FieldType.text),
     ],
   );
 
@@ -95,11 +91,7 @@ class LibraryTemplates {
         type: FieldType.number,
         unit: '°C',
       ),
-      FieldDefinition(
-        id: idBuilder(),
-        label: 'Grind',
-        type: FieldType.text,
-      ),
+      FieldDefinition(id: idBuilder(), label: 'Grind', type: FieldType.text),
       FieldDefinition(
         id: idBuilder(),
         label: 'Tasting notes',

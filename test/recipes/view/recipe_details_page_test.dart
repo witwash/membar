@@ -14,13 +14,13 @@ import 'package:recipes_repository/recipes_repository.dart';
 
 import '../../helpers/helpers.dart';
 
-class _MockCoverPhotoPicker extends Mock implements CoverPhotoPicker {}
+class _MockCoverPhotoPicker extends Mock implements CoverPhotoPicker;
 
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
-    implements RecipesBloc {}
+    implements RecipesBloc;
 
 class _MockQuizStatsBloc extends MockBloc<QuizStatsEvent, QuizStatsState>
-    implements QuizStatsBloc {}
+    implements QuizStatsBloc;
 
 void main() {
   group('RecipeDetailsPage', () {
@@ -105,11 +105,7 @@ void main() {
     testWidgets('renders the recipe name and the placeholder image', (
       tester,
     ) async {
-      await pumpDetails(
-        tester,
-        recipe: negroni,
-        library: cocktailsLibrary,
-      );
+      await pumpDetails(tester, recipe: negroni, library: cocktailsLibrary);
 
       expect(find.text('Negroni'), findsOneWidget);
       expect(find.byType(RecipePlaceholderImage), findsOneWidget);
@@ -140,21 +136,13 @@ void main() {
     });
 
     testWidgets('does not render the library switcher', (tester) async {
-      await pumpDetails(
-        tester,
-        recipe: negroni,
-        library: cocktailsLibrary,
-      );
+      await pumpDetails(tester, recipe: negroni, library: cocktailsLibrary);
 
       expect(find.byType(LibrarySwitcher), findsNothing);
     });
 
     testWidgets('renders schema fields in schema order', (tester) async {
-      await pumpDetails(
-        tester,
-        recipe: negroni,
-        library: cocktailsLibrary,
-      );
+      await pumpDetails(tester, recipe: negroni, library: cocktailsLibrary);
 
       expect(find.text('Details'), findsOneWidget);
       expect(
@@ -165,11 +153,7 @@ void main() {
     });
 
     testWidgets('renders a Select value as a badge', (tester) async {
-      await pumpDetails(
-        tester,
-        recipe: negroni,
-        library: cocktailsLibrary,
-      );
+      await pumpDetails(tester, recipe: negroni, library: cocktailsLibrary);
 
       expect(
         find.descendant(of: find.byType(FBadge), matching: find.text('Rocks')),
@@ -183,11 +167,7 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.reset);
 
-      await pumpDetails(
-        tester,
-        recipe: negroni,
-        library: cocktailsLibrary,
-      );
+      await pumpDetails(tester, recipe: negroni, library: cocktailsLibrary);
 
       expect(find.text('Ingredients'), findsOneWidget);
       expect(find.text('1 oz Gin'), findsOneWidget);
@@ -206,11 +186,7 @@ void main() {
         libraryId: cocktailsLibrary.id,
         name: 'Sour',
         ingredients: [
-          Ingredient(
-            catalogId: ginIngredient.id,
-            quantity: '2',
-            unit: 'oz',
-          ),
+          Ingredient(catalogId: ginIngredient.id, quantity: '2', unit: 'oz'),
           Ingredient(catalogId: 'ingredient-deleted', quantity: '1'),
         ],
       );
@@ -386,9 +362,8 @@ void main() {
         await tester.tap(find.text('Delete'));
         await tester.pumpAndSettle();
 
-        verify(
-          () => recipesBloc.add(RecipesRecipeDeleted(negroni.id)),
-        ).called(1);
+        verify(() => recipesBloc.add(RecipesRecipeDeleted(negroni.id)))
+            .called(1);
       });
 
       testWidgets('pops once the deletion succeeds', (tester) async {
@@ -458,11 +433,7 @@ void main() {
     testWidgets('renders the stats section last, after the notes', (
       tester,
     ) async {
-      await pumpDetails(
-        tester,
-        recipe: negroni,
-        library: cocktailsLibrary,
-      );
+      await pumpDetails(tester, recipe: negroni, library: cocktailsLibrary);
       await tester.scrollUntilVisible(find.text('Not quizzed yet'), 100);
 
       expect(find.byType(RecipeStatsSection), findsOneWidget);
@@ -488,11 +459,7 @@ void main() {
           },
         ),
       );
-      await pumpDetails(
-        tester,
-        recipe: negroni,
-        library: cocktailsLibrary,
-      );
+      await pumpDetails(tester, recipe: negroni, library: cocktailsLibrary);
       await tester.scrollUntilVisible(find.text('1 of last 1 missed'), 100);
 
       expect(find.text('1 of last 1 missed'), findsOneWidget);

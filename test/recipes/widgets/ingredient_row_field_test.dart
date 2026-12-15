@@ -8,7 +8,7 @@ import 'package:recipes_repository/recipes_repository.dart';
 import '../../helpers/helpers.dart';
 
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
-    implements RecipesBloc {}
+    implements RecipesBloc;
 
 void main() {
   group('IngredientRowControllers', () {
@@ -119,10 +119,7 @@ void main() {
         Ingredient(catalogId: ginIngredient.id, quantity: '2'),
       );
       expect(
-        controllers.isUnknownIn(
-          state,
-          ingredientLibraryId: cocktailsPantry.id,
-        ),
+        controllers.isUnknownIn(state, ingredientLibraryId: cocktailsPantry.id),
         isFalse,
       );
     });
@@ -140,10 +137,7 @@ void main() {
         isNull,
       );
       expect(
-        controllers.isUnknownIn(
-          state,
-          ingredientLibraryId: cocktailsPantry.id,
-        ),
+        controllers.isUnknownIn(state, ingredientLibraryId: cocktailsPantry.id),
         isTrue,
       );
     });
@@ -161,10 +155,7 @@ void main() {
         isNull,
       );
       expect(
-        controllers.isUnknownIn(
-          state,
-          ingredientLibraryId: cocktailsPantry.id,
-        ),
+        controllers.isUnknownIn(state, ingredientLibraryId: cocktailsPantry.id),
         isTrue,
       );
     });
@@ -177,9 +168,8 @@ void main() {
 
     setUp(() {
       recipesBloc = _MockRecipesBloc();
-      when(() => recipesBloc.state).thenReturn(
-        RecipesState(activeLibraryId: cocktailsLibrary.id),
-      );
+      when(() => recipesBloc.state)
+          .thenReturn(RecipesState(activeLibraryId: cocktailsLibrary.id));
       controllers = IngredientRowControllers(
         0,
         ingredient: Ingredient(

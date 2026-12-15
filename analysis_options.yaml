@@ -10,3 +10,5 @@ analyzer:
 linter:
   rules:
     public_member_api_docs: false
+    # Deferred to the primary-constructor PR, which removes this entry.
+    unnecessary_type_name_in_constructor: false

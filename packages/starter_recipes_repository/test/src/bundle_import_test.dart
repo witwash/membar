@@ -49,36 +49,33 @@ void main() {
 
   for (final template in LibraryTemplate.values) {
     for (final system in MeasureSystem.values) {
-      test(
-        'imports every ${template.name} recipe in ${system.name} without '
-        'dropping a value',
-        () async {
-          final set = await repository.load(template);
+      test('imports every ${template.name} recipe in ${system.name} without '
+          'dropping a value', () async {
+        final set = await repository.load(template);
 
-          final import = repository.buildImport(
-            set: set,
-            names: {for (final recipe in set.recipes) recipe.key: recipe.name},
-            library: _library(template),
-            entries: const [],
-            system: system,
+        final import = repository.buildImport(
+          set: set,
+          names: {for (final recipe in set.recipes) recipe.key: recipe.name},
+          library: _library(template),
+          entries: const [],
+          system: system,
+        );
+
+        expect(import.recipes, hasLength(set.recipes.length));
+        for (final (index, recipe) in import.recipes.indexed) {
+          final starter = set.recipes[index];
+          expect(
+            recipe.fieldValues,
+            hasLength(starter.fields.length),
+            reason: starter.key,
           );
-
-          expect(import.recipes, hasLength(set.recipes.length));
-          for (final (index, recipe) in import.recipes.indexed) {
-            final starter = set.recipes[index];
-            expect(
-              recipe.fieldValues,
-              hasLength(starter.fields.length),
-              reason: starter.key,
-            );
-            expect(
-              recipe.ingredients,
-              hasLength(starter.rows.length),
-              reason: starter.key,
-            );
-          }
-        },
-      );
+          expect(
+            recipe.ingredients,
+            hasLength(starter.rows.length),
+            reason: starter.key,
+          );
+        }
+      });
     }
   }
 }

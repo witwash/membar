@@ -13,10 +13,10 @@ import 'package:starter_recipes_repository/starter_recipes_repository.dart';
 import '../../helpers/helpers.dart';
 
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
-    implements RecipesBloc {}
+    implements RecipesBloc;
 
 class _MockStarterRecipesRepository extends Mock
-    implements StarterRecipesRepository {}
+    implements StarterRecipesRepository;
 
 void main() {
   group('StarterCatalogPage', () {
@@ -95,21 +95,17 @@ void main() {
       activeLibraryId: cocktailsLibrary.id,
     );
 
-    setUpAll(
-      () => registerFallbackValue(const RecipesSubscriptionRequested()),
-    );
+    setUpAll(() => registerFallbackValue(const RecipesSubscriptionRequested()));
 
     setUp(() {
       recipesBloc = _MockRecipesBloc();
       repository = _MockStarterRecipesRepository();
       states = StreamController<RecipesState>.broadcast();
       addTearDown(states.close);
-      when(
-        () => repository.load(LibraryTemplate.cocktails),
-      ).thenAnswer((_) async => cocktailSet);
-      when(
-        () => repository.load(LibraryTemplate.coffee),
-      ).thenAnswer((_) async => coffeeSet);
+      when(() => repository.load(LibraryTemplate.cocktails))
+          .thenAnswer((_) async => cocktailSet);
+      when(() => repository.load(LibraryTemplate.coffee))
+          .thenAnswer((_) async => coffeeSet);
     });
 
     void mockState(RecipesState state) =>
@@ -183,9 +179,8 @@ void main() {
       tester,
     ) async {
       final pending = Completer<StarterSet>();
-      when(
-        () => repository.load(LibraryTemplate.cocktails),
-      ).thenAnswer((_) => pending.future);
+      when(() => repository.load(LibraryTemplate.cocktails))
+          .thenAnswer((_) => pending.future);
       mockState(baseState);
       await openCatalog(tester, settle: false);
       await tester.pump();
@@ -197,9 +192,8 @@ void main() {
     testWidgets('renders a failure message when the set fails to load', (
       tester,
     ) async {
-      when(
-        () => repository.load(LibraryTemplate.cocktails),
-      ).thenAnswer((_) => Future.error(const FormatException('bad bundle')));
+      when(() => repository.load(LibraryTemplate.cocktails))
+          .thenAnswer((_) => Future.error(const FormatException('bad bundle')));
       mockState(baseState);
       await openCatalog(tester);
 
@@ -393,10 +387,7 @@ void main() {
         RecipesStarterRecipesImported(
           libraryId: cocktailsLibrary.id,
           set: cocktailSet,
-          names: const {
-            'negroni': 'Negroni (mine)',
-            'daiquiri': 'Daiquiri',
-          },
+          names: const {'negroni': 'Negroni (mine)', 'daiquiri': 'Daiquiri'},
           system: MeasureSystem.metric,
         ),
       );
@@ -528,9 +519,7 @@ void main() {
       expect(field.controller.text, 'Negroni');
     });
 
-    testWidgets('disables Import while an import is in flight', (
-      tester,
-    ) async {
+    testWidgets('disables Import while an import is in flight', (tester) async {
       mockState(baseState);
       await openCatalog(tester);
 

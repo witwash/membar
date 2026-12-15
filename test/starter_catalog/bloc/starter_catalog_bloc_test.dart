@@ -6,7 +6,7 @@ import 'package:recipes_repository/recipes_repository.dart';
 import 'package:starter_recipes_repository/starter_recipes_repository.dart';
 
 class _MockStarterRecipesRepository extends Mock
-    implements StarterRecipesRepository {}
+    implements StarterRecipesRepository;
 
 void main() {
   group('StarterCatalogBloc', () {
@@ -46,9 +46,9 @@ void main() {
     group('StarterCatalogRequested', () {
       blocTest<StarterCatalogBloc, StarterCatalogState>(
         "emits loading then success with the template's set",
-        setUp: () => when(
-          () => repository.load(LibraryTemplate.cocktails),
-        ).thenAnswer((_) async => set),
+        setUp: () =>
+            when(() => repository.load(LibraryTemplate.cocktails))
+                .thenAnswer((_) async => set),
         build: buildBloc,
         act: (bloc) => bloc.add(const StarterCatalogRequested()),
         expect: () => const [
@@ -77,10 +77,8 @@ void main() {
       build: buildBloc,
       seed: () => loaded,
       act: (bloc) => bloc.add(const StarterCatalogSearchChanged(' SOUR ')),
-      verify: (bloc) => expect(bloc.state.visibleRecipes, [
-        whiskeySour,
-        amarettoSour,
-      ]),
+      verify: (bloc) =>
+          expect(bloc.state.visibleRecipes, [whiskeySour, amarettoSour]),
     );
 
     blocTest<StarterCatalogBloc, StarterCatalogState>(

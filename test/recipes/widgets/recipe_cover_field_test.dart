@@ -12,10 +12,10 @@ import 'package:mocktail/mocktail.dart';
 import '../../helpers/helpers.dart';
 
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
-    implements RecipesBloc {}
+    implements RecipesBloc;
 
 class _MockRecipeCoverCubit extends MockCubit<RecipeCoverState>
-    implements RecipeCoverCubit {}
+    implements RecipeCoverCubit;
 
 void main() {
   group(RecipeCoverField, () {
