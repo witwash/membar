@@ -64,9 +64,7 @@ void main() {
       activeLibraryId: cocktailsLibrary.id,
     );
 
-    setUpAll(
-      () => registerFallbackValue(const RecipesSubscriptionRequested()),
-    );
+    setUpAll(() => registerFallbackValue(const RecipesSubscriptionRequested()));
 
     setUp(() {
       recipesBloc = _MockRecipesBloc();
@@ -149,9 +147,7 @@ void main() {
       expect(find.text('pinch'), findsOneWidget);
     });
 
-    testWidgets('counts the distinct recipes using each entry', (
-      tester,
-    ) async {
+    testWidgets('counts the distinct recipes using each entry', (tester) async {
       await pumpView(tester, loaded);
 
       expect(
@@ -371,9 +367,8 @@ void main() {
         await tester.tap(find.text('Delete'));
         await tester.pumpAndSettle();
 
-        verify(
-          () => recipesBloc.add(RecipesIngredientDeleted(ice.id)),
-        ).called(1);
+        verify(() => recipesBloc.add(RecipesIngredientDeleted(ice.id)))
+            .called(1);
       });
 
       testWidgets('dismisses a refusal once a delete reaches the dialog', (

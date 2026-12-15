@@ -228,9 +228,9 @@ final class RecipesState extends Equatable {
   /// Both the list's filter row and the editor's tag selector read this, so
   /// they cannot offer different tags — and a `blocTest` can reach it, which
   /// neither widget's own copy of the rule could.
-  List<String> get libraryTags => foldCaseInsensitive(
-    libraryRecipes.expand((recipe) => recipe.tags),
-  )..sort(compareCaseInsensitive);
+  List<String> get libraryTags =>
+      foldCaseInsensitive(libraryRecipes.expand((recipe) => recipe.tags))
+        ..sort(compareCaseInsensitive);
 
   /// The catalog entries in the ingredient library carrying
   /// [ingredientLibraryId], ordered case-insensitively.

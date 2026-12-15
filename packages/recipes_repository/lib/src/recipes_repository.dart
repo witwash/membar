@@ -15,10 +15,7 @@ import 'package:recipes_api/recipes_api.dart';
 /// {@endtemplate}
 class RecipesRepository {
   /// {@macro recipes_repository}
-  RecipesRepository({
-    required this._recipesApi,
-    required this._imageStore,
-  });
+  RecipesRepository({required this._recipesApi, required this._imageStore});
 
   final RecipesApi _recipesApi;
   final RecipeImageStore _imageStore;

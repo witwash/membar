@@ -89,9 +89,9 @@ void main() {
     group('RecipesSubscriptionRequested', () {
       blocTest<RecipesBloc, RecipesState>(
         'emits loading then the snapshot',
-        setUp: () => when(
-          () => repository.watch(),
-        ).thenAnswer((_) => Stream.value(snapshot)),
+        setUp: () =>
+            when(() => repository.watch())
+                .thenAnswer((_) => Stream.value(snapshot)),
         build: buildBloc,
         act: (bloc) => bloc.add(const RecipesSubscriptionRequested()),
         expect: () => [
@@ -109,9 +109,9 @@ void main() {
 
       blocTest<RecipesBloc, RecipesState>(
         "carries the snapshot's catalog into the state",
-        setUp: () => when(
-          () => repository.watch(),
-        ).thenAnswer((_) => Stream.value(snapshot)),
+        setUp: () =>
+            when(() => repository.watch())
+                .thenAnswer((_) => Stream.value(snapshot)),
         build: buildBloc,
         act: (bloc) => bloc.add(const RecipesSubscriptionRequested()),
         skip: 1,
@@ -120,9 +120,9 @@ void main() {
 
       blocTest<RecipesBloc, RecipesState>(
         'emits failure when the stream errors',
-        setUp: () => when(
-          () => repository.watch(),
-        ).thenAnswer((_) => Stream.error(Exception('oops'))),
+        setUp: () =>
+            when(() => repository.watch())
+                .thenAnswer((_) => Stream.error(Exception('oops'))),
         build: buildBloc,
         act: (bloc) => bloc.add(const RecipesSubscriptionRequested()),
         expect: () => const [
@@ -220,9 +220,9 @@ void main() {
 
       blocTest<RecipesBloc, RecipesState>(
         'emits failure when the recipe is already gone',
-        setUp: () => when(
-          () => repository.deleteRecipe(any()),
-        ).thenThrow(const RecipeNotFoundException('r1')),
+        setUp: () =>
+            when(() => repository.deleteRecipe(any()))
+                .thenThrow(const RecipeNotFoundException('r1')),
         build: buildBloc,
         act: (bloc) => bloc.add(const RecipesRecipeDeleted('r1')),
         expect: () => const [
@@ -239,9 +239,9 @@ void main() {
 
       blocTest<RecipesBloc, RecipesState>(
         'emits failure when the write fails',
-        setUp: () => when(() => repository.deleteRecipe(any())).thenThrow(
-          const RecipesPersistenceException('disk full'),
-        ),
+        setUp: () =>
+            when(() => repository.deleteRecipe(any()))
+                .thenThrow(const RecipesPersistenceException('disk full')),
         build: buildBloc,
         act: (bloc) => bloc.add(const RecipesRecipeDeleted('r1')),
         expect: () => const [
@@ -260,9 +260,9 @@ void main() {
     group('RecipesLibrarySelected', () {
       blocTest<RecipesBloc, RecipesState>(
         'clears the search term and tag filter, and delegates',
-        setUp: () => when(
-          () => repository.setActiveLibraryId(any()),
-        ).thenAnswer((_) async {}),
+        setUp: () =>
+            when(() => repository.setActiveLibraryId(any()))
+                .thenAnswer((_) async {}),
         build: buildBloc,
         seed: () => const RecipesState(
           activeLibraryId: 'l1',
@@ -291,10 +291,8 @@ void main() {
       blocTest<RecipesBloc, RecipesState>(
         'is a no-op when the library is already active',
         build: buildBloc,
-        seed: () => const RecipesState(
-          activeLibraryId: 'l1',
-          searchTerm: 'neg',
-        ),
+        seed: () =>
+            const RecipesState(activeLibraryId: 'l1', searchTerm: 'neg'),
         act: (bloc) => bloc.add(const RecipesLibrarySelected('l1')),
         expect: () => const <RecipesState>[],
         verify: (_) => verifyNever(() => repository.setActiveLibraryId(any())),
@@ -302,9 +300,9 @@ void main() {
 
       blocTest<RecipesBloc, RecipesState>(
         'keeps the search term and tag filter when the write fails',
-        setUp: () => when(() => repository.setActiveLibraryId(any())).thenThrow(
-          const RecipesPersistenceException('disk full'),
-        ),
+        setUp: () =>
+            when(() => repository.setActiveLibraryId(any()))
+                .thenThrow(const RecipesPersistenceException('disk full')),
         build: buildBloc,
         seed: () => const RecipesState(
           activeLibraryId: 'l1',
@@ -451,9 +449,9 @@ void main() {
             activeLibraryId: 'l1',
           ),
         ],
-        verify: (_) => verify(
-          () => repository.deleteLibrary('l1', successorId: 'l2'),
-        ).called(1),
+        verify: (_) =>
+            verify(() => repository.deleteLibrary('l1', successorId: 'l2'))
+                .called(1),
       );
 
       blocTest<RecipesBloc, RecipesState>(
@@ -598,9 +596,8 @@ void main() {
         ).thenAnswer((_) async {}),
         build: buildBloc,
         seed: () => loaded,
-        act: (bloc) => bloc.add(
-          const RecipesFieldDeleted(libraryId: 'l1', fieldId: 'f2'),
-        ),
+        act: (bloc) =>
+            bloc.add(const RecipesFieldDeleted(libraryId: 'l1', fieldId: 'f2')),
         expect: () => [
           loaded.copyWith(
             mutation: RecipesMutation.fieldDeleted,
@@ -753,9 +750,9 @@ void main() {
               movedFieldId: 'f2',
             ),
           ],
-          verify: (_) => verify(
-            () => repository.saveLibrary(cocktailsWith(fields)),
-          ).called(1),
+          verify: (_) =>
+              verify(() => repository.saveLibrary(cocktailsWith(fields)))
+                  .called(1),
         );
       }
 
@@ -934,9 +931,9 @@ void main() {
     group('RecipesIngredientSaved', () {
       blocTest<RecipesBloc, RecipesState>(
         'emits loading then success and delegates to the repository',
-        setUp: () => when(
-          () => repository.saveIngredient(any()),
-        ).thenAnswer((_) async {}),
+        setUp: () =>
+            when(() => repository.saveIngredient(any()))
+                .thenAnswer((_) async {}),
         build: buildBloc,
         act: (bloc) => bloc.add(RecipesIngredientSaved(gin)),
         expect: () => const [
@@ -983,9 +980,9 @@ void main() {
     group('RecipesIngredientDeleted', () {
       blocTest<RecipesBloc, RecipesState>(
         'emits loading then success and delegates to the repository',
-        setUp: () => when(
-          () => repository.deleteIngredient(any()),
-        ).thenAnswer((_) async {}),
+        setUp: () =>
+            when(() => repository.deleteIngredient(any()))
+                .thenAnswer((_) async {}),
         build: buildBloc,
         act: (bloc) => bloc.add(const RecipesIngredientDeleted('i1')),
         expect: () => const [
@@ -1008,9 +1005,9 @@ void main() {
       ]) {
         blocTest<RecipesBloc, RecipesState>(
           'emits failure when $reason',
-          setUp: () => when(
-            () => repository.deleteIngredient(any()),
-          ).thenThrow(exception),
+          setUp: () =>
+              when(() => repository.deleteIngredient(any()))
+                  .thenThrow(exception),
           build: buildBloc,
           act: (bloc) => bloc.add(const RecipesIngredientDeleted('i1')),
           expect: () => const [
@@ -1213,12 +1210,9 @@ void main() {
         'every emission carries the kind of the handler that emitted it',
         setUp: () {
           recipeWrite = Completer<void>();
-          when(
-            () => repository.saveRecipe(any()),
-          ).thenAnswer((_) => recipeWrite.future);
-          when(
-            () => repository.saveIngredient(any()),
-          ).thenAnswer((_) async {});
+          when(() => repository.saveRecipe(any()))
+              .thenAnswer((_) => recipeWrite.future);
+          when(() => repository.saveIngredient(any())).thenAnswer((_) async {});
         },
         build: buildBloc,
         act: (bloc) async {

@@ -153,49 +153,43 @@ void main() {
         await api.initialWrite;
       });
 
-      test(
-        'seeds every template with its own ingredient library and opens on '
-        'the first one',
-        () async {
-          final snapshot = await api.watch().first;
+      test('seeds every template with its own ingredient library and opens on '
+          'the first one', () async {
+        final snapshot = await api.watch().first;
 
-          expect(snapshot.libraries, equals([cocktails, coffee]));
-          expect(
-            snapshot.ingredientLibraries,
-            equals([cocktailsIngredients, coffeeIngredients]),
-          );
-          expect(snapshot.recipes, isEmpty);
-          expect(snapshot.activeLibraryId, equals(cocktails.id));
-        },
-      );
+        expect(snapshot.libraries, equals([cocktails, coffee]));
+        expect(
+          snapshot.ingredientLibraries,
+          equals([cocktailsIngredients, coffeeIngredients]),
+        );
+        expect(snapshot.recipes, isEmpty);
+        expect(snapshot.activeLibraryId, equals(cocktails.id));
+      });
 
-      test(
-        'writes the libraries, the ingredient libraries, the active id and '
-        'the schema version',
-        () {
-          expect(
-            plugin.getInt(LocalStorageRecipesApi.kSchemaVersionKey),
-            equals(LocalStorageRecipesApi.kSchemaVersion),
-          );
-          expect(
-            plugin.getString(LocalStorageRecipesApi.kActiveLibraryIdKey),
-            equals(cocktails.id),
-          );
-          expect(
-            plugin.getString(LocalStorageRecipesApi.kLibrariesKey),
-            equals(jsonEncode([cocktails.toJson(), coffee.toJson()])),
-          );
-          expect(
-            plugin.getString(LocalStorageRecipesApi.kIngredientLibrariesKey),
-            equals(
-              jsonEncode([
-                cocktailsIngredients.toJson(),
-                coffeeIngredients.toJson(),
-              ]),
-            ),
-          );
-        },
-      );
+      test('writes the libraries, the ingredient libraries, the active id and '
+          'the schema version', () {
+        expect(
+          plugin.getInt(LocalStorageRecipesApi.kSchemaVersionKey),
+          equals(LocalStorageRecipesApi.kSchemaVersion),
+        );
+        expect(
+          plugin.getString(LocalStorageRecipesApi.kActiveLibraryIdKey),
+          equals(cocktails.id),
+        );
+        expect(
+          plugin.getString(LocalStorageRecipesApi.kLibrariesKey),
+          equals(jsonEncode([cocktails.toJson(), coffee.toJson()])),
+        );
+        expect(
+          plugin.getString(LocalStorageRecipesApi.kIngredientLibrariesKey),
+          equals(
+            jsonEncode([
+              cocktailsIngredients.toJson(),
+              coffeeIngredients.toJson(),
+            ]),
+          ),
+        );
+      });
 
       test('starts with an empty catalog', () async {
         expect((await api.watch().first).ingredients, isEmpty);
@@ -309,38 +303,35 @@ void main() {
         await expectReseeded();
       });
 
-      test(
-        'a version 4 install is reseeded, so seeded libraries carry their '
-        'template',
-        () async {
-          final store = await setUpRecordingPrefs({
-            ...seededPrefs(
-              libraries: [
-                for (final library in [cocktails, coffee])
-                  Library(
-                    id: library.id,
-                    name: library.name,
-                    ingredientLibraryId: library.ingredientLibraryId,
-                    fields: library.fields,
-                  ),
-              ],
-            ),
-            LocalStorageRecipesApi.kSchemaVersionKey: 4,
-          });
+      test('a version 4 install is reseeded, so seeded libraries carry their '
+          'template', () async {
+        final store = await setUpRecordingPrefs({
+          ...seededPrefs(
+            libraries: [
+              for (final library in [cocktails, coffee])
+                Library(
+                  id: library.id,
+                  name: library.name,
+                  ingredientLibraryId: library.ingredientLibraryId,
+                  fields: library.fields,
+                ),
+            ],
+          ),
+          LocalStorageRecipesApi.kSchemaVersionKey: 4,
+        });
 
-          api = buildApi();
-          await api.initialWrite;
+        api = buildApi();
+        await api.initialWrite;
 
-          expect(store.writtenKeys, equals(reseededKeys));
-          await expectReseeded();
-          expect(
-            (await api.watch().first).libraries.map(
-              (library) => library.template,
-            ),
-            equals([LibraryTemplate.cocktails, LibraryTemplate.coffee]),
-          );
-        },
-      );
+        expect(store.writtenKeys, equals(reseededKeys));
+        await expectReseeded();
+        expect(
+          (await api.watch().first).libraries.map(
+            (library) => library.template,
+          ),
+          equals([LibraryTemplate.cocktails, LibraryTemplate.coffee]),
+        );
+      });
 
       test('a version 5 install writes nothing', () async {
         final store = await setUpRecordingPrefs(seededPrefs());
@@ -559,27 +550,22 @@ void main() {
         },
       );
 
-      test(
-        'recreates only the missing ingredient libraries, after the stored '
-        'ones',
-        () async {
-          await setUpPrefs(
-            seededPrefs(ingredientLibraries: [coffeeIngredients]),
-          );
+      test('recreates only the missing ingredient libraries, after the stored '
+          'ones', () async {
+        await setUpPrefs(seededPrefs(ingredientLibraries: [coffeeIngredients]));
 
-          api = buildApi();
-          await api.initialWrite;
+        api = buildApi();
+        await api.initialWrite;
 
-          expect(
-            (await api.watch().first).ingredientLibraries,
-            equals([coffeeIngredients, cocktailsIngredients]),
-          );
-          expect(
-            reported.single,
-            startsWith('1 ingredient library(ies) were missing'),
-          );
-        },
-      );
+        expect(
+          (await api.watch().first).ingredientLibraries,
+          equals([coffeeIngredients, cocktailsIngredients]),
+        );
+        expect(
+          reported.single,
+          startsWith('1 ingredient library(ies) were missing'),
+        );
+      });
 
       test(
         'keeps an ingredient whose ingredient library is gone, and reports it',
@@ -743,21 +729,18 @@ void main() {
         );
       });
 
-      test(
-        "stores rows drawn from its library's ingredient library",
-        () async {
-          final withGin = Recipe(
-            id: 'r1',
-            libraryId: cocktails.id,
-            name: 'Negroni',
-            ingredients: [Ingredient(catalogId: gin.id, quantity: '30')],
-          );
+      test("stores rows drawn from its library's ingredient library", () async {
+        final withGin = Recipe(
+          id: 'r1',
+          libraryId: cocktails.id,
+          name: 'Negroni',
+          ingredients: [Ingredient(catalogId: gin.id, quantity: '30')],
+        );
 
-          await api.saveRecipe(withGin);
+        await api.saveRecipe(withGin);
 
-          expect((await api.watch().first).recipes, equals([withGin]));
-        },
-      );
+        expect((await api.watch().first).recipes, equals([withGin]));
+      });
 
       test('replaces a recipe that already carries the id', () async {
         await api.saveRecipe(negroni);
@@ -832,31 +815,28 @@ void main() {
         );
       }
 
-      test(
-        'throws RecipeNameTakenException for a name another recipe in the '
-        'library carries, ignoring case, storing nothing new',
-        () async {
-          await api.saveRecipe(negroni);
+      test('throws RecipeNameTakenException for a name another recipe in the '
+          'library carries, ignoring case, storing nothing new', () async {
+        await api.saveRecipe(negroni);
 
-          await expectLater(
-            () => api.saveRecipe(
-              Recipe(id: 'r2', libraryId: cocktails.id, name: ' NEGRONI '),
+        await expectLater(
+          () => api.saveRecipe(
+            Recipe(id: 'r2', libraryId: cocktails.id, name: ' NEGRONI '),
+          ),
+          throwsA(
+            isA<RecipeNameTakenException>().having(
+              (exception) => exception.name,
+              'name',
+              equals('NEGRONI'),
             ),
-            throwsA(
-              isA<RecipeNameTakenException>().having(
-                (exception) => exception.name,
-                'name',
-                equals('NEGRONI'),
-              ),
-            ),
-          );
-          expect((await api.watch().first).recipes, equals([negroni]));
-          expect(
-            plugin.getString(LocalStorageRecipesApi.kRecipesKey),
-            equals(jsonEncode([negroni.toJson()])),
-          );
-        },
-      );
+          ),
+        );
+        expect((await api.watch().first).recipes, equals([negroni]));
+        expect(
+          plugin.getString(LocalStorageRecipesApi.kRecipesKey),
+          equals(jsonEncode([negroni.toJson()])),
+        );
+      });
 
       test('accepts a name a recipe in another library carries', () async {
         await api.saveRecipe(negroni);
@@ -1216,45 +1196,37 @@ void main() {
         return store;
       }
 
-      test(
-        'removes the entry, writing only the ingredients when no recipe '
-        'uses it',
-        () async {
-          final store = await open(recipes: [americano]);
+      test('removes the entry, writing only the ingredients when no recipe '
+          'uses it', () async {
+        final store = await open(recipes: [americano]);
 
-          await api.deleteIngredient(gin.id);
+        await api.deleteIngredient(gin.id);
 
-          final snapshot = await api.watch().first;
-          expect(snapshot.ingredients, equals([campari]));
-          expect(snapshot.recipes, equals([americano]));
-          expect(
-            plugin.getString(LocalStorageRecipesApi.kIngredientsKey),
-            equals(jsonEncode([campari.toJson()])),
-          );
-          expect(
-            store.writtenKeys,
-            equals([LocalStorageRecipesApi.kIngredientsKey]),
-          );
-        },
-      );
+        final snapshot = await api.watch().first;
+        expect(snapshot.ingredients, equals([campari]));
+        expect(snapshot.recipes, equals([americano]));
+        expect(
+          plugin.getString(LocalStorageRecipesApi.kIngredientsKey),
+          equals(jsonEncode([campari.toJson()])),
+        );
+        expect(
+          store.writtenKeys,
+          equals([LocalStorageRecipesApi.kIngredientsKey]),
+        );
+      });
 
-      test(
-        'strips its rows from every recipe in every library sharing the '
-        'ingredient library',
-        () async {
-          await open(recipes: [negroni, zombie, americano]);
+      test('strips its rows from every recipe in every library sharing the '
+          'ingredient library', () async {
+        await open(recipes: [negroni, zombie, americano]);
 
-          await api.deleteIngredient(gin.id);
+        await api.deleteIngredient(gin.id);
 
-          expect((await api.watch().first).recipes, equals(stripped));
-          expect(
-            plugin.getString(LocalStorageRecipesApi.kRecipesKey),
-            equals(
-              jsonEncode([for (final recipe in stripped) recipe.toJson()]),
-            ),
-          );
-        },
-      );
+        expect((await api.watch().first).recipes, equals(stripped));
+        expect(
+          plugin.getString(LocalStorageRecipesApi.kRecipesKey),
+          equals(jsonEncode([for (final recipe in stripped) recipe.toJson()])),
+        );
+      });
 
       test("keeps a stripped recipe's image file name", () async {
         await open(recipes: [negroni.withImageFileName('a.jpg')]);
@@ -1291,38 +1263,32 @@ void main() {
         },
       );
 
-      test(
-        'a failed ingredients write throws and emits nothing, and a retry '
-        'completes the delete',
-        () async {
-          final store = await open(recipes: [negroni, zombie, americano]);
-          final before = await api.watch().first;
-          final emitted = <RecipesSnapshot>[];
-          final subscription = api.watch().skip(1).listen(emitted.add);
-          addTearDown(subscription.cancel);
-          store.failingKey = LocalStorageRecipesApi.kIngredientsKey;
+      test('a failed ingredients write throws and emits nothing, and a retry '
+          'completes the delete', () async {
+        final store = await open(recipes: [negroni, zombie, americano]);
+        final before = await api.watch().first;
+        final emitted = <RecipesSnapshot>[];
+        final subscription = api.watch().skip(1).listen(emitted.add);
+        addTearDown(subscription.cancel);
+        store.failingKey = LocalStorageRecipesApi.kIngredientsKey;
 
-          await expectLater(
-            () => api.deleteIngredient(gin.id),
-            throwsA(isA<RecipesPersistenceException>()),
-          );
-          await pumpEventQueue();
+        await expectLater(
+          () => api.deleteIngredient(gin.id),
+          throwsA(isA<RecipesPersistenceException>()),
+        );
+        await pumpEventQueue();
 
-          expect(emitted, isEmpty);
-          expect(await api.watch().first, equals(before));
-          expect(
-            store.writtenKeys,
-            equals([LocalStorageRecipesApi.kRecipesKey]),
-          );
+        expect(emitted, isEmpty);
+        expect(await api.watch().first, equals(before));
+        expect(store.writtenKeys, equals([LocalStorageRecipesApi.kRecipesKey]));
 
-          store.failingKey = null;
-          await api.deleteIngredient(gin.id);
+        store.failingKey = null;
+        await api.deleteIngredient(gin.id);
 
-          final snapshot = await api.watch().first;
-          expect(snapshot.ingredients, equals([campari]));
-          expect(snapshot.recipes, equals(stripped));
-        },
-      );
+        final snapshot = await api.watch().first;
+        expect(snapshot.ingredients, equals([campari]));
+        expect(snapshot.recipes, equals(stripped));
+      });
 
       test(
         'throws IngredientNotFoundException for an id that is gone',
@@ -1410,117 +1376,99 @@ void main() {
         );
       });
 
-      test(
-        'writes a new ingredient library before the library pointing at it, '
-        'and emits one snapshot',
-        () async {
-          final store = await open();
-          final emitted = <RecipesSnapshot>[];
-          final subscription = api.watch().skip(1).listen(emitted.add);
-          addTearDown(subscription.cancel);
-          final teaIngredients = IngredientLibrary(
-            id: 'tea-ingredients',
-            name: 'Tea',
-          );
-          final ownTea = Library(
-            id: 'tea',
-            name: 'Tea',
-            ingredientLibraryId: teaIngredients.id,
-          );
+      test('writes a new ingredient library before the library pointing at it, '
+          'and emits one snapshot', () async {
+        final store = await open();
+        final emitted = <RecipesSnapshot>[];
+        final subscription = api.watch().skip(1).listen(emitted.add);
+        addTearDown(subscription.cancel);
+        final teaIngredients = IngredientLibrary(
+          id: 'tea-ingredients',
+          name: 'Tea',
+        );
+        final ownTea = Library(
+          id: 'tea',
+          name: 'Tea',
+          ingredientLibraryId: teaIngredients.id,
+        );
 
-          await api.saveLibrary(ownTea, ingredientLibrary: teaIngredients);
-          await pumpEventQueue();
+        await api.saveLibrary(ownTea, ingredientLibrary: teaIngredients);
+        await pumpEventQueue();
 
-          expect(
-            store.writtenKeys,
-            equals([
-              LocalStorageRecipesApi.kIngredientLibrariesKey,
-              LocalStorageRecipesApi.kLibrariesKey,
+        expect(
+          store.writtenKeys,
+          equals([
+            LocalStorageRecipesApi.kIngredientLibrariesKey,
+            LocalStorageRecipesApi.kLibrariesKey,
+          ]),
+        );
+        expect(emitted, hasLength(1));
+        expect(emitted.single.libraries, equals([cocktails, coffee, ownTea]));
+        final ingredientLibraries = [
+          cocktailsIngredients,
+          coffeeIngredients,
+          teaIngredients,
+        ];
+        expect(emitted.single.ingredientLibraries, equals(ingredientLibraries));
+        expect(
+          plugin.getString(LocalStorageRecipesApi.kIngredientLibrariesKey),
+          equals(
+            jsonEncode([
+              for (final entry in ingredientLibraries) entry.toJson(),
             ]),
-          );
-          expect(emitted, hasLength(1));
-          expect(
-            emitted.single.libraries,
-            equals([cocktails, coffee, ownTea]),
-          );
-          final ingredientLibraries = [
-            cocktailsIngredients,
-            coffeeIngredients,
-            teaIngredients,
-          ];
-          expect(
-            emitted.single.ingredientLibraries,
-            equals(ingredientLibraries),
-          );
-          expect(
-            plugin.getString(LocalStorageRecipesApi.kIngredientLibrariesKey),
-            equals(
-              jsonEncode([
-                for (final entry in ingredientLibraries) entry.toJson(),
-              ]),
-            ),
-          );
-        },
-      );
+          ),
+        );
+      });
 
-      test(
-        'throws IngredientLibraryNameTakenException for a name another '
-        'ingredient library carries, storing nothing',
-        () async {
-          final store = await open();
-          final brunchIngredients = IngredientLibrary(name: ' coffee ');
+      test('throws IngredientLibraryNameTakenException for a name another '
+          'ingredient library carries, storing nothing', () async {
+        final store = await open();
+        final brunchIngredients = IngredientLibrary(name: ' coffee ');
 
-          await expectLater(
-            () => api.saveLibrary(
-              Library(
-                name: 'Brunch',
-                ingredientLibraryId: brunchIngredients.id,
-              ),
-              ingredientLibrary: brunchIngredients,
+        await expectLater(
+          () => api.saveLibrary(
+            Library(name: 'Brunch', ingredientLibraryId: brunchIngredients.id),
+            ingredientLibrary: brunchIngredients,
+          ),
+          throwsA(
+            isA<IngredientLibraryNameTakenException>().having(
+              (exception) => exception.name,
+              'name',
+              equals('coffee'),
             ),
-            throwsA(
-              isA<IngredientLibraryNameTakenException>().having(
-                (exception) => exception.name,
-                'name',
-                equals('coffee'),
-              ),
-            ),
-          );
-          final snapshot = await api.watch().first;
-          expect(snapshot.libraries, equals([cocktails, coffee]));
-          expect(
-            snapshot.ingredientLibraries,
-            equals([cocktailsIngredients, coffeeIngredients]),
-          );
-          expect(store.writtenKeys, isEmpty);
-        },
-      );
+          ),
+        );
+        final snapshot = await api.watch().first;
+        expect(snapshot.libraries, equals([cocktails, coffee]));
+        expect(
+          snapshot.ingredientLibraries,
+          equals([cocktailsIngredients, coffeeIngredients]),
+        );
+        expect(store.writtenKeys, isEmpty);
+      });
 
-      test(
-        'throws IngredientLibraryNotFoundException for a library whose '
-        'ingredient library is unknown, storing nothing',
-        () async {
-          final store = await open();
+      test('throws IngredientLibraryNotFoundException for a library whose '
+          'ingredient library is unknown, storing nothing', () async {
+        final store = await open();
 
-          await expectLater(
-            () => api.saveLibrary(
-              Library(name: 'Tea', ingredientLibraryId: 'nope'),
+        await expectLater(
+          () => api.saveLibrary(
+            Library(name: 'Tea', ingredientLibraryId: 'nope'),
+          ),
+          throwsA(
+            isA<IngredientLibraryNotFoundException>().having(
+              (exception) => exception.id,
+              'id',
+              equals('nope'),
             ),
-            throwsA(
-              isA<IngredientLibraryNotFoundException>().having(
-                (exception) => exception.id,
-                'id',
-                equals('nope'),
-              ),
-            ),
-          );
-          expect(
-            (await api.watch().first).libraries,
-            equals([cocktails, coffee]),
-          );
-          expect(store.writtenKeys, isEmpty);
-        },
-      );
+          ),
+        );
+        expect(
+          (await api.watch().first).libraries,
+          equals([cocktails, coffee]),
+        );
+        expect(store.writtenKeys, isEmpty);
+      });
 
       test('replaces a library whose id is known at the same index', () async {
         await open();
@@ -1533,10 +1481,7 @@ void main() {
 
         await api.saveLibrary(renamed);
 
-        expect(
-          (await api.watch().first).libraries,
-          equals([renamed, coffee]),
-        );
+        expect((await api.watch().first).libraries, equals([renamed, coffee]));
       });
 
       test(
@@ -1655,26 +1600,23 @@ void main() {
         );
       });
 
-      test(
-        'delivers the snapshot to a listener within a microtask of the save '
-        'returning',
-        () async {
-          await open();
-          final emitted = <RecipesSnapshot>[];
-          final subscription = api.watch().skip(1).listen(emitted.add);
-          addTearDown(subscription.cancel);
-          await pumpEventQueue();
-          final reordered = cocktailsWith(cocktails.fields.reversed.toList());
+      test('delivers the snapshot to a listener within a microtask of the save '
+          'returning', () async {
+        await open();
+        final emitted = <RecipesSnapshot>[];
+        final subscription = api.watch().skip(1).listen(emitted.add);
+        addTearDown(subscription.cancel);
+        await pumpEventQueue();
+        final reordered = cocktailsWith(cocktails.fields.reversed.toList());
 
-          await api.saveLibrary(reordered);
-          // One microtask, not a pumped queue: a caller that acts on what it
-          // was last handed, in work it schedules once the save returns, has
-          // to find the new order already there.
-          await Future<void>.microtask(() {});
+        await api.saveLibrary(reordered);
+        // One microtask, not a pumped queue: a caller that acts on what it
+        // was last handed, in work it schedules once the save returns, has
+        // to find the new order already there.
+        await Future<void>.microtask(() {});
 
-          expect(emitted.single.libraries.first, equals(reordered));
-        },
-      );
+        expect(emitted.single.libraries.first, equals(reordered));
+      });
 
       test(
         "drops a removed field's values from that library's recipes only",
@@ -1707,32 +1649,27 @@ void main() {
         },
       );
 
-      test(
-        "keeps a conformed recipe's image file name",
-        () async {
-          await open(
-            recipes: [
-              cocktail('r1', {
-                garnish.id: 'Orange',
-              }).withImageFileName('a.jpg'),
-            ],
-          );
+      test("keeps a conformed recipe's image file name", () async {
+        await open(
+          recipes: [
+            cocktail('r1', {garnish.id: 'Orange'}).withImageFileName('a.jpg'),
+          ],
+        );
 
-          await api.saveLibrary(
-            cocktailsWith([
-              glassware,
-              FieldDefinition(
-                id: garnish.id,
-                label: garnish.label,
-                type: FieldType.text,
-              ),
-            ]),
-          );
+        await api.saveLibrary(
+          cocktailsWith([
+            glassware,
+            FieldDefinition(
+              id: garnish.id,
+              label: garnish.label,
+              type: FieldType.text,
+            ),
+          ]),
+        );
 
-          final snapshot = await api.watch().first;
-          expect(snapshot.recipes.single.imageFileName, equals('a.jpg'));
-        },
-      );
+        final snapshot = await api.watch().first;
+        expect(snapshot.recipes.single.imageFileName, equals('a.jpg'));
+      });
 
       test('leaves a key that matched no stored field in place', () async {
         await open(
@@ -1812,61 +1749,55 @@ void main() {
         expect(await valuesOf('r2'), equals({glassware.id: 'Rocks'}));
       });
 
-      test(
-        'clears a removed option only where the stored value equals it '
-        "exactly, and only in that library's recipes",
-        () async {
-          await open(
-            recipes: [
-              // Padded: the confirmation does not count it, so the save must
-              // not clear it.
-              cocktail('r1', {glassware.id: 'Flute '}),
-              Recipe(
-                id: 'r2',
-                libraryId: coffee.id,
-                name: 'V60',
-                fieldValues: {glassware.id: 'Flute'},
-              ),
-            ],
-          );
+      test('clears a removed option only where the stored value equals it '
+          "exactly, and only in that library's recipes", () async {
+        await open(
+          recipes: [
+            // Padded: the confirmation does not count it, so the save must
+            // not clear it.
+            cocktail('r1', {glassware.id: 'Flute '}),
+            Recipe(
+              id: 'r2',
+              libraryId: coffee.id,
+              name: 'V60',
+              fieldValues: {glassware.id: 'Flute'},
+            ),
+          ],
+        );
 
-          await api.saveLibrary(
-            cocktailsWith([
-              glasswareWith(const ['Coupe', 'Rocks']),
-              garnish,
-            ]),
-          );
+        await api.saveLibrary(
+          cocktailsWith([
+            glasswareWith(const ['Coupe', 'Rocks']),
+            garnish,
+          ]),
+        );
 
-          expect(await valuesOf('r1'), equals({glassware.id: 'Flute '}));
-          expect(await valuesOf('r2'), equals({glassware.id: 'Flute'}));
-        },
-      );
+        expect(await valuesOf('r1'), equals({glassware.id: 'Flute '}));
+        expect(await valuesOf('r2'), equals({glassware.id: 'Flute'}));
+      });
 
-      test(
-        'merges an option renamed onto one that was deleted, clearing '
-        'nothing',
-        () async {
-          await open(
-            recipes: [
-              cocktail('r1', {glassware.id: 'Coupe'}),
-              cocktail('r2', {glassware.id: 'Rocks'}),
-            ],
-          );
+      test('merges an option renamed onto one that was deleted, clearing '
+          'nothing', () async {
+        await open(
+          recipes: [
+            cocktail('r1', {glassware.id: 'Coupe'}),
+            cocktail('r2', {glassware.id: 'Rocks'}),
+          ],
+        );
 
-          await api.saveLibrary(
-            cocktailsWith([
-              glasswareWith(const ['Rocks']),
-              garnish,
-            ]),
-            optionRenames: {
-              glassware.id: const {'Coupe': 'Rocks'},
-            },
-          );
+        await api.saveLibrary(
+          cocktailsWith([
+            glasswareWith(const ['Rocks']),
+            garnish,
+          ]),
+          optionRenames: {
+            glassware.id: const {'Coupe': 'Rocks'},
+          },
+        );
 
-          expect(await valuesOf('r1'), equals({glassware.id: 'Rocks'}));
-          expect(await valuesOf('r2'), equals({glassware.id: 'Rocks'}));
-        },
-      );
+        expect(await valuesOf('r1'), equals({glassware.id: 'Rocks'}));
+        expect(await valuesOf('r2'), equals({glassware.id: 'Rocks'}));
+      });
 
       test(
         'leaves a value that was already outside the stored options alone',
@@ -1944,45 +1875,39 @@ void main() {
         },
       );
 
-      test(
-        'a failed libraries write throws and emits nothing, and a retry '
-        'completes the save',
-        () async {
-          final store = await open(
-            recipes: [
-              cocktail('r1', {garnish.id: 'Orange'}),
-            ],
-          );
-          final withoutGarnish = cocktailsWith([glassware]);
-          final before = await api.watch().first;
-          final emitted = <RecipesSnapshot>[];
-          final subscription = api.watch().skip(1).listen(emitted.add);
-          addTearDown(subscription.cancel);
-          store.failingKey = LocalStorageRecipesApi.kLibrariesKey;
+      test('a failed libraries write throws and emits nothing, and a retry '
+          'completes the save', () async {
+        final store = await open(
+          recipes: [
+            cocktail('r1', {garnish.id: 'Orange'}),
+          ],
+        );
+        final withoutGarnish = cocktailsWith([glassware]);
+        final before = await api.watch().first;
+        final emitted = <RecipesSnapshot>[];
+        final subscription = api.watch().skip(1).listen(emitted.add);
+        addTearDown(subscription.cancel);
+        store.failingKey = LocalStorageRecipesApi.kLibrariesKey;
 
-          await expectLater(
-            () => api.saveLibrary(withoutGarnish),
-            throwsA(isA<RecipesPersistenceException>()),
-          );
-          await pumpEventQueue();
+        await expectLater(
+          () => api.saveLibrary(withoutGarnish),
+          throwsA(isA<RecipesPersistenceException>()),
+        );
+        await pumpEventQueue();
 
-          expect(emitted, isEmpty);
-          expect(await api.watch().first, equals(before));
-          expect(
-            store.writtenKeys,
-            equals([LocalStorageRecipesApi.kRecipesKey]),
-          );
+        expect(emitted, isEmpty);
+        expect(await api.watch().first, equals(before));
+        expect(store.writtenKeys, equals([LocalStorageRecipesApi.kRecipesKey]));
 
-          store.failingKey = null;
-          await api.saveLibrary(withoutGarnish);
+        store.failingKey = null;
+        await api.saveLibrary(withoutGarnish);
 
-          expect(
-            (await api.watch().first).libraries.first,
-            equals(withoutGarnish),
-          );
-          expect(await valuesOf('r1'), isEmpty);
-        },
-      );
+        expect(
+          (await api.watch().first).libraries.first,
+          equals(withoutGarnish),
+        );
+        expect(await valuesOf('r1'), isEmpty);
+      });
     });
 
     group('importRecipes', () {
@@ -2064,16 +1989,11 @@ void main() {
             ]),
           );
           expect(emitted, hasLength(1));
-          expect(
-            emitted.single.recipes,
-            equals([stored, negroni, americano]),
-          );
+          expect(emitted.single.recipes, equals([stored, negroni, americano]));
           expect(emitted.single.ingredients, equals([gin, milk, campari]));
           expect(
             plugin.getString(LocalStorageRecipesApi.kIngredientsKey),
-            equals(
-              jsonEncode([gin.toJson(), milk.toJson(), campari.toJson()]),
-            ),
+            equals(jsonEncode([gin.toJson(), milk.toJson(), campari.toJson()])),
           );
           expect(
             plugin.getString(LocalStorageRecipesApi.kRecipesKey),
@@ -2088,56 +2008,47 @@ void main() {
         },
       );
 
-      test(
-        'links rows to stored entries, writing only the recipes',
-        () async {
-          final store = await open();
-          final gimlet = Recipe(
-            id: 'r3',
-            libraryId: cocktails.id,
-            name: 'Gimlet',
-            ingredients: [Ingredient(catalogId: gin.id)],
-          );
+      test('links rows to stored entries, writing only the recipes', () async {
+        final store = await open();
+        final gimlet = Recipe(
+          id: 'r3',
+          libraryId: cocktails.id,
+          name: 'Gimlet',
+          ingredients: [Ingredient(catalogId: gin.id)],
+        );
 
-          await api.importRecipes(
-            libraryId: cocktails.id,
-            ingredients: const [],
-            recipes: [gimlet],
-          );
+        await api.importRecipes(
+          libraryId: cocktails.id,
+          ingredients: const [],
+          recipes: [gimlet],
+        );
 
-          final snapshot = await api.watch().first;
-          expect(snapshot.recipes, equals([stored, gimlet]));
-          expect(snapshot.ingredients, equals([gin, milk]));
-          expect(
-            store.writtenKeys,
-            equals([LocalStorageRecipesApi.kRecipesKey]),
-          );
-        },
-      );
+        final snapshot = await api.watch().first;
+        expect(snapshot.recipes, equals([stored, gimlet]));
+        expect(snapshot.ingredients, equals([gin, milk]));
+        expect(store.writtenKeys, equals([LocalStorageRecipesApi.kRecipesKey]));
+      });
 
-      test(
-        'throws LibraryNotFoundException for an unknown library, storing '
-        'nothing',
-        () async {
-          final store = await open();
+      test('throws LibraryNotFoundException for an unknown library, storing '
+          'nothing', () async {
+        final store = await open();
 
-          await expectLater(
-            () => api.importRecipes(
-              libraryId: 'gone',
-              ingredients: [campari],
-              recipes: [negroni],
+        await expectLater(
+          () => api.importRecipes(
+            libraryId: 'gone',
+            ingredients: [campari],
+            recipes: [negroni],
+          ),
+          throwsA(
+            isA<LibraryNotFoundException>().having(
+              (exception) => exception.id,
+              'id',
+              equals('gone'),
             ),
-            throwsA(
-              isA<LibraryNotFoundException>().having(
-                (exception) => exception.id,
-                'id',
-                equals('gone'),
-              ),
-            ),
-          );
-          await expectNothingStored(store);
-        },
-      );
+          ),
+        );
+        await expectNothingStored(store);
+      });
 
       for (final (reason, clash) in [
         (
@@ -2157,29 +2068,26 @@ void main() {
           ),
         ),
       ]) {
-        test(
-          'throws IngredientNameTakenException for a new entry named like '
-          '$reason, storing nothing',
-          () async {
-            final store = await open();
+        test('throws IngredientNameTakenException for a new entry named like '
+            '$reason, storing nothing', () async {
+          final store = await open();
 
-            await expectLater(
-              () => api.importRecipes(
-                libraryId: cocktails.id,
-                ingredients: [campari, clash],
-                recipes: [negroni],
+          await expectLater(
+            () => api.importRecipes(
+              libraryId: cocktails.id,
+              ingredients: [campari, clash],
+              recipes: [negroni],
+            ),
+            throwsA(
+              isA<IngredientNameTakenException>().having(
+                (exception) => exception.name,
+                'name',
+                equals(clash.name),
               ),
-              throwsA(
-                isA<IngredientNameTakenException>().having(
-                  (exception) => exception.name,
-                  'name',
-                  equals(clash.name),
-                ),
-              ),
-            );
-            await expectNothingStored(store);
-          },
-        );
+            ),
+          );
+          await expectNothingStored(store);
+        });
       }
 
       for (final (reason, catalogId) in [
@@ -2232,29 +2140,26 @@ void main() {
           ],
         ),
       ]) {
-        test(
-          'throws RecipeNameTakenException for a recipe named like $reason, '
-          'storing nothing',
-          () async {
-            final store = await open();
+        test('throws RecipeNameTakenException for a recipe named like $reason, '
+            'storing nothing', () async {
+          final store = await open();
 
-            await expectLater(
-              () => api.importRecipes(
-                libraryId: cocktails.id,
-                ingredients: [campari],
-                recipes: recipes,
+          await expectLater(
+            () => api.importRecipes(
+              libraryId: cocktails.id,
+              ingredients: [campari],
+              recipes: recipes,
+            ),
+            throwsA(
+              isA<RecipeNameTakenException>().having(
+                (exception) => exception.name,
+                'name',
+                equals(recipes.last.name),
               ),
-              throwsA(
-                isA<RecipeNameTakenException>().having(
-                  (exception) => exception.name,
-                  'name',
-                  equals(recipes.last.name),
-                ),
-              ),
-            );
-            await expectNothingStored(store);
-          },
-        );
+            ),
+          );
+          await expectNothingStored(store);
+        });
       }
 
       test('accepts a name a recipe in another library carries', () async {
@@ -2267,10 +2172,7 @@ void main() {
           recipes: [martini],
         );
 
-        expect(
-          (await api.watch().first).recipes,
-          equals([stored, martini]),
-        );
+        expect((await api.watch().first).recipes, equals([stored, martini]));
       });
 
       for (final (failingKey, written) in [
@@ -2413,23 +2315,17 @@ void main() {
         },
       );
 
-      test(
-        'makes the successor active when the deleted library was',
-        () async {
-          await open();
+      test('makes the successor active when the deleted library was', () async {
+        await open();
 
-          await api.deleteLibrary(cocktails.id, successorId: coffee.id);
+        await api.deleteLibrary(cocktails.id, successorId: coffee.id);
 
-          expect(
-            (await api.watch().first).activeLibraryId,
-            equals(coffee.id),
-          );
-          expect(
-            plugin.getString(LocalStorageRecipesApi.kActiveLibraryIdKey),
-            equals(coffee.id),
-          );
-        },
-      );
+        expect((await api.watch().first).activeLibraryId, equals(coffee.id));
+        expect(
+          plugin.getString(LocalStorageRecipesApi.kActiveLibraryIdKey),
+          equals(coffee.id),
+        );
+      });
 
       test(
         'leaves the active library alone when another one is deleted',
@@ -2491,33 +2387,30 @@ void main() {
         expect(store.writtenKeys, isEmpty);
       });
 
-      test(
-        'writes the active id, the recipes, then the libraries, and emits '
-        'one snapshot',
-        () async {
-          final store = await open();
-          final emitted = <RecipesSnapshot>[];
-          final subscription = api.watch().skip(1).listen(emitted.add);
-          addTearDown(subscription.cancel);
+      test('writes the active id, the recipes, then the libraries, and emits '
+          'one snapshot', () async {
+        final store = await open();
+        final emitted = <RecipesSnapshot>[];
+        final subscription = api.watch().skip(1).listen(emitted.add);
+        addTearDown(subscription.cancel);
 
-          await api.deleteLibrary(cocktails.id, successorId: coffee.id);
-          await pumpEventQueue();
+        await api.deleteLibrary(cocktails.id, successorId: coffee.id);
+        await pumpEventQueue();
 
-          expect(
-            store.writtenKeys,
-            equals([
-              LocalStorageRecipesApi.kActiveLibraryIdKey,
-              LocalStorageRecipesApi.kRecipesKey,
-              LocalStorageRecipesApi.kLibrariesKey,
-            ]),
-          );
-          expect(emitted, hasLength(1));
-          expect(
-            emitted.single.libraries.map((library) => library.id),
-            contains(emitted.single.activeLibraryId),
-          );
-        },
-      );
+        expect(
+          store.writtenKeys,
+          equals([
+            LocalStorageRecipesApi.kActiveLibraryIdKey,
+            LocalStorageRecipesApi.kRecipesKey,
+            LocalStorageRecipesApi.kLibrariesKey,
+          ]),
+        );
+        expect(emitted, hasLength(1));
+        expect(
+          emitted.single.libraries.map((library) => library.id),
+          contains(emitted.single.activeLibraryId),
+        );
+      });
 
       test('writes only the libraries key when nothing else changed', () async {
         final store = await open(libraries: [cocktails, coffee, tea]);
@@ -2530,39 +2423,36 @@ void main() {
         );
       });
 
-      test(
-        'a write failing part-way throws and emits nothing, and a retry '
-        'completes the delete',
-        () async {
-          final store = await open();
-          final before = await api.watch().first;
-          final emitted = <RecipesSnapshot>[];
-          final subscription = api.watch().skip(1).listen(emitted.add);
-          addTearDown(subscription.cancel);
-          store.failingKey = LocalStorageRecipesApi.kRecipesKey;
+      test('a write failing part-way throws and emits nothing, and a retry '
+          'completes the delete', () async {
+        final store = await open();
+        final before = await api.watch().first;
+        final emitted = <RecipesSnapshot>[];
+        final subscription = api.watch().skip(1).listen(emitted.add);
+        addTearDown(subscription.cancel);
+        store.failingKey = LocalStorageRecipesApi.kRecipesKey;
 
-          await expectLater(
-            () => api.deleteLibrary(cocktails.id, successorId: coffee.id),
-            throwsA(isA<RecipesPersistenceException>()),
-          );
-          await pumpEventQueue();
+        await expectLater(
+          () => api.deleteLibrary(cocktails.id, successorId: coffee.id),
+          throwsA(isA<RecipesPersistenceException>()),
+        );
+        await pumpEventQueue();
 
-          expect(emitted, isEmpty);
-          expect(await api.watch().first, equals(before));
-          expect(
-            store.writtenKeys,
-            equals([LocalStorageRecipesApi.kActiveLibraryIdKey]),
-          );
+        expect(emitted, isEmpty);
+        expect(await api.watch().first, equals(before));
+        expect(
+          store.writtenKeys,
+          equals([LocalStorageRecipesApi.kActiveLibraryIdKey]),
+        );
 
-          store.failingKey = null;
-          await api.deleteLibrary(cocktails.id, successorId: coffee.id);
+        store.failingKey = null;
+        await api.deleteLibrary(cocktails.id, successorId: coffee.id);
 
-          final snapshot = await api.watch().first;
-          expect(snapshot.libraries, equals([coffee]));
-          expect(snapshot.recipes, equals([v60]));
-          expect(snapshot.activeLibraryId, equals(coffee.id));
-        },
-      );
+        final snapshot = await api.watch().first;
+        expect(snapshot.libraries, equals([coffee]));
+        expect(snapshot.recipes, equals([v60]));
+        expect(snapshot.activeLibraryId, equals(coffee.id));
+      });
     });
 
     group('serialization', () {
@@ -2592,10 +2482,7 @@ void main() {
             ),
           ]);
 
-          expect(
-            (await api.watch().first).recipes.single.fieldValues,
-            isEmpty,
-          );
+          expect((await api.watch().first).recipes.single.fieldValues, isEmpty);
         },
       );
 
@@ -2637,10 +2524,7 @@ void main() {
 
         await Future.wait([api.saveRecipe(negroni), api.saveRecipe(daiquiri)]);
 
-        expect(
-          (await api.watch().first).recipes,
-          equals([negroni, daiquiri]),
-        );
+        expect((await api.watch().first).recipes, equals([negroni, daiquiri]));
         expect(
           plugin.getString(LocalStorageRecipesApi.kRecipesKey),
           equals(jsonEncode([negroni.toJson(), daiquiri.toJson()])),

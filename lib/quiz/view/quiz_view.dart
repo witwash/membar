@@ -113,11 +113,7 @@ class _PassState extends State<_Pass> {
           ),
         ),
         Expanded(
-          child: QuizCard(
-            key: _card,
-            recipe: widget.recipe,
-            flipped: flipped,
-          ),
+          child: QuizCard(key: _card, recipe: widget.recipe, flipped: flipped),
         ),
         Row(
           spacing: AppSpacing.spacing100,

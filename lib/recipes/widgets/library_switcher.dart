@@ -63,9 +63,9 @@ class LibrarySwitcher extends StatelessWidget {
               title: Text(l10n.recipesManageLibrariesLabel),
               onPress: () {
                 unawaited(controller.hide());
-                Navigator.of(context).push(
-                  LibrariesPage.route(bloc: context.read<RecipesBloc>()),
-                );
+                Navigator.of(
+                  context,
+                ).push(LibrariesPage.route(bloc: context.read<RecipesBloc>()));
               },
             ),
           ],

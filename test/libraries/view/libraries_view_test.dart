@@ -38,9 +38,7 @@ void main() {
 
     final onlyCocktails = loaded.copyWith(libraries: [cocktailsLibrary]);
 
-    setUpAll(
-      () => registerFallbackValue(const RecipesSubscriptionRequested()),
-    );
+    setUpAll(() => registerFallbackValue(const RecipesSubscriptionRequested()));
 
     setUp(() {
       recipesBloc = _MockRecipesBloc();
@@ -277,10 +275,7 @@ void main() {
 
         await fail(tester, RecipesMutation.libraryDeleted);
 
-        expect(
-          find.text('Your library could not be deleted.'),
-          findsOneWidget,
-        );
+        expect(find.text('Your library could not be deleted.'), findsOneWidget);
         expect(
           find.byType(FailureBanner),
           findsOneWidget,

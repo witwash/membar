@@ -68,9 +68,8 @@ void main() {
 
       blocTest<RecipeCoverCubit, RecipeCoverState>(
         'reports refused access',
-        setUp: () => stubPick(
-          () async => throw const CoverPhotoAccessDeniedException(),
-        ),
+        setUp: () =>
+            stubPick(() async => throw const CoverPhotoAccessDeniedException()),
         build: buildCubit,
         act: (cubit) => cubit.pick(CoverPhotoSource.camera),
         expect: () => const [
@@ -122,9 +121,8 @@ void main() {
 
       blocTest<RecipeCoverCubit, RecipeCoverState>(
         'keeps an earlier pick when the next one fails',
-        setUp: () => stubPick(
-          () async => throw const CoverPhotoAccessDeniedException(),
-        ),
+        setUp: () =>
+            stubPick(() async => throw const CoverPhotoAccessDeniedException()),
         build: buildCubit,
         seed: () => const RecipeCoverState(pickedPath: '/tmp/picked.jpg'),
         act: (cubit) => cubit.pick(CoverPhotoSource.camera),
@@ -144,9 +142,8 @@ void main() {
         'clears a failure once a pick succeeds',
         setUp: () => stubPick(() async => '/tmp/picked.jpg'),
         build: buildCubit,
-        seed: () => const RecipeCoverState(
-          failure: RecipeCoverFailure.accessDenied,
-        ),
+        seed: () =>
+            const RecipeCoverState(failure: RecipeCoverFailure.accessDenied),
         act: (cubit) => cubit.pick(CoverPhotoSource.camera),
         expect: () => const [
           RecipeCoverState(

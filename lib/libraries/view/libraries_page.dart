@@ -18,10 +18,8 @@ class LibrariesPage extends StatelessWidget {
   /// `ProviderNotFoundException`.
   static Route<void> route({required RecipesBloc bloc}) {
     return MaterialPageRoute<void>(
-      builder: (_) => BlocProvider.value(
-        value: bloc,
-        child: const LibrariesPage(),
-      ),
+      builder: (_) =>
+          BlocProvider.value(value: bloc, child: const LibrariesPage()),
     );
   }
 

@@ -45,10 +45,7 @@ void main() {
       );
 
       expect(state.copyWith(), equals(state));
-      expect(
-        state.copyWith(searchTerm: ''),
-        isNot(equals(state)),
-      );
+      expect(state.copyWith(searchTerm: ''), isNot(equals(state)));
     });
   });
 }

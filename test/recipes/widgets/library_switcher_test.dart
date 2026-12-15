@@ -69,9 +69,8 @@ void main() {
       await tester.tap(find.text('Coffee'));
       await tester.pumpAndSettle();
 
-      verify(
-        () => recipesBloc.add(RecipesLibrarySelected(coffeeLibrary.id)),
-      ).called(1);
+      verify(() => recipesBloc.add(RecipesLibrarySelected(coffeeLibrary.id)))
+          .called(1);
     });
 
     testWidgets('closes the popover and pushes the libraries screen with the '

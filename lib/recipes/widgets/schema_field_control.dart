@@ -231,9 +231,7 @@ class SchemaFieldControl extends StatelessWidget {
       ),
       _SelectSchemaFieldController(controller: final select) => FSelect<String>(
         label: label(field.label),
-        items: {
-          for (final option in field.optionsOrEmpty) option: option,
-        },
+        items: {for (final option in field.optionsOrEmpty) option: option},
         control: FSelectControl.managed(controller: select),
         autovalidateMode: autovalidate,
         validator: (_) => validate(),

@@ -38,9 +38,7 @@ void main() {
       ingredientLibraryId: cocktailsPantry.id,
     );
 
-    setUpAll(
-      () => registerFallbackValue(const RecipesSubscriptionRequested()),
-    );
+    setUpAll(() => registerFallbackValue(const RecipesSubscriptionRequested()));
 
     setUp(() {
       recipesBloc = _MockRecipesBloc();
@@ -102,10 +100,7 @@ void main() {
 
         expect(top(tester, 'Gin'), lessThan(top(tester, 'Ice')));
         expect(top(tester, 'Ice'), lessThan(top(tester, 'sugar')));
-        expect(
-          top(tester, 'sugar'),
-          lessThan(top(tester, 'New ingredient')),
-        );
+        expect(top(tester, 'sugar'), lessThan(top(tester, 'New ingredient')));
         expect(find.text('sugar'), findsOneWidget);
         expect(find.text('Cinnamon'), findsNothing);
         expect(find.text('ml'), findsOneWidget);
@@ -141,9 +136,7 @@ void main() {
       expect(find.text('No matches found.'), findsNothing);
     });
 
-    testWidgets('picking an entry fills the name and unit', (
-      tester,
-    ) async {
+    testWidgets('picking an entry fills the name and unit', (tester) async {
       await pumpPicker(tester);
 
       await openPicker(tester);
@@ -205,9 +198,7 @@ void main() {
         expect(name.text, 'Bourbon');
         expect(
           tester
-              .widget<IngredientCreateSheet>(
-                find.byType(IngredientCreateSheet),
-              )
+              .widget<IngredientCreateSheet>(find.byType(IngredientCreateSheet))
               .ingredientLibraryId,
           cocktailsPantry.id,
         );
@@ -290,9 +281,7 @@ void main() {
         expect(await validate(tester, '  '), isTrue);
       });
 
-      testWidgets('refuses a name only another library holds', (
-        tester,
-      ) async {
+      testWidgets('refuses a name only another library holds', (tester) async {
         expect(await validate(tester, 'Cinnamon'), isFalse);
         expect(find.text('Pick or create an ingredient.'), findsOneWidget);
       });

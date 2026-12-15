@@ -28,9 +28,7 @@ void main() {
       activeLibraryId: cocktailsLibrary.id,
     );
 
-    setUpAll(
-      () => registerFallbackValue(const RecipesSubscriptionRequested()),
-    );
+    setUpAll(() => registerFallbackValue(const RecipesSubscriptionRequested()));
 
     setUp(() {
       recipesBloc = _MockRecipesBloc();
@@ -87,10 +85,7 @@ void main() {
       return events.whereType<RecipesIngredientSaved>().single.ingredient;
     }
 
-    Future<void> emit(
-      WidgetTester tester,
-      RecipesMutationStatus status,
-    ) async {
+    Future<void> emit(WidgetTester tester, RecipesMutationStatus status) async {
       states.add(
         initialState.copyWith(
           mutation: RecipesMutation.ingredientSaved,
@@ -120,9 +115,7 @@ void main() {
       );
     });
 
-    testWidgets('saves an entry in its ingredient library', (
-      tester,
-    ) async {
+    testWidgets('saves an entry in its ingredient library', (tester) async {
       await openSheet(tester);
 
       await tap(tester, 'Save ingredient');
@@ -133,9 +126,7 @@ void main() {
       expect(entry.ingredientLibraryId, cocktailsPantry.id);
     });
 
-    testWidgets('saves the standard unit picked from the list', (
-      tester,
-    ) async {
+    testWidgets('saves the standard unit picked from the list', (tester) async {
       await openSheet(tester);
 
       await tester.tap(standardUnitSelect);
@@ -251,9 +242,7 @@ void main() {
           findsOneWidget,
         );
         expect(find.text('ml'), findsOneWidget);
-        final select = tester.widget<FSelect<StandardUnit>>(
-          standardUnitSelect,
-        );
+        final select = tester.widget<FSelect<StandardUnit>>(standardUnitSelect);
         expect(select.enabled, isFalse);
       });
 
@@ -274,9 +263,7 @@ void main() {
         expect(find.text('Custom unit'), findsOneWidget);
       });
 
-      testWidgets('reuses the entry without saving', (
-        tester,
-      ) async {
+      testWidgets('reuses the entry without saving', (tester) async {
         final result = await openSheet(tester, name: 'GIN');
 
         await tap(tester, 'Save ingredient');
@@ -313,18 +300,14 @@ void main() {
       expect(result(), isNull);
     });
 
-    testWidgets(
-      'disposes its controllers when it closes',
-      (tester) async {
-        await openSheet(tester);
+    testWidgets('disposes its controllers when it closes', (tester) async {
+      await openSheet(tester);
 
-        await tap(tester, 'Custom…');
-        await tap(tester, 'Cancel');
+      await tap(tester, 'Custom…');
+      await tap(tester, 'Cancel');
 
-        expect(find.byType(IngredientCreateSheet), findsNothing);
-      },
-      experimentalLeakTesting: LeakTesting.settings.withTrackedAll(),
-    );
+      expect(find.byType(IngredientCreateSheet), findsNothing);
+    }, experimentalLeakTesting: LeakTesting.settings.withTrackedAll());
 
     testWidgets('re-provides the bloc to the sheet', (tester) async {
       await openSheet(tester);

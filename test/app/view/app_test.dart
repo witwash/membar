@@ -36,9 +36,7 @@ void main() {
       when(() => recipesRepository.imageDirectory).thenReturn('');
       starterRecipesRepository = _MockStarterRecipesRepository();
       quizStatsRepository = _MockQuizStatsRepository();
-      when(
-        quizStatsRepository.watch,
-      ).thenAnswer((_) => const Stream.empty());
+      when(quizStatsRepository.watch).thenAnswer((_) => const Stream.empty());
       when(recipesRepository.watch).thenAnswer(
         (_) => Stream.value(
           RecipesSnapshot(

@@ -98,10 +98,7 @@ void main() {
 
       test('gives a counted row unchanged in either system', () {
         for (final system in MeasureSystem.values) {
-          expect(
-            counted.measured(system),
-            equals(('1', StandardUnit.pinch)),
-          );
+          expect(counted.measured(system), equals(('1', StandardUnit.pinch)));
         }
       });
     });

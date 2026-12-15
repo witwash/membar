@@ -138,9 +138,7 @@ void main() {
       );
     });
 
-    testWidgets("passes each recipe's photo path to its tile", (
-      tester,
-    ) async {
+    testWidgets("passes each recipe's photo path to its tile", (tester) async {
       mockState(
         RecipesState(
           status: RecipesStatus.success,
@@ -259,9 +257,8 @@ void main() {
       await tester.tap(find.text('Stirred'));
       await tester.pumpAndSettle();
 
-      verify(
-        () => recipesBloc.add(const RecipesTagFilterToggled('Stirred')),
-      ).called(1);
+      verify(() => recipesBloc.add(const RecipesTagFilterToggled('Stirred')))
+          .called(1);
     });
 
     testWidgets('dispatches the search term as it is typed', (tester) async {
@@ -277,9 +274,8 @@ void main() {
 
       await tester.enterText(find.byType(FTextField), 'neg');
 
-      verify(
-        () => recipesBloc.add(const RecipesSearchTermChanged('neg')),
-      ).called(1);
+      verify(() => recipesBloc.add(const RecipesSearchTermChanged('neg')))
+          .called(1);
     });
 
     testWidgets('reports a library switch that did not take effect', (
@@ -519,11 +515,10 @@ void main() {
 
       setUp(() {
         starterRecipesRepository = _MockStarterRecipesRepository();
-        when(
-          () => starterRecipesRepository.load(LibraryTemplate.cocktails),
-        ).thenAnswer(
-          (_) async => const StarterSet(ingredients: [], recipes: []),
-        );
+        when(() => starterRecipesRepository.load(LibraryTemplate.cocktails))
+            .thenAnswer(
+              (_) async => const StarterSet(ingredients: [], recipes: []),
+            );
       });
 
       Future<void> pumpWithCatalog(WidgetTester tester) => tester.pumpApp(
@@ -580,11 +575,10 @@ void main() {
       testWidgets('opens the Coffee catalog from a Coffee library', (
         tester,
       ) async {
-        when(
-          () => starterRecipesRepository.load(LibraryTemplate.coffee),
-        ).thenAnswer(
-          (_) async => const StarterSet(ingredients: [], recipes: []),
-        );
+        when(() => starterRecipesRepository.load(LibraryTemplate.coffee))
+            .thenAnswer(
+              (_) async => const StarterSet(ingredients: [], recipes: []),
+            );
         mockState(
           RecipesState(
             status: RecipesStatus.success,

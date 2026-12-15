@@ -25,12 +25,8 @@ void main() {
       'r3': statsOf('r3', [true, false, true]),
     };
 
-    List<Recipe> deck(QuizDeckMode mode, {String? tag}) => quizDeck(
-      libraryRecipes: recipes,
-      stats: stats,
-      mode: mode,
-      tag: tag,
-    );
+    List<Recipe> deck(QuizDeckMode mode, {String? tag}) =>
+        quizDeck(libraryRecipes: recipes, stats: stats, mode: mode, tag: tag);
 
     group('without a tag', () {
       test('All keeps every recipe in creation order', () {
@@ -103,11 +99,7 @@ void main() {
       final few = recipes.sublist(0, 3);
 
       expect(
-        quizDeck(
-          libraryRecipes: few,
-          stats: stats,
-          mode: QuizDeckMode.newest,
-        ),
+        quizDeck(libraryRecipes: few, stats: stats, mode: QuizDeckMode.newest),
         few,
       );
     });

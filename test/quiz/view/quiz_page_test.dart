@@ -43,9 +43,9 @@ void main() {
       await tester.pumpApp(
         Builder(
           builder: (context) => FButton(
-            onPress: () => Navigator.of(
-              context,
-            ).push(QuizPage.route(bloc: recipesBloc, recipes: recipes)),
+            onPress: () =>
+                Navigator.of(context)
+                    .push(QuizPage.route(bloc: recipesBloc, recipes: recipes)),
             child: const Text('Open'),
           ),
         ),

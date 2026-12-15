@@ -36,9 +36,9 @@ class RecipesView extends StatelessWidget {
             FHeaderAction(
               icon: const Icon(FLucideIcons.carrot),
               semanticsLabel: l10n.ingredientsOpenLabel,
-              onPress: () => Navigator.of(context).push(
-                IngredientsPage.route(bloc: context.read<RecipesBloc>()),
-              ),
+              onPress: () => Navigator.of(
+                context,
+              ).push(IngredientsPage.route(bloc: context.read<RecipesBloc>())),
             ),
             if (library.template case final template?)
               FHeaderAction(
@@ -203,10 +203,8 @@ class _QuizButton extends StatelessWidget {
     return FButton(
       mainAxisSize: MainAxisSize.min,
       prefix: const Icon(FLucideIcons.layers),
-      onPress: () => showQuizDeckSheet(
-        context,
-        bloc: context.read<RecipesBloc>(),
-      ),
+      onPress: () =>
+          showQuizDeckSheet(context, bloc: context.read<RecipesBloc>()),
       child: Text(context.l10n.quizStartLabel),
     );
   }

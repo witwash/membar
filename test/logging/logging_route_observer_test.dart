@@ -64,10 +64,7 @@ void main() {
     test('names an unnamed route rather than dropping the line', () {
       observer.didPush(_route(null), _route('/'));
 
-      expect(
-        talker.history.single.message,
-        'pushed an unnamed route (from /)',
-      );
+      expect(talker.history.single.message, 'pushed an unnamed route (from /)');
     });
 
     testWidgets('logs what a real Navigator does', (tester) async {

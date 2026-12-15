@@ -195,9 +195,9 @@ void main() {
       });
 
       test('imports a recipe under the name it was given', () {
-        final recipe = build(
-          names: {'daiquiri': 'Daiquiri (mine)'},
-        ).recipes.single;
+        final recipe = build(names: {'daiquiri': 'Daiquiri (mine)'})
+            .recipes
+            .single;
 
         expect(recipe.name, equals('Daiquiri (mine)'));
       });

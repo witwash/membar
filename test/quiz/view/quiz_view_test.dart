@@ -17,8 +17,7 @@ import '../../helpers/helpers.dart';
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
     implements RecipesBloc;
 
-class _MockQuizBloc extends MockBloc<QuizEvent, QuizState>
-    implements QuizBloc;
+class _MockQuizBloc extends MockBloc<QuizEvent, QuizState> implements QuizBloc;
 
 class _MockQuizStatsRepository extends Mock implements QuizStatsRepository;
 
@@ -170,9 +169,8 @@ void main() {
         await tester.tap(find.text("Didn't remember"));
         await tester.pumpAndSettle();
 
-        verify(
-          () => quizBloc.add(const QuizCardGraded(remembered: false)),
-        ).called(1);
+        verify(() => quizBloc.add(const QuizCardGraded(remembered: false)))
+            .called(1);
       });
 
       testWidgets('fly the card off before grading it', (tester) async {
@@ -189,9 +187,8 @@ void main() {
 
         await tester.pumpAndSettle();
 
-        verify(
-          () => quizBloc.add(const QuizCardGraded(remembered: false)),
-        ).called(1);
+        verify(() => quizBloc.add(const QuizCardGraded(remembered: false)))
+            .called(1);
       });
 
       testWidgets('keep clear of the bottom safe area', (tester) async {
@@ -214,9 +211,8 @@ void main() {
         await tester.tap(find.text('Remembered'));
         await tester.pumpAndSettle();
 
-        verify(
-          () => quizBloc.add(const QuizCardGraded(remembered: true)),
-        ).called(1);
+        verify(() => quizBloc.add(const QuizCardGraded(remembered: true)))
+            .called(1);
       });
     });
 

@@ -50,9 +50,9 @@ void main() {
     Set<String> removedFrom(
       List<String> stored,
       ({List<String> options, Map<String, String> renames}) edits,
-    ) => select(
-      stored,
-    ).optionsRemovedBy(select(edits.options), renames: edits.renames);
+    ) =>
+        select(stored)
+            .optionsRemovedBy(select(edits.options), renames: edits.renames);
 
     test('reports nothing for rows left as they were stored', () {
       final edits = optionEdits([row('Coupe', 'Coupe'), row('Rocks', 'Rocks')]);

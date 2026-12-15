@@ -35,9 +35,7 @@ void main() {
       activeLibraryId: cocktailsLibrary.id,
     );
 
-    setUpAll(
-      () => registerFallbackValue(const RecipesSubscriptionRequested()),
-    );
+    setUpAll(() => registerFallbackValue(const RecipesSubscriptionRequested()));
 
     setUp(() {
       recipesBloc = _MockRecipesBloc();
@@ -127,10 +125,7 @@ void main() {
       () => recipesBloc.add(any(that: isA<RecipesLibrarySaved>())),
     );
 
-    Future<void> emit(
-      WidgetTester tester,
-      RecipesMutationStatus status,
-    ) async {
+    Future<void> emit(WidgetTester tester, RecipesMutationStatus status) async {
       states.add(
         initialState.copyWith(
           mutation: RecipesMutation.librarySaved,

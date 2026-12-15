@@ -22,10 +22,7 @@ void main() {
     });
 
     test('trims the label', () {
-      final field = FieldDefinition(
-        label: '  Garnish  ',
-        type: FieldType.text,
-      );
+      final field = FieldDefinition(label: '  Garnish  ', type: FieldType.text);
 
       expect(field.label, equals('Garnish'));
     });

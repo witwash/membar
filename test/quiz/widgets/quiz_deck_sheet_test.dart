@@ -136,10 +136,7 @@ void main() {
     testWidgets("ignores the list's search and tag filters", (tester) async {
       // The list shows only Recipe 1, Recipe 10 and Recipe 11 here.
       mockRecipes(recipes, searchTerm: 'Recipe 1', activeTags: {'Rum'});
-      await openSheet(
-        tester,
-        quizStatsRepository: _MockQuizStatsRepository(),
-      );
+      await openSheet(tester, quizStatsRepository: _MockQuizStatsRepository());
 
       expect(countIn(tester, 'All'), '12 recipes');
       expect(find.text('Any tag'), findsOneWidget);
@@ -204,9 +201,7 @@ void main() {
       expect(tester.widget<FButton>(startButton).onPress, isNotNull);
     });
 
-    testWidgets('disables Start when the chosen deck is empty', (
-      tester,
-    ) async {
+    testWidgets('disables Start when the chosen deck is empty', (tester) async {
       mockRecipes(recipes);
       await openSheet(tester);
 
@@ -284,10 +279,7 @@ void main() {
     testWidgets('closes the sheet and quizzes the chosen deck, returning to '
         'the screen it was opened from', (tester) async {
       mockRecipes(recipes);
-      await openSheet(
-        tester,
-        quizStatsRepository: _MockQuizStatsRepository(),
-      );
+      await openSheet(tester, quizStatsRepository: _MockQuizStatsRepository());
 
       await pickTag(tester, 'Gin');
       await pickMode(tester, 'Never quizzed');

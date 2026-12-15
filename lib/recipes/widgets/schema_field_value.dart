@@ -8,9 +8,8 @@ import 'package:recipes_repository/recipes_repository.dart';
 /// [NumberFormat] renders a whole number as `92` rather than `92.0`, so no
 /// trailing-zero trimming is needed on top of it.
 String formatSchemaNumber(BuildContext context, num value) =>
-    NumberFormat.decimalPattern(
-      Localizations.localeOf(context).toLanguageTag(),
-    ).format(value);
+    NumberFormat.decimalPattern(Localizations.localeOf(context).toLanguageTag())
+        .format(value);
 
 /// The display text [recipe] holds for [field], or null when the field has no
 /// value.

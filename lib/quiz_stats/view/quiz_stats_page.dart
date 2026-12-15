@@ -23,10 +23,8 @@ class QuizStatsPage extends StatelessWidget {
   static Route<void> route({required RecipesBloc bloc}) {
     return MaterialPageRoute<void>(
       settings: const RouteSettings(name: 'quiz-stats'),
-      builder: (_) => BlocProvider.value(
-        value: bloc,
-        child: const QuizStatsPage(),
-      ),
+      builder: (_) =>
+          BlocProvider.value(value: bloc, child: const QuizStatsPage()),
     );
   }
 
@@ -52,13 +50,10 @@ class QuizStatsPage extends StatelessWidget {
       ),
       child: ListView(
         children: [
-          Text(
-            switch (summary.accuracy) {
-              final accuracy? => l10n.quizStatsAccuracy(accuracy),
-              null => l10n.quizStatsNoAttempts,
-            },
-            style: theme.typography.body.lg,
-          ),
+          Text(switch (summary.accuracy) {
+            final accuracy? => l10n.quizStatsAccuracy(accuracy),
+            null => l10n.quizStatsNoAttempts,
+          }, style: theme.typography.body.lg),
           // With no recipes the count's zero case would read as full
           // coverage, so the line is left out instead.
           if (recipes.isNotEmpty) ...[

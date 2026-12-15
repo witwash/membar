@@ -69,9 +69,8 @@ void main() {
         'a repeated request drops the earlier subscription',
         setUp: () {
           final streams = [first.stream, second.stream];
-          when(
-            quizStatsRepository.watch,
-          ).thenAnswer((_) => streams.removeAt(0));
+          when(quizStatsRepository.watch)
+              .thenAnswer((_) => streams.removeAt(0));
         },
         build: buildBloc,
         act: (bloc) async {

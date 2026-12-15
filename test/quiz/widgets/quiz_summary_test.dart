@@ -10,8 +10,7 @@ import 'package:recipes_repository/recipes_repository.dart';
 
 import '../../helpers/helpers.dart';
 
-class _MockQuizBloc extends MockBloc<QuizEvent, QuizState>
-    implements QuizBloc;
+class _MockQuizBloc extends MockBloc<QuizEvent, QuizState> implements QuizBloc;
 
 void main() {
   group('QuizSummary', () {
@@ -139,9 +138,7 @@ void main() {
         expect(find.text('You remembered it!'), findsOneWidget);
       });
 
-      testWidgets('congratulates several cards, with no retry', (
-        tester,
-      ) async {
+      testWidgets('congratulates several cards, with no retry', (tester) async {
         await pumpSummary(
           tester,
           finished([(negroni, true), (daiquiri, true), (martini, true)]),

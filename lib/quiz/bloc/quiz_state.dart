@@ -50,11 +50,7 @@ final class QuizState extends Equatable {
 
   List<CardOutcome> get _passOutcomes => outcomes.sublist(passStart);
 
-  QuizState copyWith({
-    int? index,
-    bool? flipped,
-    List<CardOutcome>? outcomes,
-  }) {
+  QuizState copyWith({int? index, bool? flipped, List<CardOutcome>? outcomes}) {
     return QuizState(
       deck: deck,
       index: index ?? this.index,

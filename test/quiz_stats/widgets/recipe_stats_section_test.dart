@@ -20,9 +20,8 @@ void main() {
     setUp(() => quizStatsBloc = _MockQuizStatsBloc());
 
     Future<void> pumpSection(WidgetTester tester, RecipeStats? stats) {
-      when(() => quizStatsBloc.state).thenReturn(
-        QuizStatsState(stats: {recipeId: ?stats}),
-      );
+      when(() => quizStatsBloc.state)
+          .thenReturn(QuizStatsState(stats: {recipeId: ?stats}));
       return tester.pumpApp(
         const SingleChildScrollView(
           child: RecipeStatsSection(recipeId: recipeId),
