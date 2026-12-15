@@ -24,7 +24,7 @@ jobs:
   license_check:
     uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/license_check.yml@v1
     with:
-      flutter_version: "3.47.x"
+      flutter_version: "3.50.x"
       # OFL-1.1 covers forui's bundled fonts and ISC forui_lucide's icons;
       # both packages' code is MIT.
       allowed: "MIT,BSD-3-Clause,BSD-2-Clause,Apache-2.0,OFL-1.1,ISC"
