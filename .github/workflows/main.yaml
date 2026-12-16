@@ -22,6 +22,22 @@ jobs:
       flutter_version: "3.50.x"
       run_bloc_lint: true
 
+  build-lui-ds:
+    uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/flutter_package.yml@v1
+    with:
+      flutter_version: "3.50.x"
+      working_directory: packages/lui_ds
+
+  # The same check tool/verify.sh runs locally.
+  lui-ds-purity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: lui_ds imports no Material, Cupertino or forui
+        run: '! grep -rnE "package:flutter/(material|cupertino)\.dart|package:(forui|material_ui)/" packages/lui_ds/lib'
+      - name: lui_ds components never read Brightness
+        run: '! grep -rnsE "\bBrightness\b|platformBrightness" packages/lui_ds/lib/src/components'
+
   build-recipes-api:
     uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/dart_package.yml@v1
     with:

@@ -1,0 +1,26 @@
+name: lui_ds
+description: Membar's design system, built on the Flutter widgets layer with no Material or Cupertino.
+version: 0.1.0+1
+publish_to: none
+
+environment:
+  sdk: ^3.14.3
+  flutter: ^3.50.3
+
+dependencies:
+  equatable: ^2.1.0
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^11.1.0
+
+flutter:
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500

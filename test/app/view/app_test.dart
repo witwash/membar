@@ -1,6 +1,8 @@
 import 'package:cover_photo_picker/cover_photo_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/app/app.dart';
 import 'package:membar/logging/logging.dart';
@@ -97,6 +99,38 @@ void main() {
       await tester.pump();
 
       expect(find.text(cocktailsLibrary.name), findsOneWidget);
+    });
+
+    group('theme', () {
+      Future<BuildContext> pumpWithPlatform(
+        WidgetTester tester,
+        Brightness brightness,
+      ) async {
+        tester.platformDispatcher.platformBrightnessTestValue = brightness;
+        addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+        await tester.pumpWidget(buildApp());
+        return tester.element(find.byType(RecipesPage));
+      }
+
+      testWidgets('renders lui_ds and forui dark on a dark platform', (
+        tester,
+      ) async {
+        final context = await pumpWithPlatform(tester, Brightness.dark);
+
+        expect(context.luiTheme, const LuiThemeData.dark());
+        expect(FTheme.of(context).colors, FColors.neutralDark);
+        expect(Theme.of(context).brightness, Brightness.dark);
+      });
+
+      testWidgets('renders lui_ds and forui light on a light platform', (
+        tester,
+      ) async {
+        final context = await pumpWithPlatform(tester, Brightness.light);
+
+        expect(context.luiTheme, const LuiThemeData.light());
+        expect(FTheme.of(context).colors, FColors.neutralLight);
+        expect(Theme.of(context).brightness, Brightness.light);
+      });
     });
 
     testWidgets('logs navigation when given a talker', (tester) async {

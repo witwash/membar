@@ -1,7 +1,9 @@
 import 'package:cover_photo_picker/cover_photo_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:membar/app/theme/membar_theme.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/logging/logging.dart';
 import 'package:membar/quiz_stats/quiz_stats.dart';
@@ -11,8 +13,9 @@ import 'package:recipes_repository/recipes_repository.dart';
 import 'package:starter_recipes_repository/starter_recipes_repository.dart';
 import 'package:talker/talker.dart';
 
-/// The theme every screen renders under, the repositories above it, and the
-/// one [QuizStatsBloc] that backs every stats surface.
+/// The themes every screen renders under, which follow the platform
+/// brightness, the repositories above it, and the one [QuizStatsBloc] that
+/// backs every stats surface.
 class App extends StatelessWidget {
   /// Creates an [App] backed by [recipesRepository],
   /// [starterRecipesRepository] and [quizStatsRepository], picking photos
@@ -46,8 +49,6 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = FTheme.neutral.light.touch;
-
     return MultiRepositoryProvider(
       providers: [
         RepositoryProvider.value(value: recipesRepository),
@@ -65,7 +66,9 @@ class App extends StatelessWidget {
           quizStatsRepository: context.read<QuizStatsRepository>(),
         )..add(const QuizStatsSubscriptionRequested()),
         child: MaterialApp(
-          theme: theme.toApproximateMaterialTheme(),
+          theme: membarTheme(Brightness.light).$2.toApproximateMaterialTheme(),
+          darkTheme: membarTheme(Brightness.dark).$2
+              .toApproximateMaterialTheme(),
           localizationsDelegates: const [
             ...AppLocalizations.localizationsDelegates,
             ...FLocalizations.localizationsDelegates,
@@ -74,10 +77,18 @@ class App extends StatelessWidget {
           navigatorObservers: [
             if (talker case final talker?) LoggingRouteObserver(talker),
           ],
-          builder: (context, child) => FTheme(
-            data: theme,
-            child: FToaster(child: FTooltipGroup(child: child!)),
-          ),
+          builder: (context, child) {
+            final (lui, forui) = membarTheme(
+              MediaQuery.platformBrightnessOf(context),
+            );
+            return LuiTheme(
+              data: lui,
+              child: FTheme(
+                data: forui,
+                child: FToaster(child: FTooltipGroup(child: child!)),
+              ),
+            );
+          },
           home: const RecipesPage(),
         ),
       ),
