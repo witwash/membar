@@ -6,10 +6,10 @@ const _package = 'lui_ds';
 
 /// The type scale, set in Inter at 400 (regular) and 500 (medium).
 ///
-/// Headings never go above 500. The styles carry no color: text takes the
-/// `text` role from the `DefaultTextStyle` that `LuiTheme` provides, and a
-/// component that needs another role adds it with `copyWith`.
-@immutable
+/// Headings never go above 500. The styles carry no color. A component sets
+/// its color role with `copyWith` rather than relying on the
+/// `DefaultTextStyle` that `LuiTheme` provides, because an app can put its own
+/// between the two: Membar's forui theme does until forui is removed.
 class LuiTypography extends Equatable {
   /// Creates a type scale.
   const LuiTypography({

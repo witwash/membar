@@ -6,10 +6,12 @@ void main() {
     test('dark() maps the dark roles and shadows onto Inter', () {
       expect(
         const LuiThemeData.dark(),
-        const LuiThemeData(
-          colors: LuiColors.dark,
-          typography: LuiTypography.inter,
-          shadows: LuiShadows.dark,
+        equals(
+          const LuiThemeData(
+            colors: LuiColors.dark,
+            typography: LuiTypography.inter,
+            shadows: LuiShadows.dark,
+          ),
         ),
       );
     });
@@ -17,17 +19,22 @@ void main() {
     test('light() maps the light roles and shadows onto Inter', () {
       expect(
         const LuiThemeData.light(),
-        const LuiThemeData(
-          colors: LuiColors.light,
-          typography: LuiTypography.inter,
-          shadows: LuiShadows.light,
+        equals(
+          const LuiThemeData(
+            colors: LuiColors.light,
+            typography: LuiTypography.inter,
+            shadows: LuiShadows.light,
+          ),
         ),
       );
     });
 
     group('copyWith', () {
       test('returns an equal copy when given nothing', () {
-        expect(const LuiThemeData.dark().copyWith(), const LuiThemeData.dark());
+        expect(
+          const LuiThemeData.dark().copyWith(),
+          equals(const LuiThemeData.dark()),
+        );
       });
 
       test('replaces every part it is given', () {
@@ -41,10 +48,12 @@ void main() {
             typography: typography,
             shadows: LuiShadows.light,
           ),
-          LuiThemeData(
-            colors: LuiColors.light,
-            typography: typography,
-            shadows: LuiShadows.light,
+          equals(
+            LuiThemeData(
+              colors: LuiColors.light,
+              typography: typography,
+              shadows: LuiShadows.light,
+            ),
           ),
         );
       });
@@ -54,18 +63,23 @@ void main() {
       const dark = LuiThemeData.dark();
       const light = LuiThemeData.light();
 
-      test('returns this theme at 0 and the other at 1', () {
-        expect(dark.lerp(light, 0), dark);
-        expect(dark.lerp(light, 1), light);
+      test('returns this theme at 0', () {
+        expect(dark.lerp(light, 0), equals(dark));
+      });
+
+      test('returns the other theme at 1', () {
+        expect(dark.lerp(light, 1), equals(light));
       });
 
       test('blends every part in between', () {
         expect(
           dark.lerp(light, 0.5),
-          LuiThemeData(
-            colors: LuiColors.dark.lerp(LuiColors.light, 0.5),
-            typography: LuiTypography.inter,
-            shadows: LuiShadows.dark.lerp(LuiShadows.light, 0.5),
+          equals(
+            LuiThemeData(
+              colors: LuiColors.dark.lerp(LuiColors.light, 0.5),
+              typography: LuiTypography.inter,
+              shadows: LuiShadows.dark.lerp(LuiShadows.light, 0.5),
+            ),
           ),
         );
       });

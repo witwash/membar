@@ -16,49 +16,53 @@ class _ThemeReader extends StatelessWidget {
 
 void main() {
   group(LuiTheme, () {
-    testWidgets('of returns the closest theme', (tester) async {
-      late LuiThemeData read;
-      await tester.pumpWidget(
-        LuiTheme(
-          data: const LuiThemeData.light(),
-          child: LuiTheme(
-            data: const LuiThemeData.dark(),
-            child: Builder(
-              builder: (context) {
-                read = LuiTheme.of(context);
-                return const SizedBox();
-              },
+    group('of', () {
+      testWidgets('returns the closest theme', (tester) async {
+        late LuiThemeData read;
+        await tester.pumpWidget(
+          LuiTheme(
+            data: const LuiThemeData.light(),
+            child: LuiTheme(
+              data: const LuiThemeData.dark(),
+              child: Builder(
+                builder: (context) {
+                  read = LuiTheme.of(context);
+                  return const SizedBox();
+                },
+              ),
             ),
           ),
-        ),
-      );
+        );
 
-      expect(read, const LuiThemeData.dark());
+        expect(read, equals(const LuiThemeData.dark()));
+      });
+
+      testWidgets('throws when there is no theme above', (tester) async {
+        await tester.pumpWidget(_ThemeReader(onRead: (_) {}));
+
+        expect(
+          tester.takeException(),
+          isA<FlutterError>().having(
+            (e) => e.message,
+            'message',
+            contains('no LuiTheme above it'),
+          ),
+        );
+      });
     });
 
-    testWidgets('of throws when there is no theme above', (tester) async {
-      await tester.pumpWidget(_ThemeReader(onRead: (_) {}));
+    group('luiTheme', () {
+      testWidgets('reads the same theme as of', (tester) async {
+        late LuiThemeData read;
+        await tester.pumpWidget(
+          LuiTheme(
+            data: const LuiThemeData.light(),
+            child: _ThemeReader(onRead: (theme) => read = theme),
+          ),
+        );
 
-      expect(
-        tester.takeException(),
-        isA<FlutterError>().having(
-          (e) => e.message,
-          'message',
-          contains('no LuiTheme above it'),
-        ),
-      );
-    });
-
-    testWidgets('context.luiTheme reads the same theme as of', (tester) async {
-      late LuiThemeData read;
-      await tester.pumpWidget(
-        LuiTheme(
-          data: const LuiThemeData.light(),
-          child: _ThemeReader(onRead: (theme) => read = theme),
-        ),
-      );
-
-      expect(read, const LuiThemeData.light());
+        expect(read, equals(const LuiThemeData.light()));
+      });
     });
 
     testWidgets('sets the body style in the text role as the default', (
@@ -75,7 +79,7 @@ void main() {
           .style;
       expect(
         style,
-        LuiTypography.inter.body.copyWith(color: LuiColors.dark.text),
+        equals(LuiTypography.inter.body.copyWith(color: LuiColors.dark.text)),
       );
     });
 
@@ -92,10 +96,10 @@ void main() {
       await pumpWith(const LuiThemeData.dark().copyWith());
       await pumpWith(const LuiThemeData.light());
 
-      expect(reads, const [LuiThemeData.dark(), LuiThemeData.light()]);
+      expect(reads, equals(const [LuiThemeData.dark(), LuiThemeData.light()]));
     });
 
-    testWidgets('is carried across by InheritedTheme.capture', (tester) async {
+    testWidgets('is carried across by $InheritedTheme.capture', (tester) async {
       late CapturedThemes captured;
       await tester.pumpWidget(
         LuiTheme(
@@ -121,7 +125,7 @@ void main() {
         ),
       );
 
-      expect(read, const LuiThemeData.light());
+      expect(read, equals(const LuiThemeData.light()));
     });
   });
 }

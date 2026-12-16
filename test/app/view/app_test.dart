@@ -117,9 +117,9 @@ void main() {
       ) async {
         final context = await pumpWithPlatform(tester, Brightness.dark);
 
-        expect(context.luiTheme, const LuiThemeData.dark());
-        expect(FTheme.of(context).colors, FColors.neutralDark);
-        expect(Theme.of(context).brightness, Brightness.dark);
+        expect(context.luiTheme, equals(const LuiThemeData.dark()));
+        expect(FTheme.of(context).colors, equals(FColors.neutralDark));
+        expect(Theme.of(context).brightness, equals(Brightness.dark));
       });
 
       testWidgets('renders lui_ds and forui light on a light platform', (
@@ -127,9 +127,23 @@ void main() {
       ) async {
         final context = await pumpWithPlatform(tester, Brightness.light);
 
-        expect(context.luiTheme, const LuiThemeData.light());
-        expect(FTheme.of(context).colors, FColors.neutralLight);
-        expect(Theme.of(context).brightness, Brightness.light);
+        expect(context.luiTheme, equals(const LuiThemeData.light()));
+        expect(FTheme.of(context).colors, equals(FColors.neutralLight));
+        expect(Theme.of(context).brightness, equals(Brightness.light));
+      });
+
+      testWidgets('follows the platform when its brightness changes', (
+        tester,
+      ) async {
+        await pumpWithPlatform(tester, Brightness.light);
+
+        tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+        // FTheme animates to the new theme; LuiTheme switches at once.
+        await tester.pumpAndSettle();
+
+        final context = tester.element(find.byType(RecipesPage));
+        expect(context.luiTheme, equals(const LuiThemeData.dark()));
+        expect(FTheme.of(context).colors, equals(FColors.neutralDark));
       });
     });
 

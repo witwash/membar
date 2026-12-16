@@ -6,7 +6,6 @@ import 'package:lui_ds/src/tokens/ramps.dart';
 ///
 /// Components read roles, never ramps and never the platform brightness, so
 /// [dark] and [light] are two mappings of the same roles onto the ramps.
-@immutable
 class LuiColors extends Equatable {
   /// Creates a set of color roles.
   const LuiColors({
@@ -26,6 +25,7 @@ class LuiColors extends Equatable {
     required this.accentBorder,
     required this.focusRing,
     required this.accentIcon,
+    required this.accentMark,
     required this.accentTint,
     required this.success,
     required this.successText,
@@ -54,6 +54,7 @@ class LuiColors extends Equatable {
     accentBorder: LuiRamps.accent500,
     focusRing: LuiRamps.accent500,
     accentIcon: LuiRamps.accent400,
+    accentMark: LuiRamps.accent500,
     accentTint: Color.fromRGBO(0xF2, 0x76, 0x1E, 0.14),
     success: LuiRamps.success500,
     successText: LuiRamps.success300,
@@ -66,8 +67,9 @@ class LuiColors extends Equatable {
 
   /// The roles derived from [dark] for a light surface.
   ///
-  /// Orenji on a light background is 2.85:1, so text, borders and icons step
-  /// down the accent ramp to clear WCAG; fills keep the base hue.
+  /// Orenji is 2.6:1 on the light background (neutral100), so text, borders,
+  /// icons and marks step down the accent ramp to clear WCAG; fills keep the
+  /// base hue.
   static const light = LuiColors(
     background: LuiRamps.neutral100,
     surface: LuiRamps.neutral50,
@@ -79,13 +81,13 @@ class LuiColors extends Equatable {
     text: Color(0xFF17161B),
     textSecondary: LuiRamps.neutral800,
     textMuted: LuiRamps.neutral700,
-    // 3:1 on the light background: icons and decoration only, never text.
     textSubtle: LuiRamps.neutral600,
     accent: LuiRamps.accent500,
     accentText: LuiRamps.accent700,
     accentBorder: LuiRamps.accent600,
     focusRing: LuiRamps.accent600,
     accentIcon: LuiRamps.accent600,
+    accentMark: LuiRamps.accent600,
     accentTint: Color.fromRGBO(0xF2, 0x76, 0x1E, 0.12),
     success: LuiRamps.success700,
     successText: LuiRamps.success700,
@@ -126,11 +128,13 @@ class LuiColors extends Equatable {
   /// Labels and metadata.
   final Color textMuted;
 
-  /// The quietest ink. In light it only clears 3:1, so it marks icons and
-  /// decoration, never text.
+  /// The quietest ink: icons and decoration, never text. It clears 3:1 on
+  /// every surface in both themes, but not the 4.5:1 text needs (4.25:1 on
+  /// the dark background).
   final Color textSubtle;
 
-  /// Orenji fills and marks.
+  /// Orenji fills behind a contrasting label or border. On a light surface it
+  /// is too faint to stand alone; use [accentMark] for that.
   final Color accent;
 
   /// Text set in the accent hue.
@@ -144,6 +148,10 @@ class LuiColors extends Equatable {
 
   /// Icons set in the accent hue.
   final Color accentIcon;
+
+  /// A mark that stands alone in the accent hue, such as a progress fill or
+  /// a selected dot; it clears 3:1 against every surface.
+  final Color accentMark;
 
   /// The wash behind a selected chip, tab or row.
   final Color accentTint;
@@ -188,6 +196,7 @@ class LuiColors extends Equatable {
     Color? accentBorder,
     Color? focusRing,
     Color? accentIcon,
+    Color? accentMark,
     Color? accentTint,
     Color? success,
     Color? successText,
@@ -214,6 +223,7 @@ class LuiColors extends Equatable {
       accentBorder: accentBorder ?? this.accentBorder,
       focusRing: focusRing ?? this.focusRing,
       accentIcon: accentIcon ?? this.accentIcon,
+      accentMark: accentMark ?? this.accentMark,
       accentTint: accentTint ?? this.accentTint,
       success: success ?? this.success,
       successText: successText ?? this.successText,
@@ -248,6 +258,7 @@ class LuiColors extends Equatable {
       accentBorder: c(a.accentBorder, b.accentBorder),
       focusRing: c(a.focusRing, b.focusRing),
       accentIcon: c(a.accentIcon, b.accentIcon),
+      accentMark: c(a.accentMark, b.accentMark),
       accentTint: c(a.accentTint, b.accentTint),
       success: c(a.success, b.success),
       successText: c(a.successText, b.successText),
@@ -277,6 +288,7 @@ class LuiColors extends Equatable {
     accentBorder,
     focusRing,
     accentIcon,
+    accentMark,
     accentTint,
     success,
     successText,

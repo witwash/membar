@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/widgets.dart';
 import 'package:lui_ds/src/tokens/colors.dart';
 import 'package:lui_ds/src/tokens/shadows.dart';
 import 'package:lui_ds/src/tokens/typography.dart';
@@ -9,7 +8,6 @@ import 'package:lui_ds/src/tokens/typography.dart';
 ///
 /// Spacing and radii do not change with the theme, so they are constants on
 /// `LuiSpacing` and `LuiRadii` instead.
-@immutable
 class LuiThemeData extends Equatable {
   /// Creates a theme from its parts.
   const LuiThemeData({

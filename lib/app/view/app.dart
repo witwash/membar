@@ -1,7 +1,6 @@
 import 'package:cover_photo_picker/cover_photo_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
-import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/app/theme/membar_theme.dart';
 import 'package:membar/l10n/l10n.dart';
@@ -66,9 +65,8 @@ class App extends StatelessWidget {
           quizStatsRepository: context.read<QuizStatsRepository>(),
         )..add(const QuizStatsSubscriptionRequested()),
         child: MaterialApp(
-          theme: membarTheme(Brightness.light).$2.toApproximateMaterialTheme(),
-          darkTheme: membarTheme(Brightness.dark).$2
-              .toApproximateMaterialTheme(),
+          theme: membarMaterialTheme(Brightness.light),
+          darkTheme: membarMaterialTheme(Brightness.dark),
           localizationsDelegates: const [
             ...AppLocalizations.localizationsDelegates,
             ...FLocalizations.localizationsDelegates,
@@ -77,18 +75,7 @@ class App extends StatelessWidget {
           navigatorObservers: [
             if (talker case final talker?) LoggingRouteObserver(talker),
           ],
-          builder: (context, child) {
-            final (lui, forui) = membarTheme(
-              MediaQuery.platformBrightnessOf(context),
-            );
-            return LuiTheme(
-              data: lui,
-              child: FTheme(
-                data: forui,
-                child: FToaster(child: FTooltipGroup(child: child!)),
-              ),
-            );
-          },
+          builder: (context, child) => MembarThemeScope(child: child!),
           home: const RecipesPage(),
         ),
       ),

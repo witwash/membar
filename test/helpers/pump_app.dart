@@ -2,7 +2,6 @@ import 'package:cover_photo_picker/cover_photo_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
-import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/app/app.dart';
 import 'package:membar/l10n/l10n.dart';
@@ -31,25 +30,14 @@ extension PumpApp on WidgetTester {
       home = BlocProvider.value(value: recipesBloc, child: home);
     }
     Widget app = MaterialApp(
-      theme: membarTheme(Brightness.light).$2.toApproximateMaterialTheme(),
-      darkTheme: membarTheme(Brightness.dark).$2.toApproximateMaterialTheme(),
+      theme: membarMaterialTheme(Brightness.light),
+      darkTheme: membarMaterialTheme(Brightness.dark),
       localizationsDelegates: const [
         ...AppLocalizations.localizationsDelegates,
         ...FLocalizations.localizationsDelegates,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      builder: (context, child) {
-        final (lui, forui) = membarTheme(
-          MediaQuery.platformBrightnessOf(context),
-        );
-        return LuiTheme(
-          data: lui,
-          child: FTheme(
-            data: forui,
-            child: FToaster(child: FTooltipGroup(child: child!)),
-          ),
-        );
-      },
+      builder: (context, child) => MembarThemeScope(child: child!),
       home: home,
     );
     // Above the navigator, as in `App`, so a pushed route can read them too.

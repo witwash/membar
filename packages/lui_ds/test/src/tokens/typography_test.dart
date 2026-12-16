@@ -16,6 +16,28 @@ Map<String, TextStyle> _styles(LuiTypography t) => {
   'overline': t.overline,
 };
 
+LuiTypography _fromStyles(Map<String, TextStyle> s) => LuiTypography(
+  display: s['display']!,
+  title1: s['title1']!,
+  title2: s['title2']!,
+  title3: s['title3']!,
+  headline: s['headline']!,
+  bodyStrong: s['bodyStrong']!,
+  bodyLarge: s['bodyLarge']!,
+  body: s['body']!,
+  caption: s['caption']!,
+  micro: s['micro']!,
+  overline: s['overline']!,
+);
+
+// `inter` with every style given its own size, so no two styles match.
+final LuiTypography _distinct = _fromStyles({
+  for (final (i, MapEntry(key: name, value: style)) in _styles(
+    LuiTypography.inter,
+  ).entries.indexed)
+    name: style.copyWith(fontSize: 100.0 + i),
+});
+
 void main() {
   group(LuiTypography, () {
     group('inter', () {
@@ -23,10 +45,14 @@ void main() {
         for (final MapEntry(:key, :value) in _styles(
           LuiTypography.inter,
         ).entries) {
-          expect(value.fontFamily, 'packages/lui_ds/Inter', reason: key);
+          expect(
+            value.fontFamily,
+            equals('packages/lui_ds/Inter'),
+            reason: key,
+          );
           expect(
             value.leadingDistribution,
-            TextLeadingDistribution.even,
+            equals(TextLeadingDistribution.even),
             reason: key,
           );
           expect(value.color, isNull, reason: key);
@@ -45,7 +71,7 @@ void main() {
               s.fontWeight,
             )),
           ),
-          {
+          equals({
             'display': (30, 1.1, -0.75, FontWeight.w500),
             'title1': (27, 1.15, -0.54, FontWeight.w500),
             'title2': (24, 1.15, -0.48, FontWeight.w500),
@@ -57,49 +83,61 @@ void main() {
             'caption': (12, 1.4, null, FontWeight.w400),
             'micro': (10.5, 1.2, null, FontWeight.w400),
             'overline': (11, 1, 1.32, FontWeight.w500),
-          },
+          }),
         );
       });
     });
 
     group('copyWith', () {
-      const other = TextStyle(fontSize: 99);
-
       test('returns an equal copy when given nothing', () {
-        expect(LuiTypography.inter.copyWith(), LuiTypography.inter);
+        expect(LuiTypography.inter.copyWith(), equals(LuiTypography.inter));
       });
 
-      test('replaces every style it is given', () {
-        final copy = LuiTypography.inter.copyWith(
-          display: other,
-          title1: other,
-          title2: other,
-          title3: other,
-          headline: other,
-          bodyStrong: other,
-          bodyLarge: other,
-          body: other,
-          caption: other,
-          micro: other,
-          overline: other,
-        );
+      test('replaces each style with its own argument', () {
+        final d = _distinct;
 
-        expect(_styles(copy).values, everyElement(other));
+        expect(
+          LuiTypography.inter.copyWith(
+            display: d.display,
+            title1: d.title1,
+            title2: d.title2,
+            title3: d.title3,
+            headline: d.headline,
+            bodyStrong: d.bodyStrong,
+            bodyLarge: d.bodyLarge,
+            body: d.body,
+            caption: d.caption,
+            micro: d.micro,
+            overline: d.overline,
+          ),
+          equals(d),
+        );
       });
     });
 
     group('lerp', () {
-      final bigger = LuiTypography.inter.copyWith(
-        body: LuiTypography.inter.body.copyWith(fontSize: 23.5),
-      );
-
-      test('returns this scale at 0 and the other at 1', () {
-        expect(LuiTypography.inter.lerp(bigger, 0), LuiTypography.inter);
-        expect(LuiTypography.inter.lerp(bigger, 1), bigger);
+      test('returns this scale at 0', () {
+        expect(
+          LuiTypography.inter.lerp(_distinct, 0),
+          equals(LuiTypography.inter),
+        );
       });
 
-      test('blends each style in between', () {
-        expect(LuiTypography.inter.lerp(bigger, 0.5).body.fontSize, 18.5);
+      test('returns the other scale at 1', () {
+        expect(LuiTypography.inter.lerp(_distinct, 1), equals(_distinct));
+      });
+
+      test('blends each style with its own counterpart in between', () {
+        final inter = _styles(LuiTypography.inter);
+        final other = _styles(_distinct);
+
+        expect(
+          _styles(LuiTypography.inter.lerp(_distinct, 0.5)),
+          equals({
+            for (final name in inter.keys)
+              name: TextStyle.lerp(inter[name], other[name], 0.5),
+          }),
+        );
       });
 
       test('returns the same instance when lerping to itself', () {

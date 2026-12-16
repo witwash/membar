@@ -4,8 +4,9 @@ import 'package:lui_ds/src/tokens/ramps.dart';
 
 /// Elevation, drawn as a 1px ring plus, above [sm], a soft ambient shadow.
 ///
-/// The ring replaces a border so a raised surface keeps its size.
-@immutable
+/// The ring replaces a border so a raised surface keeps its size. Unlike CSS
+/// `box-shadow`, a `BoxDecoration` paints its shadows under the whole box, so
+/// these elevations assume an opaque fill: on a tint they show through.
 class LuiShadows extends Equatable {
   /// Creates a set of elevations.
   const LuiShadows({required this.sm, required this.md, required this.lg});
