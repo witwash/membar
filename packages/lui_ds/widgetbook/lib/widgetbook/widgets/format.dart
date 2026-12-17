@@ -1,4 +1,4 @@
-import 'dart:ui';
+import 'package:flutter/widgets.dart';
 
 /// Formats [value] without a trailing `.0`: `14`, but `15.5`.
 String formatNumber(double value) => value == value.roundToDouble()

@@ -3,14 +3,14 @@ import 'package:lui_ds/lui_ds.dart';
 
 /// A token's name over its value, as every foundations page labels a sample.
 class TokenLabel extends StatelessWidget {
-  /// Creates a label for the token [name] with the description [value].
-  const TokenLabel({required this.name, required this.value, super.key});
+  /// Creates a label for the token [name], with its [value] below when given.
+  const TokenLabel({required this.name, this.value, super.key});
 
   /// The token's name in code, such as `spacing175`.
   final String name;
 
   /// The token's value, such as `14`.
-  final String value;
+  final String? value;
 
   @override
   Widget build(BuildContext context) {
@@ -22,12 +22,13 @@ class TokenLabel extends StatelessWidget {
           name,
           style: theme.typography.bodyStrong.copyWith(color: theme.colors.text),
         ),
-        Text(
-          value,
-          style: theme.typography.caption.copyWith(
-            color: theme.colors.textMuted,
+        if (value case final value?)
+          Text(
+            value,
+            style: theme.typography.caption.copyWith(
+              color: theme.colors.textMuted,
+            ),
           ),
-        ),
       ],
     );
   }

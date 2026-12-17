@@ -6,13 +6,14 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 const _sampleWidth = 160.0;
 const _sampleHeight = 96.0;
 
-final _elevations = <(String, String, List<BoxShadow> Function(LuiShadows))>[
-  ('sm', 'Cards and inputs at rest', (s) => s.sm),
-  ('md', 'Menus, popovers and hovered cards', (s) => s.md),
-  ('lg', 'Dialogs and sheets', (s) => s.lg),
+final _elevations = <(String, List<BoxShadow> Function(LuiShadows))>[
+  ('sm', (s) => s.sm),
+  ('md', (s) => s.md),
+  ('lg', (s) => s.lg),
 ];
 
-/// Every elevation on a surface-colored card.
+/// Every elevation on a surface-colored card, with the ring and ambient
+/// shadow it is made of.
 @widgetbook.UseCase(name: 'elevations', type: LuiShadows, path: '[Foundations]')
 Widget elevations(BuildContext context) {
   final theme = context.luiTheme;
@@ -24,7 +25,7 @@ Widget elevations(BuildContext context) {
         spacing: LuiSpacing.spacing400,
         runSpacing: LuiSpacing.spacing400 + LuiSpacing.spacing200,
         children: [
-          for (final (name, use, shadow) in _elevations)
+          for (final (name, shadow) in _elevations)
             SizedBox(
               width: _sampleWidth,
               child: Column(
@@ -39,7 +40,10 @@ Widget elevations(BuildContext context) {
                       boxShadow: shadow(theme.shadows),
                     ),
                   ),
-                  TokenLabel(name: name, value: use),
+                  TokenLabel(
+                    name: name,
+                    value: shadow(theme.shadows).map(_describe).join('\n'),
+                  ),
                 ],
               ),
             ),
@@ -47,4 +51,12 @@ Widget elevations(BuildContext context) {
       ),
     ],
   );
+}
+
+String _describe(BoxShadow shadow) {
+  final color = formatColor(shadow.color);
+  return shadow.blurRadius == 0
+      ? '${formatNumber(shadow.spreadRadius)}dp ring $color'
+      : 'y ${formatNumber(shadow.offset.dy)} · blur '
+            '${formatNumber(shadow.blurRadius)} $color';
 }

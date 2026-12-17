@@ -34,6 +34,10 @@ reject "The lui_ds gallery imports Material, Cupertino or forui" \
   'package:flutter/(material|cupertino)\.dart|package:(forui|material_ui)/' \
   packages/lui_ds/widgetbook/lib
 
+reject "The lui_ds gallery renders use cases under a Material or Cupertino app" \
+  'Widgetbook\.(material|cupertino)|(material|cupertino)AppBuilder' \
+  packages/lui_ds/widgetbook/lib
+
 # Components arrive in later phases; until then there is nothing to check.
 if [ -d packages/lui_ds/lib/src/components ]; then
   reject "A lui_ds component reads Brightness" \

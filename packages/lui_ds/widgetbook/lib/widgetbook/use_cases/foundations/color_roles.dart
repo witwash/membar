@@ -38,25 +38,27 @@ final _roles = <(String, Color Function(LuiColors))>[
 @widgetbook.UseCase(name: 'roles', type: LuiColors, path: '[Foundations]')
 Widget colorRoles(BuildContext context) {
   return FoundationPage(
-    title: 'Color roles · dark | light',
+    title: 'Color roles',
     children: [
       for (final (name, role) in _roles)
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: LuiSpacing.spacing100,
           children: [
-            TokenLabel(name: name, value: 'LuiColors.$name'),
+            TokenLabel(name: name),
             Row(
               spacing: LuiSpacing.spacing200,
               children: [
                 Expanded(
                   child: _Swatch(
+                    themeName: 'Dark',
                     color: role(LuiColors.dark),
                     background: LuiColors.dark.background,
                   ),
                 ),
                 Expanded(
                   child: _Swatch(
+                    themeName: 'Light',
                     color: role(LuiColors.light),
                     background: LuiColors.light.background,
                   ),
@@ -70,8 +72,13 @@ Widget colorRoles(BuildContext context) {
 }
 
 class _Swatch extends StatelessWidget {
-  const _Swatch({required this.color, required this.background});
+  const _Swatch({
+    required this.themeName,
+    required this.color,
+    required this.background,
+  });
 
+  final String themeName;
   final Color color;
   final Color background;
 
@@ -99,7 +106,7 @@ class _Swatch extends StatelessWidget {
         ),
         Expanded(
           child: Text(
-            formatColor(color),
+            '$themeName ${formatColor(color)}',
             style: theme.typography.caption.copyWith(
               color: theme.colors.textSecondary,
             ),

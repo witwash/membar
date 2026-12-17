@@ -75,8 +75,11 @@ flutter run -d chrome
 A use case is a function annotated with `@widgetbook.UseCase`, under
 `widgetbook/lib/widgetbook/use_cases/`. After adding or renaming one, rerun
 `build_runner` and commit the regenerated `widgetbook.directories.g.dart`.
-CI fails when that file is stale. The gallery's own code imports only the
-widgets layer, like `lui_ds` itself, and the purity check enforces it.
+CI fails when that file is stale. Each foundations page lists its tokens by
+hand, so adding or renaming a token means adding it to its page too.
+
+The gallery's own code imports only the widgets layer, like `lui_ds` itself,
+and the purity check enforces it.
 
 ## Strings
 

@@ -5,18 +5,20 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 const _sample = 'Negroni, stirred over ice';
 
-final _styles = <(String, TextStyle Function(LuiTypography))>[
-  ('display', (t) => t.display),
-  ('title1', (t) => t.title1),
-  ('title2', (t) => t.title2),
-  ('title3', (t) => t.title3),
-  ('headline', (t) => t.headline),
-  ('bodyStrong', (t) => t.bodyStrong),
-  ('bodyLarge', (t) => t.bodyLarge),
-  ('body', (t) => t.body),
-  ('caption', (t) => t.caption),
-  ('micro', (t) => t.micro),
-  ('overline', (t) => t.overline),
+// The flag marks a style whose widget uppercases its string, since a
+// TextStyle cannot change case.
+final _styles = <(String, TextStyle Function(LuiTypography), bool)>[
+  ('display', (t) => t.display, false),
+  ('title1', (t) => t.title1, false),
+  ('title2', (t) => t.title2, false),
+  ('title3', (t) => t.title3, false),
+  ('headline', (t) => t.headline, false),
+  ('bodyStrong', (t) => t.bodyStrong, false),
+  ('bodyLarge', (t) => t.bodyLarge, false),
+  ('body', (t) => t.body, false),
+  ('caption', (t) => t.caption, false),
+  ('micro', (t) => t.micro, false),
+  ('overline', (t) => t.overline, true),
 ];
 
 /// Every text style, with its size, leading, weight and tracking.
@@ -26,15 +28,14 @@ Widget typeScale(BuildContext context) {
   return FoundationPage(
     title: 'Type scale · Inter',
     children: [
-      for (final (name, style) in _styles)
+      for (final (name, style, uppercase) in _styles)
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: LuiSpacing.spacing100,
           children: [
             TokenLabel(name: name, value: _describe(style(theme.typography))),
             Text(
-              // TextStyle cannot change case; the overline's widget does.
-              name == 'overline' ? _sample.toUpperCase() : _sample,
+              uppercase ? _sample.toUpperCase() : _sample,
               style: style(theme.typography).copyWith(color: theme.colors.text),
             ),
           ],

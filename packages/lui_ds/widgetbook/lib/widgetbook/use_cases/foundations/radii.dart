@@ -5,13 +5,14 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 const _sampleSize = 72.0;
 
-const _radii = <(String, double)>[
-  ('radius50', LuiRadii.radius50),
-  ('radius75', LuiRadii.radius75),
-  ('radius100', LuiRadii.radius100),
-  ('radius150', LuiRadii.radius150),
-  ('radius175', LuiRadii.radius175),
-  ('radiusFull', LuiRadii.radiusFull),
+// Only a radius that clamps to a shape gets a label of its own.
+const _radii = <(String, double, String?)>[
+  ('radius50', LuiRadii.radius50, null),
+  ('radius75', LuiRadii.radius75, null),
+  ('radius100', LuiRadii.radius100, null),
+  ('radius150', LuiRadii.radius150, null),
+  ('radius175', LuiRadii.radius175, null),
+  ('radiusFull', LuiRadii.radiusFull, 'pill'),
 ];
 
 /// Every corner radius on a surface-colored sample.
@@ -25,7 +26,7 @@ Widget cornerRadii(BuildContext context) {
         spacing: LuiSpacing.spacing300,
         runSpacing: LuiSpacing.spacing300,
         children: [
-          for (final (name, radius) in _radii)
+          for (final (name, radius, label) in _radii)
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: LuiSpacing.spacing100,
@@ -41,9 +42,7 @@ Widget cornerRadii(BuildContext context) {
                 ),
                 TokenLabel(
                   name: name,
-                  value: name == 'radiusFull'
-                      ? 'pill'
-                      : '${formatNumber(radius)}dp',
+                  value: label ?? '${formatNumber(radius)}dp',
                 ),
               ],
             ),
