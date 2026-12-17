@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/nocturne-4646399b-c737-4eef-a473-767bcc3684f5/styles.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<script src="_ds/nocturne-4646399b-c737-4eef-a473-767bcc3684f5/_ds_bundle.js"></script>
+<style>
+:root{
+  --color-bg:#17161b; --color-surface:#232228; --color-text:#e9e7e4;
+  --color-accent:#f2761e; --color-accent-2:#f2761e;
+  --color-divider:color-mix(in srgb,#e9e7e4 16%,transparent);
+  --color-accent-100:#fff5ee; --color-accent-200:#ffe6d4; --color-accent-300:#ffc9a3;
+  --color-accent-400:#ffb078; --color-accent-500:#f2761e; --color-accent-600:#c25a15;
+  --color-accent-700:#8f4310; --color-accent-800:#5e2d0d; --color-accent-900:#3a1f0e;
+  --color-accent-2-100:#fff5ee; --color-accent-2-200:#ffe6d4; --color-accent-2-300:#ffc9a3;
+  --color-accent-2-400:#ffb078; --color-accent-2-500:#f2761e; --color-accent-2-600:#c25a15;
+  --color-accent-2-700:#8f4310; --color-accent-2-800:#5e2d0d; --color-accent-2-900:#3a1f0e;
+  --color-neutral-100:#f6f4f2; --color-neutral-200:#e8e5e1; --color-neutral-300:#d2cec9;
+  --color-neutral-400:#b8b4ae; --color-neutral-500:#98948e; --color-neutral-600:#7d7987;
+  --color-neutral-700:#5a5762; --color-neutral-800:#403d46; --color-neutral-900:#2b2930;
+  --shadow-sm:0 0 0 1px #403d46;
+  --shadow-md:0 0 0 1px #5a5762,0 6px 18px rgba(0,0,0,.55);
+  --shadow-lg:0 0 0 1px #98948e,0 16px 40px rgba(0,0,0,.65);
+}
+html{background:#100f13;min-height:100%}
+body{margin:0;background:#100f13;min-height:100vh}
+.frame-cap{font:500 12px/1.3 Inter,system-ui,sans-serif;color:#9b96a6;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px 2px}
+.frame-sub{font:400 12px/1.4 Inter,system-ui,sans-serif;color:#7d7987;margin:0 0 14px 2px;max-width:400px}
+.scr{flex:1;min-height:0;background:#17161b;color:#e9e9ed;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column}
+.row-btn{display:flex;width:100%;text-align:left;background:transparent;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+.chip{font:500 12.5px/1 Inter,system-ui,sans-serif;padding:9px 12px;border-radius:8px;border:1px solid rgba(233,233,237,.16);background:transparent;color:#bab4bd;cursor:pointer;white-space:nowrap}
+.chip:hover{background:rgba(233,233,237,.06)}
+.chip[data-on="1"]{color:#ffc9a3;border-color:#f2761e;box-shadow:inset 0 0 0 1px #f2761e}
+.tapbar{display:flex;flex:none;gap:2px;padding:7px 8px 11px;background:#1e1c22;box-shadow:inset 0 1px 0 rgba(233,233,237,.09)}
+.tapbar > button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:48px;justify-content:center;background:transparent;border:0;color:#7d7987;font:500 10.5px/1 Inter,system-ui,sans-serif;cursor:pointer;border-radius:8px}
+.tapbar > button[data-on="1"]{color:#ffc9a3;background:rgba(242,118,30,.14)}
+.tapbar i{font-size:20px}
+a{color:#f2761e}a:hover{color:#ffb078}
+</style>
+</helmet>
+
+<div style="padding:34px 38px 56px;font-family:Inter,system-ui,sans-serif;background:#100f13;min-height:100vh">
+<div style="max-width:760px;margin:0 0 34px">
+<div style="font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f2761e;margin-bottom:12px">Membar · staff recall trainer · Flutter, Android-first</div>
+<h1 style="font:500 38px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 12px;color:#e9e9ed">Six live screens, one shared session</h1>
+<p style="font:400 14px/1.6 Inter,system-ui,sans-serif;color:#bab4bd;margin:0 0 6px;text-wrap:pretty">Every frame below is the same running app — pick a pool on Today and the quiz frame reloads, tap a drink in the Library and the detail frame follows, answer a question and Results updates. Grading is fuzzy (synonyms and ±10&nbsp;ml pass). Copy is warm because staff are studying on a break, not sitting an exam.</p>
+<p style="font:400 13px/1.6 Inter,system-ui,sans-serif;color:#7d7987;margin:0;text-wrap:pretty">Three variation dimensions are wired as tweaks: <strong style="color:#bab4bd;font-weight:500">quiz layout</strong> (stacked vs. spotlight), <strong style="color:#bab4bd;font-weight:500">results moment</strong> (scorecard, review-first, heatmap-first) and <strong style="color:#bab4bd;font-weight:500">capture speed</strong> (paste-a-spec vs. full form).</p>
+</div>
+
+<div data-screen-label="App icon" style="margin:0 0 48px;padding:0 0 40px;box-shadow:inset 0 -1px 0 #2b2930">
+<p class="frame-cap">00 · App icon</p>
+<p class="frame-sub">A hand of spec cards, fanned wide — orange wheel on the front card, a forest-green wedge and a cherry pair centred on the two back cards, sized up so the visible half of each still reads. Everything stays inside the 112px adaptive-icon safe circle. Note: the forest green and the cherry red are deliberately off-system — Nocturne is a mono-accent scheme, so these two hues are additions.</p>
+
+<div id="1a" style="display:flex;flex-direction:column;gap:14px;width:max-content">
+<span class="tag tag-accent" style="align-self:flex-start">1a · fanned spec cards</span>
+<div style="width:168px;height:168px;border-radius:38px;background:radial-gradient(120% 120% at 30% 12%,#26232b,#161519 70%);box-shadow:0 0 0 1px #403d46,0 14px 34px rgba(0,0,0,.6);position:relative;overflow:hidden"><div style="position:absolute;inset:0"><div style="position:absolute;left:50%;bottom:50px;margin-left:-22px;width:44px;height:64px;border-radius:9px;background:linear-gradient(168deg,#f4f1ed,#ddd7d0);box-shadow:0 0 0 3px #17161b,0 8px 18px rgba(0,0,0,.5);transform-origin:50% 118%;transform:rotate(28deg);z-index:1;overflow:hidden"><div style="margin:8px auto 0;display:flex;justify-content:center"><svg viewBox="0 0 32 32" width="34" height="34">
+<g fill="none" stroke="#f2761e" stroke-width="2.6" stroke-linecap="round">
+<path d="M17 6 C12 11 9.5 15 9.5 18" />
+<path d="M17 6 C21 11 23 15 23 18.5" />
+</g>
+<circle cx="9.5" cy="23.5" r="6" fill="#c93f49" />
+<circle cx="22.8" cy="24" r="6" fill="#a83039" />
+</svg></div><div style="display:flex;flex-direction:column;gap:3px;padding:7px 8px 0"><div style="height:2.5px;border-radius:2px;background:#c3bcb4"></div><div style="height:2.5px;border-radius:2px;background:#d5cfc8;width:74%"></div><div style="height:2.5px;border-radius:2px;background:#d5cfc8;width:50%"></div></div></div><div style="position:absolute;left:50%;bottom:50px;margin-left:-22px;width:44px;height:64px;border-radius:9px;background:linear-gradient(168deg,#f4f1ed,#ddd7d0);box-shadow:0 0 0 3px #17161b,0 8px 18px rgba(0,0,0,.5);transform-origin:50% 118%;transform:rotate(-28deg);z-index:2;overflow:hidden"><div style="margin:8px auto 0;display:flex;justify-content:center"><svg viewBox="0 0 32 26" width="34" height="27.6">
+<path d="M4 11.4 A12 12 0 0 0 28 11.4 Z" fill="#33684a" />
+<path d="M6.6 11.4 A9.4 9.4 0 0 0 25.4 11.4 Z" fill="#b9dcc4" />
+<g stroke="#e8f3ec" stroke-width="1.3" stroke-linecap="round"><line x1="16" y1="11.4" x2="24.0" y2="16.0" /><line x1="16" y1="11.4" x2="20.6" y2="19.4" /><line x1="16" y1="11.4" x2="16.0" y2="20.6" /><line x1="16" y1="11.4" x2="11.4" y2="19.4" /><line x1="16" y1="11.4" x2="8.0" y2="16.0" /></g>
+<rect x="4" y="9.6" width="24" height="2.6" rx="1.3" fill="#57a06d" />
+</svg></div><div style="display:flex;flex-direction:column;gap:3px;padding:7px 8px 0"><div style="height:2.5px;border-radius:2px;background:#c3bcb4"></div><div style="height:2.5px;border-radius:2px;background:#d5cfc8;width:74%"></div><div style="height:2.5px;border-radius:2px;background:#d5cfc8;width:50%"></div></div></div><div style="position:absolute;left:50%;bottom:50px;margin-left:-22px;width:44px;height:64px;border-radius:9px;background:linear-gradient(168deg,#f4f1ed,#ddd7d0);box-shadow:0 0 0 3px #17161b,0 8px 18px rgba(0,0,0,.5);transform-origin:50% 118%;transform:rotate(0deg);z-index:3;overflow:hidden"><div style="margin:8px auto 0;display:flex;justify-content:center"><div style="width:26px;height:26px;border-radius:50%;background:#f2761e;box-shadow:0 1px 2px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center"><div style="width:21px;height:21px;border-radius:50%;background:repeating-conic-gradient(from 12deg,#ffc9a3 0 45deg,#fff3e8 45deg 90deg)"></div></div></div><div style="display:flex;flex-direction:column;gap:3px;padding:7px 8px 0"><div style="height:2.5px;border-radius:2px;background:#c3bcb4"></div><div style="height:2.5px;border-radius:2px;background:#d5cfc8;width:74%"></div><div style="height:2.5px;border-radius:2px;background:#d5cfc8;width:50%"></div></div></div></div></div>
+<div style="display:flex;align-items:center;gap:14px">
+<div style="width:44px;height:44px;border-radius:11px;background:radial-gradient(120% 120% at 30% 12%,#26232b,#161519 70%);box-shadow:0 0 0 1px #403d46;position:relative;overflow:hidden"><div style="position:absolute;top:0;left:0;width:168px;height:168px;transform:scale(0.262);transform-origin:0 0"><div style="position:absolute;inset:0"><div style="position:absolute;left:50%;bottom:50px;margin-left:-22px;width:44px;height:64px;border-radius:9px;background:linear-gradient(168deg,#f4f1ed,#ddd7d0);box-shadow:0 0 0 3px #17161b,0 8px 18px rgba(0,0,0,.5);transform-origin:50% 118%;transform:rotate(28deg);z-index:1;overflow:hidden"><div style="margin:8px auto 0;display:flex;justify-content:center"><svg viewBox="0 0 32 32" width="34" height="34">
+<g fill="none" stroke="#f2761e" stroke-width="2.6" stroke-linecap="round">
+<path d="M17 6 C12 11 9.5 15 9.5 18" />
+<path d="M17 6 C21 11 23 15 23 18.5" />
+</g>
+<circle cx="9.5" cy="23.5" r="6" fill="#c93f49" />
+<circle cx="22.8" cy="24" r="6" fill="#a83039" />
+</svg></div><div style="display:flex;flex-direction:column;gap:3px;padding:7px 8px 0"><div style="height:2.5px;border-radius:2px;background:#c3bcb4"></div><div style="height:2.5px;border-radius:2px;background:#d5cfc8;width:74%"></div><div style="height:2.5px;border-radius:2px;background:#d5cfc8;width:50%"></div></div></div><div style="position:absolute;left:50%;bottom:50px;margin-left:-22px;width:44px;height:64px;border-radius:9px;background:linear-gradient(168deg,#f4f1ed,#ddd7d0);box-shadow:0 0 0 3px #17161b,0 8px 18px rgba(0,0,0,.5);transform-origin:50% 118%;transform:rotate(-28deg);z-index:2;overflow:hidden"><div style="margin:8px auto 0;display:flex;justify-content:center"><svg viewBox="0 0 32 26" width="34" height="27.6">
+<path d="M4 11.4 A12 12 0 0 0 28 11.4 Z" fill="#33684a" />
+<path d="M6.6 11.4 A9.4 9.4 0 0 0 25.4 11.4 Z" fill="#b9dcc4" />
+<g stroke="#e8f3ec" stroke-width="1.3" stroke-linecap="round"><line x1="16" y1="11.4" x2="24.0" y2="16.0" /><line x1="16" y1="11.4" x2="20.6" y2="19.4" /><line x1="16" y1="11.4" x2="16.0" y2="20.6" /><line x1="16" y1="11.4" x2="11.4" y2="19.4" /><line x1="16" y1="11.4" x2="8.0" y2="16.0" /></g>
+<rect x="4" y="9.6" width="24" height="2.6" rx="1.3" fill="#57a06d" />
+</svg></div><div style="display:flex;flex-direction:column;gap:3px;padding:7px 8px 0"><div style="height:2.5px;border-radius:2px;background:#c3bcb4"></div><div style="height:2.5px;border-radius:2px;background:#d5cfc8;width:74%"></div><div style="height:2.5px;border-radius:2px;background:#d5cfc8;width:50%"></div></div></div><div style="position:absolute;left:50%;bottom:50px;margin-left:-22px;width:44px;height:64px;border-radius:9px;background:linear-gradient(168deg,#f4f1ed,#ddd7d0);box-shadow:0 0 0 3px #17161b,0 8px 18px rgba(0,0,0,.5);transform-origin:50% 118%;transform:rotate(0deg);z-index:3;overflow:hidden"><div style="margin:8px auto 0;display:flex;justify-content:center"><div style="width:26px;height:26px;border-radius:50%;background:#f2761e;box-shadow:0 1px 2px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center"><div style="width:21px;height:21px;border-radius:50%;background:repeating-conic-gradient(from 12deg,#ffc9a3 0 45deg,#fff3e8 45deg 90deg)"></div></div></div><div style="display:flex;flex-direction:column;gap:3px;padding:7px 8px 0"><div style="height:2.5px;border-radius:2px;background:#c3bcb4"></div><div style="height:2.5px;border-radius:2px;background:#d5cfc8;width:74%"></div><div style="height:2.5px;border-radius:2px;background:#d5cfc8;width:50%"></div></div></div></div></div></div>
+<div style="width:60px;height:60px;border-radius:50%;background:radial-gradient(120% 120% at 30% 12%,#26232b,#161519 70%);box-shadow:0 0 0 1px #403d46;position:relative;overflow:hidden"><div style="position:absolute;top:0;left:0;width:168px;height:168px;transform:scale(0.357);transform-origin:0 0"><div style="position:absolute;inset:0"><div style="position:absolute;left:50%;bottom:50px;margin-left:-22px;width:44px;height:64px;border-radius:9px;background:linear-gradient(168deg,#f4f1ed,#ddd7d0);box-shadow:0 0 0 3px #17161b,0 8px 18px rgba(0,0,0,.5);transform-origin:50% 118%;transform:rotate(28deg);z-index:1;overflow:hidden"><div style="margin:8px auto 0;display:flex;justify-content:center"><svg viewBox="0 0 32 32" width="34" height="34">
+<g fill="none" stroke="#f2761e" stroke-width="2.6" stroke-linecap="round">
+<path d="M17 6 C12 11 9.5 15 9.5 18" />
+<path d="M17 6 C21 11 23 15 23 18.5" />
+</g>
+<circle cx="9.5" cy="23.5" r="6" fill="#c93f49" />
+<circle cx="22.8" cy="24" r="6" fill="#a83039" />
+</svg></div><div style="display:flex;flex-direction:column;gap:3px;padding:7px 8px 0"><div style="height:2.5px;border-radius:2px;background:#c3bcb4"></div><div style="height:2.5px;border-radius:2px;background:#d5cfc8;width:74%"></div><div style="height:2.5px;border-radius:2px;background:#d5cfc8;width:50%"></div></div></div><div style="position:absolute;left:50%;bottom:50px;margin-left:-22px;width:44px;height:64px;border-radius:9px;background:linear-gradient(168deg,#f4f1ed,#ddd7d0);box-shadow:0 0 0 3px #17161b,0 8px 18px rgba(0,0,0,.5);transform-origin:50% 118%;transform:rotate(-28deg);z-index:2;overflow:hidden"><div style="margin:8px auto 0;display:flex;justify-content:center"><svg viewBox="0 0 32 26" width="34" height="27.6">
+<path d="M4 11.4 A12 12 0 0 0 28 11.4 Z" fill="#33684a" />
+<path d="M6.6 11.4 A9.4 9.4 0 0 0 25.4 11.4 Z" fill="#b9dcc4" />
+<g stroke="#e8f3ec" stroke-width="1.3" stroke-linecap="round"><line x1="16" y1="11.4" x2="24.0" y2="16.0" /><line x1="16" y1="11.4" x2="20.6" y2="19.4" /><line x1="16" y1="11.4" x2="16.0" y2="20.6" /><line x1="16" y1="11.4" x2="11.4" y2="19.4" /><line x1="16" y1="11.4" x2="8.0" y2="16.0" /></g>
+<rect x="4" y="9.6" width="24" height="2.6" rx="1.3" fill="#57a06d" />
+</svg></div><div style="display:flex;flex-direction:column;gap:3px;padding:7px 8px 0"><div style="height:2.5px;border-radius:2px;background:#c3bcb4"></div><div style="height:2.5px;border-radius:2px;background:#d5cfc8;width:74%"></div><div style="height:2.5px;border-radius:2px;background:#d5cfc8;width:50%"></div></div></div><div style="position:absolute;left:50%;bottom:50px;margin-left:-22px;width:44px;height:64px;border-radius:9px;background:linear-gradient(168deg,#f4f1ed,#ddd7d0);box-shadow:0 0 0 3px #17161b,0 8px 18px rgba(0,0,0,.5);transform-origin:50% 118%;transform:rotate(0deg);z-index:3;overflow:hidden"><div style="margin:8px auto 0;display:flex;justify-content:center"><div style="width:26px;height:26px;border-radius:50%;background:#f2761e;box-shadow:0 1px 2px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center"><div style="width:21px;height:21px;border-radius:50%;background:repeating-conic-gradient(from 12deg,#ffc9a3 0 45deg,#fff3e8 45deg 90deg)"></div></div></div><div style="display:flex;flex-direction:column;gap:3px;padding:7px 8px 0"><div style="height:2.5px;border-radius:2px;background:#c3bcb4"></div><div style="height:2.5px;border-radius:2px;background:#d5cfc8;width:74%"></div><div style="height:2.5px;border-radius:2px;background:#d5cfc8;width:50%"></div></div></div></div></div></div>
+<span style="font:400 12px/1.4 Inter,system-ui,sans-serif;color:#7d7987;max-width:112px">launcher 44px · circle mask</span>
+</div>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+
+<div data-screen-label="Today">
+<p class="frame-cap">01 · Today</p>
+<p class="frame-sub">Assigned list up top, then how you want tonight's ten picked.</p>
+<x-import component-from-global-scope="AndroidDevice" from="./android-frame.jsx" dark="{{ true }}" hint-size="428px,908px">
+<div class="scr">
+<div style="flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;padding-bottom:20px">
+<div style="padding:18px 18px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+<div>
+<div style="font:500 10px/1 Inter,system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#f2761e;margin-bottom:8px">Ivy Room · summer menu</div>
+<div style="font:500 27px/1.15 Inter,system-ui,sans-serif;letter-spacing:-.02em">Evening, Mara</div>
+<div style="font:400 13.5px/1.5 Inter,system-ui,sans-serif;color:#9b96a6;margin-top:4px">{{ streakLine }}</div>
+</div>
+<div style="width:46px;height:46px;border-radius:50%;background:#2b2930;box-shadow:0 0 0 1px #403d46;display:flex;align-items:center;justify-content:center;font:500 15px Inter,system-ui,sans-serif;color:#bab4bd;flex:none">MK</div>
+</div>
+
+<div style="margin:20px 14px 0;padding:15px;border-radius:14px;background:linear-gradient(150deg,#232228,#1e1c22);box-shadow:0 0 0 1px #403d46">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+<span class="tag tag-accent">Assigned by Devon</span>
+<span style="font:400 11.5px Inter,system-ui,sans-serif;color:#7d7987">due Friday</span>
+</div>
+<div style="font:500 19px/1.25 Inter,system-ui,sans-serif;margin:11px 0 4px">Summer menu · 10 specs</div>
+<div style="font:400 13px/1.5 Inter,system-ui,sans-serif;color:#9b96a6">{{ assignedLine }}</div>
+<div style="height:5px;border-radius:3px;background:#2b2930;margin:13px 0 0;overflow:hidden">
+<div style="height:100%;border-radius:3px;background:#57a06d;width:{{ assignedPct }}%"></div>
+</div>
+</div>
+
+<div style="padding:24px 18px 0">
+<div style="font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7d7987;margin-bottom:11px">Pick from</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ pools }}" as="p" hint-placeholder-count="4">
+<button class="chip" data-on="{{ p.on }}" onClick="{{ p.pick }}">{{ p.label }}</button>
+</sc-for>
+</div>
+<div style="font:400 13px/1.55 Inter,system-ui,sans-serif;color:#9b96a6;margin-top:14px;min-height:40px;text-wrap:pretty">{{ poolBlurb }}</div>
+</div>
+
+<div style="padding:6px 18px 0;display:flex;flex-direction:column;gap:9px">
+<button class="btn btn-primary btn-block" style="min-height:50px;font-size:15px" onClick="{{ startSession }}"><i class="ph ph-play-circle" style="font-size:19px"></i>Start · {{ sessionLen }} questions</button>
+<button class="btn btn-secondary btn-block" style="min-height:46px" onClick="{{ goAdd }}"><i class="ph ph-plus" style="font-size:17px"></i>Add a spec</button>
+</div>
+
+<div style="padding:26px 18px 0">
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:11px">
+<span style="font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7d7987">Recent sessions</span>
+<a href="#" style="font:500 12px Inter,system-ui,sans-serif;text-decoration:none">All records</a>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{ recentSessions }}" as="r" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:12px;padding:9px 0">
+<div style="width:34px;height:34px;flex:none;border-radius:9px;background:#1e1c22;box-shadow:inset 0 0 0 1px #403d46;display:flex;align-items:center;justify-content:center;font:500 11.5px Inter,system-ui,sans-serif;color:{{ r.color }}">{{ r.score }}</div>
+<div style="flex:1;min-width:0">
+<div style="font:400 13.5px/1.3 Inter,system-ui,sans-serif;color:#e9e7e4">{{ r.pool }}</div>
+<div style="font:400 11.5px/1.3 Inter,system-ui,sans-serif;color:#7d7987">{{ r.when }}</div>
+</div>
+<span style="font:400 11.5px Inter,system-ui,sans-serif;color:#9b96a6;text-align:right;max-width:120px">{{ r.weak }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+</div>
+<div class="tapbar">
+<button data-on="1"><i class="ph ph-house"></i>Today</button>
+<button><i class="ph ph-list-dashes"></i>Library</button>
+<button><i class="ph ph-chart-bar"></i>Progress</button>
+</div>
+</div>
+</x-import>
+</div>
+
+<div data-screen-label="Library">
+<p class="frame-cap">02 · Library + filters</p>
+<p class="frame-sub">Accuracy rides on every row, so the weak ones surface without a separate report.</p>
+<x-import component-from-global-scope="AndroidDevice" from="./android-frame.jsx" dark="{{ true }}" hint-size="428px,908px">
+<div class="scr">
+<div style="padding:16px 18px 0">
+<div style="font:500 24px/1.15 Inter,system-ui,sans-serif;letter-spacing:-.02em;margin-bottom:12px">Library</div>
+<div style="position:relative">
+<i class="ph ph-magnifying-glass" style="position:absolute;left:11px;top:11px;font-size:17px;color:#7d7987"></i>
+<input class="input" placeholder="Name, ingredient, keyword" value="{{ query }}" onChange="{{ setQuery }}" style="min-height:44px;padding-left:36px" />
+</div>
+<div style="display:flex;gap:7px;margin-top:11px;overflow-x:auto;padding-bottom:4px">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+<button class="chip" data-on="{{ f.on }}" onClick="{{ f.pick }}">{{ f.label }}</button>
+</sc-for>
+</div>
+<div style="font:400 12px Inter,system-ui,sans-serif;color:#7d7987;margin:12px 0 2px">{{ resultCount }}</div>
+</div>
+
+<div style="flex:1;min-height:0;overflow:auto;padding:0 6px">
+<sc-for list="{{ listRows }}" as="d" hint-placeholder-count="7">
+<button class="row-btn" onClick="{{ d.open }}" style="align-items:center;gap:12px;padding:13px 12px;border-radius:10px;background:{{ d.rowBg }}">
+<div style="width:38px;height:38px;border-radius:9px;background:#232228;box-shadow:0 0 0 1px #403d46;display:flex;align-items:center;justify-content:center;flex:none"><i class="{{ d.icon }}" style="font-size:19px;color:#ffb078"></i></div>
+<div style="flex:1;min-width:0">
+<div style="font:500 15.5px/1.25 Inter,system-ui,sans-serif">{{ d.name }}</div>
+<div style="font:400 12.5px/1.4 Inter,system-ui,sans-serif;color:#7d7987;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ d.sub }}</div>
+</div>
+<div style="text-align:right;flex:none">
+<div style="font:500 13px Inter,system-ui,sans-serif;color:{{ d.accColor }}">{{ d.accLabel }}</div>
+<div style="width:44px;height:4px;border-radius:2px;background:#2b2930;margin-top:5px;overflow:hidden"><div style="height:100%;background:{{ d.accColor }};width:{{ d.accPct }}%"></div></div>
+</div>
+</button>
+</sc-for>
+</div>
+
+<div class="tapbar">
+<button><i class="ph ph-house"></i>Today</button>
+<button data-on="1"><i class="ph ph-list-dashes"></i>Library</button>
+<button><i class="ph ph-chart-bar"></i>Progress</button>
+</div>
+</div>
+</x-import>
+</div>
+
+<div data-screen-label="Detail">
+<p class="frame-cap">03 · Spec detail</p>
+<p class="frame-sub">Per-field recall under the spec — this is what feeds the heatmap.</p>
+<x-import component-from-global-scope="AndroidDevice" from="./android-frame.jsx" dark="{{ true }}" hint-size="428px,908px">
+<div class="scr">
+<div style="display:flex;align-items:center;gap:6px;padding:10px 8px 0">
+<button class="btn btn-icon" style="color:#bab4bd"><i class="ph ph-arrow-left" style="font-size:20px"></i></button>
+<div style="flex:1"></div>
+<button class="btn btn-icon" style="color:#bab4bd"><i class="ph ph-pencil-simple" style="font-size:18px"></i></button>
+<button class="btn btn-icon" style="color:#bab4bd"><i class="ph ph-dots-three-vertical" style="font-size:20px"></i></button>
+</div>
+<div style="padding:6px 20px 0">
+<div style="font:500 10px/1 Inter,system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#f2761e;margin-bottom:9px">{{ sel.family }}</div>
+<div style="font:500 30px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.025em">{{ sel.name }}</div>
+<div style="font:400 13px/1.5 Inter,system-ui,sans-serif;color:#7d7987;margin-top:6px">{{ sel.origin }}</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:14px">
+<span class="tag tag-neutral">{{ sel.glass }}</span>
+<span class="tag tag-neutral">{{ sel.method }}</span>
+<span class="tag tag-outline">{{ sel.abv }} ABV</span>
+</div>
+</div>
+
+<div style="margin:22px 14px 0;padding:16px 16px 6px;border-radius:14px;background:#232228;box-shadow:0 0 0 1px #403d46">
+<sc-for list="{{ sel.spec }}" as="s" hint-placeholder-count="3">
+<div style="display:flex;align-items:baseline;gap:12px;padding:8px 0">
+<span style="font:500 15.5px Inter,system-ui,sans-serif;width:62px;flex:none;color:#ffc9a3">{{ s.a }}</span>
+<span style="font:400 15px/1.35 Inter,system-ui,sans-serif;flex:1">{{ s.i }}</span>
+</div>
+</sc-for>
+<div style="height:1px;background:linear-gradient(to right,transparent,rgba(233,233,237,.14) 30px,rgba(233,233,237,.14) calc(100% - 30px),transparent);margin:10px 0"></div>
+<div style="display:flex;gap:10px;padding:0 0 12px">
+<i class="ph ph-leaf" style="font-size:17px;color:#7d7987;margin-top:2px"></i>
+<span style="font:400 14px/1.4 Inter,system-ui,sans-serif;color:#bab4bd">{{ sel.garnish }}</span>
+</div>
+</div>
+
+<div style="padding:22px 20px 0">
+<div style="font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7d7987;margin-bottom:12px">Your recall · {{ sel.seenLine }}</div>
+<sc-for list="{{ sel.fieldBars }}" as="f" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:12px;padding:6px 0">
+<span style="font:400 13px Inter,system-ui,sans-serif;color:#bab4bd;width:88px;flex:none">{{ f.label }}</span>
+<div style="flex:1;height:6px;border-radius:3px;background:#2b2930;overflow:hidden"><div style="height:100%;border-radius:3px;background:{{ f.color }};width:{{ f.pct }}%"></div></div>
+<span style="font:500 12px Inter,system-ui,sans-serif;color:{{ f.color }};width:34px;text-align:right;flex:none">{{ f.pct }}%</span>
+</div>
+</sc-for>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:16px">
+<sc-for list="{{ sel.keywords }}" as="k" hint-placeholder-count="4">
+<span class="tag tag-accent-2">{{ k }}</span>
+</sc-for>
+</div>
+</div>
+
+<div style="flex:1;min-height:20px"></div>
+<div style="padding:0 18px 16px">
+<button class="btn btn-primary btn-block" style="min-height:48px;font-size:15px" onClick="{{ practiceThis }}"><i class="ph ph-cards" style="font-size:18px"></i>Drill this one</button>
+</div>
+</div>
+</x-import>
+</div>
+
+<div data-screen-label="Quiz">
+<p class="frame-cap">04 · Quiz session</p>
+<p class="frame-sub">Four formats in rotation: match, name-the-spec, amounts, flashcard. Answer it — Results follows.</p>
+<x-import component-from-global-scope="AndroidDevice" from="./android-frame.jsx" dark="{{ true }}" hint-size="428px,908px">
+<div class="scr">
+<div style="display:flex;align-items:center;gap:12px;padding:14px 16px 0">
+<button class="btn btn-icon" style="color:#7d7987" onClick="{{ resetSession }}"><i class="ph ph-x" style="font-size:19px"></i></button>
+<div style="flex:1;height:5px;border-radius:3px;background:#2b2930;overflow:hidden"><div style="height:100%;border-radius:3px;background:#f2761e;width:{{ progressPct }}%"></div></div>
+<span style="font:500 12.5px Inter,system-ui,sans-serif;color:#9b96a6;flex:none">{{ qCounter }}</span>
+</div>
+
+<sc-if value="{{ inSession }}" hint-placeholder-val="{{ true }}">
+<div style="padding:26px 20px 0;flex:1;display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+<span class="tag tag-accent">{{ q.kicker }}</span>
+<span style="font:400 11.5px Inter,system-ui,sans-serif;color:#7d7987">{{ q.hint }}</span>
+</div>
+<div style="font:500 {{ q.promptSize }}/1.2 Inter,system-ui,sans-serif;letter-spacing:-.02em;margin-bottom:6px;text-wrap:pretty">{{ q.prompt }}</div>
+
+<sc-if value="{{ q.showSpecCard }}" hint-placeholder-val="{{ true }}">
+<div style="margin:16px 0 4px;padding:15px 16px;border-radius:14px;background:{{ q.cardBg }};box-shadow:0 0 0 1px #403d46">
+<sc-for list="{{ q.specLines }}" as="s" hint-placeholder-count="3">
+<div style="display:flex;align-items:baseline;gap:12px;padding:5px 0">
+<span style="font:500 15px Inter,system-ui,sans-serif;width:56px;flex:none;color:#ffc9a3">{{ s.a }}</span>
+<span style="font:400 15px/1.35 Inter,system-ui,sans-serif">{{ s.i }}</span>
+</div>
+</sc-for>
+<div style="font:400 12.5px/1.4 Inter,system-ui,sans-serif;color:#7d7987;margin-top:8px">{{ q.specFoot }}</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ q.isChoice }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:9px;margin-top:18px">
+<sc-for list="{{ q.choices }}" as="c" hint-placeholder-count="4">
+<button class="row-btn" onClick="{{ c.pick }}" style="align-items:center;gap:12px;min-height:56px;padding:12px 15px;border-radius:12px;background:{{ c.bg }};box-shadow:inset 0 0 0 1px {{ c.border }}">
+<span style="flex:1;font:500 15.5px/1.3 Inter,system-ui,sans-serif;color:{{ c.fg }}">{{ c.label }}</span>
+<i class="{{ c.mark }}" style="font-size:19px;color:{{ c.fg }}"></i>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ q.isType }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top:20px">
+<input class="input" placeholder="Type the drink name" value="{{ typed }}" onChange="{{ setTyped }}" style="min-height:52px;font-size:17px" />
+<div style="font:400 12px/1.4 Inter,system-ui,sans-serif;color:#7d7987;margin-top:8px">Close spelling counts — we match on sound, not letters.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ q.isAmounts }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top:18px">
+<sc-for list="{{ q.amountRows }}" as="row" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:12px;padding:7px 0">
+<span style="flex:1;font:400 15px/1.3 Inter,system-ui,sans-serif">{{ row.i }}</span>
+<input class="input" placeholder="—" value="{{ row.value }}" onChange="{{ row.onChange }}" style="width:84px;min-height:46px;text-align:center;font-size:16px" />
+<span style="font:400 13px Inter,system-ui,sans-serif;color:#7d7987;width:18px;flex:none">ml</span>
+<i class="{{ row.mark }}" style="font-size:18px;color:{{ row.markColor }};width:20px;flex:none"></i>
+</div>
+</sc-for>
+<div style="font:400 12px/1.4 Inter,system-ui,sans-serif;color:#7d7987;margin-top:8px">Within 10 ml passes.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ q.isFlash }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top:18px;flex:1;display:flex;flex-direction:column">
+<sc-if value="{{ q.revealed }}" hint-placeholder-val="{{ true }}">
+<div style="padding:16px;border-radius:14px;background:#232228;box-shadow:0 0 0 1px #403d46">
+<sc-for list="{{ q.answerLines }}" as="s" hint-placeholder-count="3">
+<div style="display:flex;align-items:baseline;gap:12px;padding:5px 0">
+<span style="font:500 15px Inter,system-ui,sans-serif;width:56px;flex:none;color:#ffc9a3">{{ s.a }}</span>
+<span style="font:400 15px/1.35 Inter,system-ui,sans-serif">{{ s.i }}</span>
+</div>
+</sc-for>
+<div style="font:400 13px/1.45 Inter,system-ui,sans-serif;color:#9b96a6;margin-top:10px">{{ q.answerFoot }}</div>
+</div>
+</sc-if>
+<sc-if value="{{ q.notRevealed }}" hint-placeholder-val="{{ true }}">
+<button class="row-btn" onClick="{{ reveal }}" style="flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:190px;border-radius:14px;background:#1e1c22;box-shadow:inset 0 0 0 1px #403d46">
+<i class="ph ph-eye" style="font-size:26px;color:#7d7987"></i>
+<span style="font:400 13.5px Inter,system-ui,sans-serif;color:#9b96a6">Say it out loud, then tap to check</span>
+</button>
+</sc-if>
+</div>
+</sc-if>
+
+<div style="flex:1;min-height:16px"></div>
+
+<sc-if value="{{ feedbackOn }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;gap:11px;padding:14px 15px;border-radius:12px;background:{{ fb.bg }};box-shadow:inset 0 0 0 1px {{ fb.border }};margin-bottom:12px">
+<i class="{{ fb.icon }}" style="font-size:20px;color:{{ fb.fg }};margin-top:1px"></i>
+<div>
+<div style="font:500 14.5px/1.3 Inter,system-ui,sans-serif;color:{{ fb.fg }}">{{ fb.title }}</div>
+<div style="font:400 13px/1.45 Inter,system-ui,sans-serif;color:#bab4bd;margin-top:3px;text-wrap:pretty">{{ fb.body }}</div>
+</div>
+</div>
+</sc-if>
+
+<div style="display:flex;gap:9px;padding:0 0 18px">
+<sc-if value="{{ showGrade }}" hint-placeholder-val="{{ true }}">
+<button class="btn btn-secondary" style="flex:1;min-height:50px" onClick="{{ gradeMiss }}">Missed it</button>
+<button class="btn btn-primary" style="flex:1;min-height:50px" onClick="{{ gradeGot }}">Had it</button>
+</sc-if>
+<sc-if value="{{ showSubmit }}" hint-placeholder-val="{{ true }}">
+<button class="btn btn-primary btn-block" style="min-height:50px;font-size:15px;margin:0" onClick="{{ submit }}">Check</button>
+</sc-if>
+<sc-if value="{{ showNext }}" hint-placeholder-val="{{ true }}">
+<button class="btn btn-primary btn-block" style="min-height:50px;font-size:15px;margin:0" onClick="{{ next }}">{{ nextLabel }}</button>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ sessionOver }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px">
+<i class="ph ph-confetti" style="font-size:34px;color:#f2761e"></i>
+<div style="font:500 22px/1.2 Inter,system-ui,sans-serif;text-align:center">That's the set — nicely done</div>
+<div style="font:400 13.5px/1.5 Inter,system-ui,sans-serif;color:#9b96a6;text-align:center;max-width:250px">Your results are in frame 06. Start another pool from Today whenever you like.</div>
+<button class="btn btn-secondary" style="min-height:46px;margin-top:6px" onClick="{{ resetSession }}">Run it again</button>
+</div>
+</sc-if>
+</div>
+</x-import>
+</div>
+
+<div data-screen-label="Add spec">
+<p class="frame-cap">05 · Capture a spec</p>
+<p class="frame-sub">Paste mode parses one line into rows as you type; the tweak swaps it for the full form.</p>
+<x-import component-from-global-scope="AndroidDevice" from="./android-frame.jsx" dark="{{ true }}" keyboard="{{ true }}" hint-size="428px,908px">
+<div class="scr">
+<div style="display:flex;align-items:center;gap:10px;padding:12px 14px 0">
+<button class="btn btn-ghost" style="color:#9b96a6">Cancel</button>
+<div style="flex:1;text-align:center;font:500 15px Inter,system-ui,sans-serif">New spec</div>
+<button class="btn btn-ghost" style="font-weight:500">Save</button>
+</div>
+
+<div style="padding:14px 18px 0">
+<input class="input" placeholder="Drink name" value="{{ newName }}" onChange="{{ setNewName }}" style="min-height:50px;font-size:19px;font-weight:500;background:transparent;border-color:transparent;padding-left:0" />
+
+<sc-if value="{{ isSpeedCapture }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top:10px">
+<div style="font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7d7987;margin-bottom:9px">Type it like you'd say it</div>
+<input class="input" value="{{ pasteLine }}" onChange="{{ setPaste }}" placeholder="gin 45, campari 30, rosso 30" style="min-height:50px;font-size:15px" />
+<div style="font:400 12px/1.4 Inter,system-ui,sans-serif;color:#7d7987;margin-top:7px">Commas split lines, numbers become ml. Fix anything below.</div>
+<div style="margin-top:14px;padding:6px 14px 10px;border-radius:14px;background:#232228;box-shadow:0 0 0 1px #403d46">
+<sc-for list="{{ parsedRows }}" as="r" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:12px;padding:9px 0">
+<span style="font:500 15px Inter,system-ui,sans-serif;width:56px;flex:none;color:#ffc9a3">{{ r.a }}</span>
+<span style="font:400 15px/1.3 Inter,system-ui,sans-serif;flex:1">{{ r.i }}</span>
+<i class="ph ph-x" style="font-size:15px;color:#5a5762"></i>
+</div>
+</sc-for>
+<sc-if value="{{ noParsedRows }}" hint-placeholder-val="{{ false }}">
+<div style="font:400 13.5px/1.4 Inter,system-ui,sans-serif;color:#7d7987;padding:10px 0">Rows appear here as you type.</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isFormCapture }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:8px;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ formRows }}" as="r" hint-placeholder-count="3">
+<div style="display:flex;gap:9px">
+<input class="input" placeholder="Amount" value="{{ r.a }}" onChange="{{ r.onAmount }}" style="width:96px;min-height:46px;text-align:center" />
+<input class="input" placeholder="Ingredient" value="{{ r.i }}" onChange="{{ r.onIngredient }}" style="flex:1;min-height:46px" />
+</div>
+</sc-for>
+<button class="btn btn-ghost" style="align-self:flex-start" onClick="{{ addFormRow }}"><i class="ph ph-plus" style="font-size:15px"></i>Another ingredient</button>
+</div>
+</sc-if>
+
+<div style="margin-top:20px">
+<div style="font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7d7987;margin-bottom:9px">Method</div>
+<div style="display:flex;gap:7px">
+<sc-for list="{{ methodOpts }}" as="m" hint-placeholder-count="3">
+<button class="chip" data-on="{{ m.on }}" onClick="{{ m.pick }}">{{ m.label }}</button>
+</sc-for>
+</div>
+<div style="font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7d7987;margin:16px 0 9px">Glass</div>
+<div style="display:flex;gap:7px;flex-wrap:wrap">
+<sc-for list="{{ glassOpts }}" as="g" hint-placeholder-count="4">
+<button class="chip" data-on="{{ g.on }}" onClick="{{ g.pick }}">{{ g.label }}</button>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="flex:1;min-height:14px"></div>
+</div>
+</x-import>
+</div>
+
+<div data-screen-label="Results">
+<p class="frame-cap">06 · Session results</p>
+<p class="frame-sub">Score, then the field heatmap — cells are drink × field, darker means shakier.</p>
+<x-import component-from-global-scope="AndroidDevice" from="./android-frame.jsx" dark="{{ true }}" hint-size="428px,908px">
+<div class="scr">
+<div style="display:flex;align-items:center;gap:10px;padding:12px 14px 0">
+<button class="btn btn-icon" style="color:#7d7987"><i class="ph ph-x" style="font-size:19px"></i></button>
+<div style="flex:1;text-align:center;font:500 14px Inter,system-ui,sans-serif;color:#9b96a6">{{ resultsWhen }}</div>
+<button class="btn btn-icon" style="color:#7d7987"><i class="ph ph-share-network" style="font-size:18px"></i></button>
+</div>
+
+<sc-if value="{{ showScoreHero }}" hint-placeholder-val="{{ true }}">
+<div style="padding:16px 20px 0;display:flex;align-items:center;gap:18px">
+<div style="width:104px;height:104px;flex:none;border-radius:50%;background:{{ ringBg }};display:flex;align-items:center;justify-content:center">
+<div style="width:82px;height:82px;border-radius:50%;background:#17161b;display:flex;flex-direction:column;align-items:center;justify-content:center">
+<span style="font:500 27px/1 Inter,system-ui,sans-serif;color:#e9e9ed">{{ scorePct }}%</span>
+<span style="font:400 10.5px/1 Inter,system-ui,sans-serif;color:#7d7987;margin-top:4px">{{ scoreFrac }}</span>
+</div>
+</div>
+<div>
+<div style="font:500 21px/1.15 Inter,system-ui,sans-serif;letter-spacing:-.02em;text-wrap:pretty">{{ praise }}</div>
+<div style="font:400 13px/1.5 Inter,system-ui,sans-serif;color:#9b96a6;margin-top:6px;text-wrap:pretty">{{ praiseSub }}</div>
+</div>
+</div>
+</sc-if>
+
+<div style="padding:22px 20px 0">
+<div style="font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7d7987;margin-bottom:12px">Where it wobbled</div>
+<div style="display:flex;gap:4px;margin-bottom:6px">
+<div style="width:88px;flex:none"></div>
+<sc-for list="{{ heatCols }}" as="c" hint-placeholder-count="5">
+<div style="flex:1;font:400 9.5px/1.1 Inter,system-ui,sans-serif;color:#7d7987;text-align:center">{{ c }}</div>
+</sc-for>
+</div>
+<sc-for list="{{ heatRows }}" as="r" hint-placeholder-count="6">
+<div style="display:flex;gap:4px;margin-bottom:4px;align-items:center">
+<div style="width:88px;flex:none;font:400 12px/1.2 Inter,system-ui,sans-serif;color:#bab4bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</div>
+<sc-for list="{{ r.cells }}" as="cell" hint-placeholder-count="5">
+<div style="flex:1;height:26px;border-radius:5px;background:{{ cell.bg }};box-shadow:{{ cell.ring }};display:flex;align-items:center;justify-content:center;font:500 10px Inter,system-ui,sans-serif;color:{{ cell.fg }}">{{ cell.label }}</div>
+</sc-for>
+</div>
+</sc-for>
+<div style="display:flex;align-items:center;gap:8px;margin-top:11px">
+<span style="font:400 10.5px Inter,system-ui,sans-serif;color:#5a5762">shaky</span>
+<div style="flex:1;height:5px;border-radius:3px;background:linear-gradient(to right,#5e2d0d,#8f4310,#c25a15,#33684a,#57a06d)"></div>
+<span style="font:400 10.5px Inter,system-ui,sans-serif;color:#5a5762">solid</span>
+</div>
+</div>
+
+<div style="padding:24px 20px 0">
+<div style="font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7d7987;margin-bottom:11px">Question by question</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ reviewRows }}" as="r" hint-placeholder-count="6">
+<div style="display:flex;gap:12px;padding:12px 14px;border-radius:11px;background:#1e1c22;box-shadow:inset 0 0 0 1px {{ r.ring }}">
+<i class="{{ r.icon }}" style="font-size:17px;color:{{ r.fg }};margin-top:2px"></i>
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:baseline;gap:8px">
+<span style="font:500 14.5px/1.25 Inter,system-ui,sans-serif">{{ r.name }}</span>
+<span style="font:400 10.5px Inter,system-ui,sans-serif;color:#7d7987;letter-spacing:.05em;text-transform:uppercase">{{ r.type }}</span>
+</div>
+<div style="font:400 12.5px/1.45 Inter,system-ui,sans-serif;color:#9b96a6;margin-top:4px;text-wrap:pretty">{{ r.detail }}</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="flex:1;min-height:22px"></div>
+<div style="padding:0 18px 18px;display:flex;flex-direction:column;gap:9px">
+<button class="btn btn-primary btn-block" style="min-height:48px;font-size:15px" onClick="{{ drillMisses }}"><i class="ph ph-target" style="font-size:18px"></i>Drill the {{ missCount }} I missed</button>
+<button class="btn btn-secondary btn-block" style="min-height:44px" onClick="{{ resetSession }}">Back to Today</button>
+</div>
+</div>
+</x-import>
+</div>
+
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;quizLayout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;stacked&quot;,&quot;spotlight&quot;],&quot;default&quot;:&quot;stacked&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Variations&quot;},&quot;resultsStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;scorecard&quot;,&quot;review-first&quot;,&quot;heatmap&quot;],&quot;default&quot;:&quot;scorecard&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Variations&quot;},&quot;captureMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;speed-paste&quot;,&quot;full-form&quot;],&quot;default&quot;:&quot;speed-paste&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Variations&quot;}}">
+const DRINKS = [
+  { id:'negroni', name:'Negroni', family:'Stirred · aperitivo', glass:'Rocks', method:'Stir', garnish:'Orange peel, expressed', abv:'High', origin:'Florence, c. 1919', icon:'ph ph-orange-slice',
+    keywords:['gin','campari','vermouth','equal parts'], seen:14, days:2,
+    spec:[{i:'Gin',a:'30 ml'},{i:'Campari',a:'30 ml'},{i:'Sweet vermouth',a:'30 ml'}],
+    fields:{ Ingredients:0.95, Amounts:0.88, Glass:1, Method:0.92, Garnish:0.74 } },
+  { id:'daiquiri', name:'Daiquiri', family:'Shaken · sour', glass:'Coupe', method:'Shake', garnish:'None', abv:'Medium', origin:'Santiago de Cuba, 1898', icon:'ph ph-brandy',
+    keywords:['rum','lime','sour','no garnish'], seen:11, days:5,
+    spec:[{i:'White rum',a:'60 ml'},{i:'Lime juice',a:'25 ml'},{i:'Simple syrup',a:'15 ml'}],
+    fields:{ Ingredients:0.9, Amounts:0.62, Glass:0.85, Method:0.95, Garnish:0.6 } },
+  { id:'margarita', name:'Margarita', family:'Shaken · sour', glass:'Coupe', method:'Shake', garnish:'Half salt rim, lime', abv:'Medium', origin:'Mexico, 1930s', icon:'ph ph-orange-slice',
+    keywords:['tequila','lime','triple sec','salt'], seen:9, days:1,
+    spec:[{i:'Blanco tequila',a:'50 ml'},{i:'Lime juice',a:'25 ml'},{i:'Triple sec',a:'20 ml'}],
+    fields:{ Ingredients:0.86, Amounts:0.55, Glass:0.7, Method:0.9, Garnish:0.8 } },
+  { id:'manhattan', name:'Manhattan', family:'Stirred · classic', glass:'Coupe', method:'Stir', garnish:'Brandied cherry', abv:'High', origin:'New York, 1880s', icon:'ph ph-martini',
+    keywords:['rye','vermouth','bitters'], seen:7, days:12,
+    spec:[{i:'Rye whiskey',a:'60 ml'},{i:'Sweet vermouth',a:'30 ml'},{i:'Angostura bitters',a:'2 dash'}],
+    fields:{ Ingredients:0.8, Amounts:0.5, Glass:0.55, Method:0.88, Garnish:0.85 } },
+  { id:'oldfashioned', name:'Old Fashioned', family:'Built · classic', glass:'Rocks', method:'Stir', garnish:'Orange peel', abv:'High', origin:'Louisville, 1880s', icon:'ph ph-cube',
+    keywords:['bourbon','sugar','bitters','built'], seen:16, days:3,
+    spec:[{i:'Bourbon',a:'60 ml'},{i:'Sugar syrup',a:'7 ml'},{i:'Angostura bitters',a:'2 dash'}],
+    fields:{ Ingredients:0.94, Amounts:0.7, Glass:0.98, Method:0.75, Garnish:0.9 } },
+  { id:'paperplane', name:'Paper Plane', family:'Shaken · modern', glass:'Coupe', method:'Shake', garnish:'None', abv:'Medium', origin:'Milwaukee, 2008', icon:'ph ph-paper-plane-tilt',
+    keywords:['bourbon','amaro','aperol','lemon','equal parts'], seen:4, days:21,
+    spec:[{i:'Bourbon',a:'22 ml'},{i:'Amaro Nonino',a:'22 ml'},{i:'Aperol',a:'22 ml'},{i:'Lemon juice',a:'22 ml'}],
+    fields:{ Ingredients:0.45, Amounts:0.4, Glass:0.6, Method:0.7, Garnish:0.5 } },
+  { id:'espresso', name:'Espresso Martini', family:'Shaken · modern', glass:'Coupe', method:'Shake', garnish:'Three coffee beans', abv:'Medium', origin:'London, 1980s', icon:'ph ph-coffee',
+    keywords:['vodka','coffee','coffee liqueur'], seen:12, days:1,
+    spec:[{i:'Vodka',a:'50 ml'},{i:'Espresso',a:'25 ml'},{i:'Coffee liqueur',a:'15 ml'},{i:'Simple syrup',a:'5 ml'}],
+    fields:{ Ingredients:0.9, Amounts:0.65, Glass:0.8, Method:0.95, Garnish:0.95 } },
+  { id:'boulevardier', name:'Boulevardier', family:'Stirred · aperitivo', glass:'Rocks', method:'Stir', garnish:'Orange peel', abv:'High', origin:'Paris, 1927', icon:'ph ph-orange-slice',
+    keywords:['bourbon','campari','vermouth'], seen:5, days:18,
+    spec:[{i:'Bourbon',a:'45 ml'},{i:'Campari',a:'30 ml'},{i:'Sweet vermouth',a:'30 ml'}],
+    fields:{ Ingredients:0.6, Amounts:0.35, Glass:0.65, Method:0.85, Garnish:0.7 } },
+  { id:'aviation', name:'Aviation', family:'Shaken · sour', glass:'Coupe', method:'Shake', garnish:'Brandied cherry', abv:'Medium', origin:'New York, 1916', icon:'ph ph-airplane-tilt',
+    keywords:['gin','maraschino','violette','lemon'], seen:3, days:26,
+    spec:[{i:'Gin',a:'45 ml'},{i:'Maraschino',a:'15 ml'},{i:'Lemon juice',a:'15 ml'},{i:'Crème de violette',a:'7 ml'}],
+    fields:{ Ingredients:0.4, Amounts:0.3, Glass:0.7, Method:0.9, Garnish:0.45 } },
+  { id:'whiskeysour', name:'Whiskey Sour', family:'Shaken · sour', glass:'Rocks', method:'Shake', garnish:'Lemon, cherry', abv:'Medium', origin:'19th c. US', icon:'ph ph-drop',
+    keywords:['bourbon','lemon','sour','egg white'], seen:8, days:7,
+    spec:[{i:'Bourbon',a:'50 ml'},{i:'Lemon juice',a:'25 ml'},{i:'Simple syrup',a:'15 ml'},{i:'Egg white',a:'15 ml'}],
+    fields:{ Ingredients:0.75, Amounts:0.6, Glass:0.5, Method:0.8, Garnish:0.65 } }
+];
+
+const FIELD_KEYS = ['Ingredients','Amounts','Glass','Method','Garnish'];
+const SYN = {
+  'sweet vermouth':['rosso','red vermouth','vermouth rosso','carpano'],
+  'triple sec':['cointreau','orange liqueur'],
+  'simple syrup':['sugar syrup','gomme','syrup'],
+  'maraschino':['luxardo','maraschino liqueur'],
+  'espresso martini':['espresso'],
+  'old fashioned':['old-fashioned','oldfashioned']
+};
+
+function norm(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); }
+function lev(a,b){
+  const m=a.length,n=b.length; if(!m) return n; if(!n) return m;
+  let prev=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){ const cur=[i];
+    for(let j=1;j<=n;j++) cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    prev=cur; }
+  return prev[n];
+}
+function nameMatch(given,target){
+  const g=norm(given), t=norm(target); if(!g) return false;
+  if(g===t) return true;
+  if((SYN[t]||[]).some(s=>norm(s)===g)) return true;
+  if(t.includes(g) && g.length>=Math.max(4,t.length-6)) return true;
+  return lev(g,t)<=Math.max(2,Math.round(t.length*0.18));
+}
+function accOf(d){ const v=FIELD_KEYS.map(k=>d.fields[k]); return v.reduce((a,b)=>a+b,0)/v.length; }
+function tone(v){
+  if(v>=0.85) return '#7fb894';
+  if(v>=0.7) return '#57a06d';
+  if(v>=0.55) return '#f2761e';
+  return '#c25a15';
+}
+function cellBg(v){
+  if(v>=0.85) return '#57a06d';
+  if(v>=0.7) return '#33684a';
+  if(v>=0.55) return '#8f4310';
+  if(v>=0.4) return '#5e2d0d';
+  return '#3a1f0e';
+}
+
+const POOLS = [
+  { id:'assigned', label:'Assigned list', blurb:'Devon\u2019s summer-menu ten, in menu order. Everyone on the floor gets the same set this week.' },
+  { id:'random', label:'Random', blurb:'A straight shuffle of your whole library \u2014 good for keeping the easy ones honest.' },
+  { id:'weak', label:'My weak spots', blurb:'Worst recall first. Right now that\u2019s Aviation, Boulevardier and Paper Plane \u2014 amounts are the common thread.' },
+  { id:'ingredient', label:'By ingredient', blurb:'Everything with whiskey in it: rye and bourbon specs back to back, so the amounts stop blurring together.' },
+  { id:'stale', label:'Not seen lately', blurb:'Untouched longest first. Aviation hasn\u2019t come up in 26 days.' }
+];
+const FILTERS = [
+  { id:'all', label:'All' }, { id:'weak', label:'Needs work' },
+  { id:'rocks', label:'Rocks' }, { id:'coupe', label:'Coupe' },
+  { id:'shake', label:'Shaken' }, { id:'stir', label:'Stirred' }
+];
+const TYPES = ['match','reverse','amounts','flash'];
+const TYPE_LABEL = { match:'Match the build', reverse:'Name the spec', amounts:'Amounts only', flash:'Flashcard' };
+
+class Component extends DCLogic {
+  state = {
+    pool:'assigned', query:'', filter:'all', selId:'manhattan',
+    session:null, idx:0, answers:{}, typed:'', amounts:{}, revealed:false, checked:false,
+    newName:'', pasteLine:'gin 45, campari 30, rosso 30', method:'Stir', glass:'Rocks',
+    formRows:[{a:'45 ml',i:'Bourbon'},{a:'30 ml',i:'Campari'},{a:'',i:''}]
+  };
+
+  componentDidMount(){ const s=this.build('assigned'); this.setState({ session:s, idx:8, answers:this.seedAnswers(s) }); }
+
+  build(pool){
+    let list = DRINKS.slice();
+    if(pool==='weak') list.sort((a,b)=>accOf(a)-accOf(b));
+    else if(pool==='stale') list.sort((a,b)=>b.days-a.days);
+    else if(pool==='ingredient') list = list.filter(d=>d.keywords.some(k=>k==='rye'||k==='bourbon'));
+    else if(pool==='random') list = [list[4],list[1],list[7],list[9],list[2],list[6],list[0],list[8],list[3],list[5]];
+    const qs=[];
+    for(let n=0;n<12;n++){ const d=list[n%list.length]; qs.push({ type:TYPES[n%4], id:d.id }); }
+    return { pool, qs };
+  }
+  seedAnswers(session){
+    const outcomes=[true,true,false,true,true,false,true,false];
+    const o={};
+    outcomes.forEach((ok,i)=>{
+      const item = session.qs[i];
+      let note='';
+      if(!ok && item){
+        const d=this.drink(item.id);
+        if(item.type==='amounts'){
+          const line = d.spec.find(s=>/\d/.test(s.a)) || d.spec[0];
+          const target = parseFloat(line.a) || 30;
+          const off = target>30 ? target-15 : target+15;
+          note = 'poured '+off+' ml where the '+line.i.toLowerCase()+' is '+line.a;
+        } else if(item.type==='match' || item.type==='reverse'){
+          const other = this.distractors(d,1)[0];
+          note = 'said '+(other?other.name:'something else')+', it\u2019s the '+d.name;
+        } else {
+          note = 'blanked on the '+(d.garnish==='None'?'method':'garnish')+' — self-graded a miss';
+        }
+      }
+      o[i]={ ok, note };
+    });
+    return o;
+  }
+  drink(id){ return DRINKS.find(d=>d.id===id) || DRINKS[0]; }
+  curQ(){ const s=this.state.session; if(!s) return null; return s.qs[this.state.idx] || null; }
+
+  distractors(d,n){
+    const pool = DRINKS.filter(x=>x.id!==d.id);
+    const near = pool.filter(x=>x.family===d.family || x.keywords.some(k=>d.keywords.includes(k)));
+    const out=[]; [...near,...pool].forEach(x=>{ if(out.length<n && !out.includes(x)) out.push(x); });
+    return out;
+  }
+  choicesFor(d,q){
+    const all=[d,...this.distractors(d,3)];
+    const order=[2,0,3,1];
+    return order.map(i=>all[i]).filter(Boolean);
+  }
+
+  answer(ok,note){
+    const a={...this.state.answers}; a[this.state.idx]={ ok, note:note||'' };
+    this.setState({ answers:a, checked:true });
+  }
+  submitAnswer = () => {
+    const q=this.curQ(); if(!q) return; const d=this.drink(q.id);
+    if(q.type==='reverse'){
+      const ok=nameMatch(this.state.typed,d.name);
+      this.answer(ok, ok?'':'you said \u201c'+(this.state.typed||'\u2014')+'\u201d, it\u2019s '+d.name);
+    } else if(q.type==='amounts'){
+      let bad=[];
+      d.spec.forEach((s,i)=>{
+        const target=parseFloat(s.a); const given=parseFloat(this.state.amounts[i]);
+        if(isNaN(target)) return;
+        if(isNaN(given) || Math.abs(given-target)>10) bad.push(s.i+' '+s.a);
+      });
+      this.answer(bad.length===0, bad.length?('missed '+bad.join(', ')):'');
+    }
+  };
+  pickChoice = (drinkId) => {
+    if(this.state.checked) return;
+    const q=this.curQ(); const d=this.drink(q.id);
+    const ok = drinkId===d.id;
+    this.answer(ok, ok?'':'picked '+this.drink(drinkId).name);
+  };
+  next = () => {
+    const s=this.state.session;
+    this.setState({ idx:Math.min(this.state.idx+1, s?s.qs.length:0), typed:'', amounts:{}, revealed:false, checked:false });
+  };
+  startSession = (pool) => {
+    const p = pool || this.state.pool;
+    this.setState({ session:this.build(p), idx:0, answers:{}, typed:'', amounts:{}, revealed:false, checked:false });
+  };
+
+  renderVals(){
+    const S=this.state;
+    const layout = this.props.quizLayout || 'stacked';
+    const resultsStyle = this.props.resultsStyle || 'scorecard';
+    const capture = this.props.captureMode || 'speed-paste';
+    const sel = this.drink(S.selId);
+    const session = S.session || { qs:[] };
+    const total = session.qs.length || 12;
+    const done = Object.keys(S.answers).length;
+    const inSession = S.idx < total;
+    const q = this.curQ();
+    const cur = q ? this.drink(q.id) : sel;
+    const cur_answer = S.answers[S.idx];
+    const answered = S.checked && cur_answer;
+
+    // ── quiz question view model
+    const qv = { kicker:'', hint:'', prompt:'', promptSize:'23px', showSpecCard:false, specLines:[], specFoot:'',
+      isChoice:false, isType:false, isAmounts:false, isFlash:false, choices:[], amountRows:[],
+      revealed:false, notRevealed:false, answerLines:[], answerFoot:'', cardBg: layout==='spotlight' ? '#1c1a20' : '#232228' };
+    if(q){
+      qv.kicker = TYPE_LABEL[q.type];
+      if(q.type==='match'){
+        qv.hint = 'one tap';
+        qv.prompt = layout==='spotlight' ? 'Whose build is this?' : 'Which drink is built from these?';
+        qv.promptSize = layout==='spotlight' ? '27px' : '23px';
+        qv.showSpecCard = true;
+        qv.specLines = cur.spec.map(s=>({ a:'', i:s.i }));
+        qv.specFoot = cur.method+' · '+cur.glass;
+        qv.isChoice = true;
+      } else if(q.type==='reverse'){
+        qv.hint = 'type it';
+        qv.prompt = 'Name this spec';
+        qv.promptSize = layout==='spotlight' ? '27px' : '23px';
+        qv.showSpecCard = true;
+        qv.specLines = cur.spec.map(s=>({ a:s.a, i:s.i }));
+        qv.specFoot = cur.garnish==='None' ? 'No garnish' : cur.garnish;
+        qv.isType = true;
+      } else if(q.type==='amounts'){
+        qv.hint = 'fill the numbers';
+        qv.prompt = cur.name;
+        qv.promptSize = layout==='spotlight' ? '31px' : '27px';
+        qv.isAmounts = true;
+        qv.amountRows = cur.spec.map((s,i)=>{
+          const val = S.amounts[i]===undefined ? '' : S.amounts[i];
+          const target = parseFloat(s.a);
+          let mark='', markColor='transparent';
+          if(answered && !isNaN(target)){
+            const okRow = !isNaN(parseFloat(val)) && Math.abs(parseFloat(val)-target)<=10;
+            mark = okRow ? 'ph ph-check' : 'ph ph-x';
+            markColor = okRow ? '#7fb894' : '#bab4bd';
+          }
+          return { i:s.i, value:String(val), mark, markColor,
+            onChange:(e)=>{ const a={...this.state.amounts}; a[i]=e.target.value; this.setState({ amounts:a }); } };
+        });
+      } else {
+        qv.hint = 'grade yourself';
+        qv.prompt = cur.name;
+        qv.promptSize = layout==='spotlight' ? '33px' : '29px';
+        qv.isFlash = true;
+        qv.revealed = S.revealed; qv.notRevealed = !S.revealed;
+        qv.answerLines = cur.spec.map(s=>({ a:s.a, i:s.i }));
+        qv.answerFoot = cur.method+' · '+cur.glass+' · '+cur.garnish;
+      }
+      if(qv.isChoice){
+        qv.choices = this.choicesFor(cur,q).map(c=>{
+          let bg='#1e1c22', border='#403d46', fg='#e9e9ed', mark='';
+          if(answered){
+            if(c.id===cur.id){ bg='rgba(87,160,109,.16)'; border='#57a06d'; fg='#b9dcc4'; mark='ph ph-check-circle'; }
+            else if(!cur_answer.ok && cur_answer.note==='picked '+c.name){ bg='rgba(233,233,237,.05)'; border='#7d7987'; fg='#9b96a6'; mark='ph ph-x-circle'; }
+          }
+          return { label:c.name, bg, border, fg, mark, pick:()=>this.pickChoice(c.id) };
+        });
+      }
+    }
+
+    const fbOk = answered && cur_answer.ok;
+    const fb = answered ? (fbOk
+      ? { bg:'rgba(87,160,109,.14)', border:'#33684a', fg:'#b9dcc4', icon:'ph ph-check-circle',
+          title:['Spot on.','Yes — clean.','That\u2019s the one.','Nice, no hesitation.'][S.idx%4],
+          body: cur.method+' · '+cur.glass+' · '+(cur.garnish==='None'?'no garnish':cur.garnish) }
+      : { bg:'rgba(233,233,237,.06)', border:'#5a5762', fg:'#efece9', icon:'ph ph-arrow-counter-clockwise',
+          title:'Close — here\u2019s the real one',
+          body: cur.spec.map(s=>s.a+' '+s.i).join(' · ')+'. '+(cur_answer.note||'') }) : null;
+
+    // ── library
+    const qn = norm(S.query);
+    let rows = DRINKS.filter(d=>{
+      if(qn && !(norm(d.name).includes(qn) || d.keywords.some(k=>norm(k).includes(qn)) || d.spec.some(s=>norm(s.i).includes(qn)))) return false;
+      if(S.filter==='weak') return accOf(d)<0.7;
+      if(S.filter==='rocks') return d.glass==='Rocks';
+      if(S.filter==='coupe') return d.glass==='Coupe';
+      if(S.filter==='shake') return d.method==='Shake';
+      if(S.filter==='stir') return d.method==='Stir';
+      return true;
+    });
+    if(S.filter==='weak') rows = rows.sort((a,b)=>accOf(a)-accOf(b));
+    const listRows = rows.map(d=>{
+      const a=accOf(d);
+      return { name:d.name, sub:d.spec.map(s=>s.i).join(' · '), icon:d.icon,
+        accLabel:Math.round(a*100)+'%', accPct:Math.round(a*100), accColor:tone(a),
+        rowBg: d.id===S.selId ? 'rgba(242,118,30,.10)' : 'transparent',
+        open:()=>this.setState({ selId:d.id }) };
+    });
+
+    // ── results
+    const graded = Object.keys(S.answers).map(k=>({ i:Number(k), ...S.answers[k] }));
+    const right = graded.filter(g=>g.ok).length;
+    const scorePct = graded.length ? Math.round(right/graded.length*100) : 0;
+    const heatSource = session.qs.map(x=>x.id).filter((v,i,arr)=>arr.indexOf(v)===i).slice(0,6).map(id=>this.drink(id));
+    const heatRows = heatSource.map(d=>({ name:d.name, cells:FIELD_KEYS.map(k=>{
+      const v=d.fields[k];
+      return { bg:cellBg(v), fg: v>=0.7 ? '#17161b' : '#bab4bd', ring: v<0.4 ? 'inset 0 0 0 1px #8f4310' : 'none', label:Math.round(v*100) };
+    })}));
+    const reviewRows = graded.map(g=>{
+      const item=session.qs[g.i]; const d=this.drink(item?item.id:'negroni');
+      return { name:d.name, type:TYPE_LABEL[item?item.type:'match'],
+        icon: g.ok ? 'ph ph-check-circle' : 'ph ph-arrow-counter-clockwise',
+        fg: g.ok ? '#7fb894' : '#9b96a6', ring: g.ok ? 'rgba(87,160,109,.4)' : 'rgba(233,233,237,.12)',
+        detail: g.ok ? (d.spec.map(s=>s.a+' '+s.i).join(' · ')) : (g.note || 'Blanked on this one — it\u2019s queued for the next set.') };
+    });
+    const orderedReview = resultsStyle==='review-first' ? reviewRows : reviewRows;
+
+    // ── capture
+    const parsedRows = S.pasteLine.split(',').map(p=>p.trim()).filter(Boolean).map(p=>{
+      const m = p.match(/([\d.]+)\s*(ml|oz|dash|dashes|barspoon)?/i);
+      const name = p.replace(/([\d.]+)\s*(ml|oz|dash|dashes|barspoon)?/i,'').trim();
+      const unit = m && m[2] ? m[2].toLowerCase() : 'ml';
+      return { a: m ? m[1]+' '+unit : '—', i: name ? name[0].toUpperCase()+name.slice(1) : p };
+    });
+
+    return {
+      // today
+      streakLine:'6-day streak · 41 specs practiced this week',
+      assignedLine:'You\u2019re solid on seven. Paper Plane, Aviation and the Boulevardier still need a night.',
+      assignedPct:70,
+      pools: POOLS.map(p=>({ label:p.label, on: S.pool===p.id ? '1':'0', pick:()=>{ this.setState({ pool:p.id }); this.startSession(p.id); } })),
+      poolBlurb: (POOLS.find(p=>p.id===S.pool)||POOLS[0]).blurb,
+      recentSessions: [
+        { score:'80%', color:'#57a06d', pool:'Assigned list · 12 questions', when:'Yesterday, 11:40pm', weak:'amounts' },
+        { score:'62%', color:'#f2761e', pool:'My weak spots · 12', when:'Tuesday, 6:15pm', weak:'glass, garnish' },
+        { score:'91%', color:'#7fb894', pool:'Random · 10', when:'Monday, 5:02pm', weak:'clean run' }
+      ],
+      sessionLen: total,
+      startSession: ()=>this.startSession(),
+      goAdd: ()=>this.setState({ newName:'Boulevardier' }),
+
+      // library
+      query:S.query, setQuery:(e)=>this.setState({ query:e.target.value }),
+      filters: FILTERS.map(f=>({ label:f.label, on: S.filter===f.id ? '1':'0', pick:()=>this.setState({ filter:f.id }) })),
+      resultCount: listRows.length+' of '+DRINKS.length+' specs',
+      listRows,
+
+      // detail
+      sel: { name:sel.name, family:sel.family, glass:sel.glass, method:sel.method, abv:sel.abv,
+        origin:sel.origin, garnish: sel.garnish==='None' ? 'No garnish — this one goes naked' : sel.garnish,
+        spec:sel.spec, keywords:sel.keywords, seenLine: sel.seen+' attempts · last seen '+sel.days+'d ago',
+        fieldBars: FIELD_KEYS.map(k=>({ label:k, pct:Math.round(sel.fields[k]*100), color:tone(sel.fields[k]) })) },
+      practiceThis: ()=>this.startSession('weak'),
+
+      // quiz
+      inSession, sessionOver: !inSession,
+      qCounter: Math.min(S.idx+1,total)+' / '+total,
+      progressPct: Math.round(Math.min(S.idx,total)/total*100),
+      q: qv, typed:S.typed, setTyped:(e)=>this.setState({ typed:e.target.value }),
+      reveal: ()=>this.setState({ revealed:true }),
+      gradeGot: ()=>{ this.answer(true,''); },
+      gradeMiss: ()=>{ this.answer(false,'self-graded a miss'); },
+      submit: this.submitAnswer,
+      next: this.next,
+      nextLabel: S.idx+1>=total ? 'See results' : 'Next question',
+      showGrade: !!(qv.isFlash && S.revealed && !answered),
+      showSubmit: !!((qv.isType || qv.isAmounts) && !answered),
+      showNext: !!answered,
+      feedbackOn: !!fb, fb: fb || { bg:'transparent', border:'transparent', fg:'#e9e9ed', icon:'ph ph-circle', title:'', body:'' },
+      resetSession: ()=>this.startSession(),
+
+      // capture
+      isSpeedCapture: capture==='speed-paste', isFormCapture: capture!=='speed-paste',
+      newName:S.newName, setNewName:(e)=>this.setState({ newName:e.target.value }),
+      pasteLine:S.pasteLine, setPaste:(e)=>this.setState({ pasteLine:e.target.value }),
+      parsedRows, noParsedRows: parsedRows.length===0,
+      formRows: S.formRows.map((r,i)=>({ a:r.a, i:r.i,
+        onAmount:(e)=>{ const f=S.formRows.map((x,j)=>j===i?{...x,a:e.target.value}:x); this.setState({ formRows:f }); },
+        onIngredient:(e)=>{ const f=S.formRows.map((x,j)=>j===i?{...x,i:e.target.value}:x); this.setState({ formRows:f }); } })),
+      addFormRow: ()=>this.setState({ formRows:[...S.formRows,{a:'',i:''}] }),
+      methodOpts: ['Shake','Stir','Build'].map(m=>({ label:m, on:S.method===m?'1':'0', pick:()=>this.setState({ method:m }) })),
+      glassOpts: ['Rocks','Coupe','Highball','Nick & Nora'].map(g=>({ label:g, on:S.glass===g?'1':'0', pick:()=>this.setState({ glass:g }) })),
+
+      // results
+      showScoreHero: resultsStyle!=='heatmap',
+      resultsWhen: done ? ('Tonight · '+done+' answered') : 'No session yet',
+      scorePct, scoreFrac: right+' of '+graded.length,
+      ringBg: 'conic-gradient(#f2761e 0% '+scorePct+'%, #2b2930 '+scorePct+'% 100%)',
+      praise: scorePct>=80 ? 'Service-ready.' : scorePct>=60 ? 'Getting there — amounts are the gap.' : 'Rough set, and that\u2019s fine.',
+      praiseSub: scorePct>=80 ? 'Two shaky fields left. Ten minutes tomorrow and this list is done.'
+        : 'You know the ingredients cold; it\u2019s the pours that slip. Tomorrow\u2019s set will lean on numbers.',
+      heatCols: FIELD_KEYS, heatRows,
+      reviewRows: orderedReview,
+      missCount: graded.filter(g=>!g.ok).length,
+      drillMisses: ()=>this.startSession('weak')
+    };
+  }
+}
+
+</script>
+</body>
+</html>

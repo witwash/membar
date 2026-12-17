@@ -1,0 +1,10 @@
+analyzer:
+  exclude:
+    - build/**
+    - widgetbook/**
+include: package:very_good_analysis/analysis_options.yaml
+
+linter:
+  rules:
+    # Deferred to the primary-constructor PR, which removes this entry.
+    unnecessary_type_name_in_constructor: false

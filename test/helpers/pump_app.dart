@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:membar/app/app.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -11,9 +12,10 @@ import 'package:recipes_repository/recipes_repository.dart';
 import 'package:starter_recipes_repository/starter_recipes_repository.dart';
 
 extension PumpApp on WidgetTester {
-  /// Pumps [widget] inside a tree mirroring the real app's: the forui theme,
-  /// toaster and tooltip group, both sets of localization delegates, and the
-  /// repositories and blocs a recipe screen expects above it.
+  /// Pumps [widget] inside a tree mirroring the real app's: the `lui_ds` and
+  /// forui themes for the platform brightness, the toaster and tooltip
+  /// group, both sets of localization delegates, and the repositories and
+  /// blocs a recipe screen expects above it.
   Future<void> pumpApp(
     Widget widget, {
     RecipesRepository? recipesRepository,
@@ -28,16 +30,14 @@ extension PumpApp on WidgetTester {
       home = BlocProvider.value(value: recipesBloc, child: home);
     }
     Widget app = MaterialApp(
-      theme: FTheme.neutral.light.touch.toApproximateMaterialTheme(),
+      theme: membarMaterialTheme(Brightness.light),
+      darkTheme: membarMaterialTheme(Brightness.dark),
       localizationsDelegates: const [
         ...AppLocalizations.localizationsDelegates,
         ...FLocalizations.localizationsDelegates,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      builder: (context, child) => FTheme(
-        data: FTheme.neutral.light.touch,
-        child: FToaster(child: FTooltipGroup(child: child!)),
-      ),
+      builder: (context, child) => MembarThemeScope(child: child!),
       home: home,
     );
     // Above the navigator, as in `App`, so a pushed route can read them too.

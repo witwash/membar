@@ -570,6 +570,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.4.0"
+  lui_ds:
+    dependency: "direct main"
+    description:
+      path: "packages/lui_ds"
+      relative: true
+    source: path
+    version: "0.1.0+1"
   mason:
     dependency: transitive
     description:

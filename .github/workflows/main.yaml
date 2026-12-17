@@ -22,6 +22,19 @@ jobs:
       flutter_version: "3.50.x"
       run_bloc_lint: true
 
+  build-lui-ds:
+    uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/flutter_package.yml@v1
+    with:
+      flutter_version: "3.50.x"
+      working_directory: packages/lui_ds
+
+  lui-ds-purity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: lui_ds uses no Material, Cupertino or forui, and no Brightness in components
+        run: tool/lui_ds_purity.sh
+
   build-recipes-api:
     uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/dart_package.yml@v1
     with:

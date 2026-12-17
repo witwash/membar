@@ -1,0 +1,72 @@
+# lui_ds
+
+Membar's design system. Its look comes from the Claude Design export in
+`docs/design/` (`Membar.dc.html` and the Nocturne base it extends). It is built
+on `package:flutter/widgets.dart` only: no Material, no Cupertino, no forui.
+
+## Usage
+
+Wrap the app in a `LuiTheme` and read it with `context.luiTheme`:
+
+```dart
+LuiTheme(
+  data: brightness == Brightness.dark
+      ? const LuiThemeData.dark()
+      : const LuiThemeData.light(),
+  child: child,
+);
+
+final theme = context.luiTheme;
+Text('Negroni', style: theme.typography.headline);
+```
+
+`LuiTheme` also sets the `DefaultTextStyle` (Inter, `body`, the `text` role),
+which `WidgetsApp` does not provide.
+
+## Token layers
+
+- **Ramps** (`src/tokens/ramps.dart`, not exported): the raw accent, neutral,
+  success and danger steps.
+- **Roles** (`LuiColors`): what a color is for, such as `surface`,
+  `textMuted` or `accentBorder`. Components read roles, never ramps.
+  `LuiColors.dark` is transcribed from the design; `LuiColors.light` is
+  derived from it.
+- **Type** (`LuiTypography`): Inter 400 and 500, colorless, so text takes its
+  role from the context.
+- **Elevation** (`LuiShadows`): a 1px ring plus an ambient shadow.
+- **Spacing and radii** (`LuiSpacing`, `LuiRadii`): constants named against
+  an 8dp base (`spacing150` = 12), the same scheme as the app's spacing.
+
+Components never read `Brightness`: a theme is a mapping of roles, and dark and
+light are two such mappings. `tool/verify.sh` and CI enforce this, along with
+the ban on Material, Cupertino and forui imports.
+
+## Deviation from VGV's ui-package guidance
+
+VGV's ui-package guidance builds a design system on Material, with tokens in a
+`ThemeExtension`. `lui_ds` does not: Membar wants a design system it fully
+owns, with no Material defaults showing through and none to override (#26).
+The cost is that focus, semantics, tap targets and overlays are this package's
+job, so every component ships with accessibility tests.
+
+Every other VGV convention is kept:
+
+- `copyWith` and `lerp` on every theme class
+- a context accessor (`context.luiTheme`)
+- a barrel over a private `src/`
+- one widget per file
+- the `Lui` prefix
+- dartdoc on every public member
+- a widget test per widget
+- a Widgetbook use case per widget
+
+## Strings
+
+`lui_ds` has no strings of its own. A component that needs a label, such as a
+semantic label for an icon button, takes it as a required parameter, and the
+app passes it from its ARB files.
+
+## Fonts
+
+Inter 4.1 Regular and Medium are bundled in `assets/fonts/` under the SIL Open
+Font License 1.1 (`assets/fonts/OFL.txt`).

@@ -27,6 +27,8 @@ dependencies:
     path: packages/local_storage_quiz_stats_api
   local_storage_recipes_api:
     path: packages/local_storage_recipes_api
+  lui_ds:
+    path: packages/lui_ds
   # forui 0.26+ is built on material_ui, so Material widgets must come from it:
   # flutter/material.dart's types and Theme are a separate, incompatible set.
   material_ui: ^1.5.0
