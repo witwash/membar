@@ -1,0 +1,12 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - "**/*.g.dart"
+    - web/**
+
+linter:
+  rules:
+    # Deferred to the primary-constructor PR, which removes this entry.
+    unnecessary_type_name_in_constructor: false

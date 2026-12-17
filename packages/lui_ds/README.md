@@ -60,6 +60,24 @@ Every other VGV convention is kept:
 - a widget test per widget
 - a Widgetbook use case per widget
 
+## Gallery
+
+`widgetbook/` is a Widgetbook app that shows every token and component in
+the Dark and Light themes, at 1× to 2× text scale. Run it with:
+
+```sh
+cd packages/lui_ds/widgetbook
+flutter pub get
+flutter pub run build_runner build
+flutter run -d chrome
+```
+
+A use case is a function annotated with `@widgetbook.UseCase`, under
+`widgetbook/lib/widgetbook/use_cases/`. After adding or renaming one, rerun
+`build_runner` and commit the regenerated `widgetbook.directories.g.dart`.
+CI fails when that file is stale. The gallery's own code imports only the
+widgets layer, like `lui_ds` itself, and the purity check enforces it.
+
 ## Strings
 
 `lui_ds` has no strings of its own. A component that needs a label, such as a

@@ -1,0 +1,27 @@
+name: lui_ds_widgetbook
+description: The Widgetbook gallery of lui_ds, Membar's design system.
+version: 1.0.0+1
+publish_to: none
+
+environment:
+  sdk: ^3.14.3
+  flutter: ^3.50.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  lui_ds:
+    path: ..
+  widgetbook: ^3.25.0
+  widgetbook_annotation: ^3.11.0
+
+dev_dependencies:
+  build_runner: ^2.16.1
+  very_good_analysis: ^11.1.0
+  # Exact: pubspec.lock is not committed, and a newer generator can change
+  # the committed widgetbook.directories.g.dart, failing CI's drift check.
+  widgetbook_generator: 3.24.0
+
+flutter:
+  # Widgetbook's own shell draws Material icons; the gallery's code does not.
+  uses-material-design: true
