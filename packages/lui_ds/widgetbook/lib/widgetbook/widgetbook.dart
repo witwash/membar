@@ -7,14 +7,23 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 /// The `lui_ds` gallery: every token and component, in both themes.
 @widgetbook.App()
 class WidgetbookApp extends StatelessWidget {
-  /// Creates the gallery.
-  const WidgetbookApp({super.key});
+  /// Creates the gallery, opened at [initialRoute].
+  const WidgetbookApp({this.initialRoute = '/', super.key});
+
+  /// The route the gallery opens at, such as
+  /// `/?path=foundations/luicolors/roles` for one use case.
+  final String initialRoute;
 
   @override
   Widget build(BuildContext context) {
     return Widgetbook(
+      initialRoute: initialRoute,
       directories: directories,
+      appBuilder: _appBuilder,
       addons: [
+        // 1× to 2×, the range the accessibility baselines check. Listed first
+        // so it wraps the theme, as the platform's MediaQuery wraps an app.
+        TextScaleAddon(min: 1, max: 2, divisions: 4),
         // Dark first: the design is dark throughout.
         ThemeAddon<LuiThemeData>(
           themes: const [
@@ -29,9 +38,21 @@ class WidgetbookApp extends StatelessWidget {
             ),
           ),
         ),
-        // 1× to 2×, the range the accessibility baselines check.
-        TextScaleAddon(min: 1, max: 2, divisions: 4),
       ],
     );
   }
+}
+
+// Widgetbook's default widgetsAppBuilder gives WidgetsApp a home but no
+// pageRouteBuilder, which WidgetsApp asserts against on every use case.
+Widget _appBuilder(BuildContext context, Widget child) {
+  return WidgetsApp(
+    debugShowCheckedModeBanner: false,
+    color: LuiColors.dark.background,
+    home: child,
+    pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
+      settings: settings,
+      pageBuilder: (context, _, _) => builder(context),
+    ),
+  );
 }

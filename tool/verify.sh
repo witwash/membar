@@ -29,12 +29,14 @@ for package in lui_ds; do
   (cd "packages/$package" && flutter analyze && very_good test --coverage --min-coverage 100)
 done
 
-# The gallery has no tests. lui_ds's analysis exclude for widgetbook/** also
-# hides it from the root analyze, so it is analyzed here on its own.
+# lui_ds's analysis exclude for widgetbook/** also hides the gallery from the
+# root analyze, so it is analyzed here on its own. Its test opens every use
+# case in the real Widgetbook shell; there is no coverage gate.
 step "lui_ds gallery"
 (cd packages/lui_ds/widgetbook &&
   flutter pub get &&
   flutter pub run build_runner build &&
-  flutter analyze)
+  flutter analyze &&
+  very_good test)
 
 step "verify passed"

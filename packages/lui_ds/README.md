@@ -77,6 +77,9 @@ A use case is a function annotated with `@widgetbook.UseCase`, under
 `build_runner` and commit the regenerated `widgetbook.directories.g.dart`.
 CI fails when that file is stale. Each foundations page lists its tokens by
 hand, so adding or renaming a token means adding it to its page too.
+`widgetbook/test/widgetbook_test.dart` opens every generated use case through
+the gallery's own shell, in both themes at 1× and 2×, so a new use case is
+covered as soon as it is generated.
 
 The gallery's own code imports only the widgets layer, like `lui_ds` itself,
 and the purity check enforces it.

@@ -35,9 +35,9 @@ jobs:
       - name: lui_ds and its gallery use no Material, Cupertino or forui, and no Brightness in components
         run: tool/lui_ds_purity.sh
 
-  # The gallery has no tests, so flutter_package.yml's coverage gate does not
-  # fit. The generated directories file is committed; a stale or missing one
-  # fails the clean-tree check.
+  # The gallery's test opens every use case but has no coverage gate, so
+  # flutter_package.yml's 100% gate does not fit. The generated directories
+  # file is committed; a stale or missing one fails the clean-tree check.
   build-lui-ds-widgetbook:
     runs-on: ubuntu-latest
     defaults:
@@ -51,13 +51,14 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: dart format --set-exit-if-changed lib
+      - run: dart format --set-exit-if-changed lib test
       - run: flutter analyze
       - run: flutter pub run build_runner build
       - name: Generated files are committed and current
         run: |
           git status --porcelain --untracked-files=all -- .
           test -z "$(git status --porcelain --untracked-files=all -- .)"
+      - run: flutter test
       - run: flutter build web
 
   build-recipes-api:
