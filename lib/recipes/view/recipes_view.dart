@@ -36,20 +36,20 @@ class RecipesView extends StatelessWidget {
             FHeaderAction(
               icon: const Icon(FLucideIcons.carrot),
               semanticsLabel: l10n.ingredientsOpenLabel,
-              onPress: () => Navigator.of(
-                context,
-              ).push(IngredientsPage.route(bloc: context.read<RecipesBloc>())),
+              onPress: () =>
+                  Navigator.of(context).push(IngredientsPage.route()),
             ),
-            if (library.template case final template?)
+            if (library.template != null)
               FHeaderAction(
                 icon: const Icon(FLucideIcons.bookOpen),
                 semanticsLabel: l10n.starterCatalogOpenLabel,
-                onPress: () => _openStarterCatalog(context, library, template),
+                onPress: () => _openStarterCatalog(context, library.id),
               ),
             FHeaderAction(
               icon: const Icon(FLucideIcons.plus),
               semanticsLabel: l10n.recipeAddLabel,
-              onPress: () => RecipeEditorPage.open(context, library),
+              onPress: () =>
+                  RecipeEditorPage.open(context, libraryId: library.id),
             ),
           ],
         ],
@@ -124,16 +124,18 @@ class _RecipeList extends StatelessWidget {
                         // nothing does not, and offering one there would
                         // misread as "nothing exists".
                         onAdd: libraryRecipes.isEmpty
-                            ? () => RecipeEditorPage.open(context, library)
+                            ? () => RecipeEditorPage.open(
+                                context,
+                                libraryId: library.id,
+                              )
                             : null,
                         onBrowse: switch ((
                           libraryRecipes.isEmpty,
                           library.template,
                         )) {
-                          (true, final template?) => () => _openStarterCatalog(
+                          (true, _?) => () => _openStarterCatalog(
                             context,
-                            library,
-                            template,
+                            library.id,
                           ),
                           _ => null,
                         },
@@ -141,10 +143,7 @@ class _RecipeList extends StatelessWidget {
                     : FTileGroup.builder(
                         count: visible.length,
                         tileBuilder: (context, index) {
-                          return _RecipeListTile(
-                            recipe: visible[index],
-                            library: library,
-                          );
+                          return _RecipeListTile(recipe: visible[index]);
                         },
                       ),
               ),
@@ -167,10 +166,9 @@ class _RecipeList extends StatelessWidget {
 /// A [RecipeTile] that selects only its own recipe's problematic flag, so a
 /// graded card rebuilds the tiles it changes rather than the whole list.
 class _RecipeListTile extends StatelessWidget {
-  const _RecipeListTile({required this.recipe, required this.library});
+  const _RecipeListTile({required this.recipe});
 
   final Recipe recipe;
-  final Library library;
 
   @override
   Widget build(BuildContext context) {
@@ -184,13 +182,9 @@ class _RecipeListTile extends StatelessWidget {
       recipe: recipe,
       imagePath: imagePath,
       problematic: problematic,
-      onPress: () => Navigator.of(context).push(
-        RecipeDetailsPage.route(
-          bloc: context.read<RecipesBloc>(),
-          recipe: recipe,
-          library: library,
-        ),
-      ),
+      onPress: () =>
+          Navigator.of(context)
+              .push(RecipeDetailsPage.route(recipeId: recipe.id)),
     );
   }
 }
@@ -311,16 +305,6 @@ class _EmptyState extends StatelessWidget {
   }
 }
 
-void _openStarterCatalog(
-  BuildContext context,
-  Library library,
-  LibraryTemplate template,
-) {
-  Navigator.of(context).push(
-    StarterCatalogPage.route(
-      bloc: context.read<RecipesBloc>(),
-      library: library,
-      template: template,
-    ),
-  );
+void _openStarterCatalog(BuildContext context, String libraryId) {
+  Navigator.of(context).push(StarterCatalogPage.route(libraryId: libraryId));
 }

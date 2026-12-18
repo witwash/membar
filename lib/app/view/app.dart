@@ -13,8 +13,8 @@ import 'package:starter_recipes_repository/starter_recipes_repository.dart';
 import 'package:talker/talker.dart';
 
 /// The themes every screen renders under, which follow the platform
-/// brightness, the repositories above it, and the one [QuizStatsBloc] that
-/// backs every stats surface.
+/// brightness, the repositories above it, and the one [RecipesBloc] and
+/// [QuizStatsBloc] that back every recipe and stats screen.
 class App extends StatelessWidget {
   /// Creates an [App] backed by [recipesRepository],
   /// [starterRecipesRepository] and [quizStatsRepository], picking photos
@@ -55,15 +55,26 @@ class App extends StatelessWidget {
         RepositoryProvider.value(value: quizStatsRepository),
         RepositoryProvider.value(value: coverPhotoPicker),
       ],
-      // Above the navigator, so every pushed route reads the same stats
+      // Above the navigator, so every pushed route reads the same blocs
       // without re-providing them.
-      child: BlocProvider(
-        // Subscribed up front, so the first screen that reads the stats has
-        // them already rather than flashing "Not quizzed yet".
-        lazy: false,
-        create: (context) => QuizStatsBloc(
-          quizStatsRepository: context.read<QuizStatsRepository>(),
-        )..add(const QuizStatsSubscriptionRequested()),
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider(
+            create: (context) => RecipesBloc(
+              recipesRepository: context.read<RecipesRepository>(),
+              starterRecipesRepository: context
+                  .read<StarterRecipesRepository>(),
+            )..add(const RecipesSubscriptionRequested()),
+          ),
+          BlocProvider(
+            // Subscribed up front, so the first screen that reads the stats
+            // has them already rather than flashing "Not quizzed yet".
+            lazy: false,
+            create: (context) => QuizStatsBloc(
+              quizStatsRepository: context.read<QuizStatsRepository>(),
+            )..add(const QuizStatsSubscriptionRequested()),
+          ),
+        ],
         child: MaterialApp(
           theme: membarMaterialTheme(Brightness.light),
           darkTheme: membarMaterialTheme(Brightness.dark),

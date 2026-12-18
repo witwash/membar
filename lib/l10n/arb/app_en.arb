@@ -1306,5 +1306,9 @@
     "quizStatsNoProblematic": "No recipe was missed recently.",
     "@quizStatsNoProblematic": {
         "description": "Shown in place of the list of problematic recipes when there are none"
+    },
+    "pageItemMissingToast": "That item no longer exists.",
+    "@pageItemMissingToast": {
+        "description": "Toast shown after a screen closes because the recipe, library or quiz deck it was opened on no longer exists"
     }
 }

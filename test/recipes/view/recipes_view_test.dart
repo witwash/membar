@@ -602,9 +602,11 @@ void main() {
         expect(
           tester
               .widget<StarterCatalogPage>(find.byType(StarterCatalogPage))
-              .template,
-          LibraryTemplate.coffee,
+              .libraryId,
+          coffeeLibrary.id,
         );
+        verify(() => starterRecipesRepository.load(LibraryTemplate.coffee))
+            .called(1);
       });
 
       testWidgets('offers no empty-state button once the library has recipes', (
