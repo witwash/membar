@@ -1,0 +1,7 @@
+targets:
+  $default:
+    builders:
+      # The generator otherwise reports a hash of the git email, the first
+      # commit and the origin owner to Widgetbook's analytics on local builds.
+      widgetbook_generator:telemetry:
+        enabled: false
