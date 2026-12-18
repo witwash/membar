@@ -43,10 +43,7 @@ class _RecipeDetailsViewState extends State<RecipeDetailsView> {
     // editor lands in the bloc, and this screen is what the editor pops back
     // to. Falling back to it covers the frame in which it has been deleted.
     final state = context.watch<RecipesBloc>().state;
-    final recipe = state.recipes.firstWhere(
-      (it) => it.id == widget.recipe.id,
-      orElse: () => widget.recipe,
-    );
+    final recipe = state.recipeById(widget.recipe.id) ?? widget.recipe;
 
     final schemaFields = <(FieldDefinition, String)>[
       for (final field in widget.library.fields)

@@ -29,10 +29,10 @@ class QuizPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return RecipesLookup<List<Recipe>>(
       resolve: (state) {
-        final recipes = recipeIds.map(state.recipeById).nonNulls.toList();
+        final recipes = state.recipesByIds(recipeIds);
         return recipes.isEmpty ? null : recipes;
       },
-      builder: (context, recipes) => BlocProvider(
+      builder: (_, recipes) => BlocProvider(
         // Answers are recorded through the repository `App` provides.
         create: (context) => QuizBloc(
           recipes: recipes,

@@ -87,6 +87,30 @@ void main() {
       expect(find.text('Resolved Cocktails'), findsOneWidget);
     });
 
+    testWidgets('builds the page once, whatever later states bring', (
+      tester,
+    ) async {
+      var builds = 0;
+      whenListen(recipesBloc, states.stream, initialState: loaded);
+      await tester.pumpApp(
+        RecipesLookup<Library>(
+          resolve: (state) => state.libraryById(cocktailsLibrary.id),
+          builder: (_, library) {
+            builds++;
+            return Text('Resolved ${library.name}');
+          },
+        ),
+        recipesBloc: recipesBloc,
+      );
+
+      states
+        ..add(loaded.copyWith(searchTerm: 'neg'))
+        ..add(loaded.copyWith(searchTerm: 'negr'));
+      await tester.pumpAndSettle();
+
+      expect(builds, 1);
+    });
+
     testWidgets('keeps what it resolved when a later state drops it', (
       tester,
     ) async {
@@ -108,13 +132,41 @@ void main() {
       expect(inToast('That item no longer exists.'), findsOneWidget);
     });
 
-    testWidgets('pops with a toast when the subscription failed', (
+    testWidgets('stays and says the load failed when the subscription failed', (
       tester,
     ) async {
       await open(
         tester,
         initial: const RecipesState(status: RecipesStatus.failure),
       );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(RecipesLookup<Library>), findsOneWidget);
+      expect(find.text('Your recipes could not be loaded.'), findsOneWidget);
+      expect(inToast('That item no longer exists.'), findsNothing);
+    });
+
+    testWidgets('resolves from the last snapshot when a later load failed', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        initial: loaded.copyWith(status: RecipesStatus.failure),
+      );
+
+      expect(find.text('Resolved Cocktails'), findsOneWidget);
+    });
+
+    testWidgets('pops with a toast when the first snapshot lacks the id', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        initial: const RecipesState(),
+        libraryId: 'library-gone',
+      );
+
+      states.add(loaded);
       await tester.pumpAndSettle();
 
       expect(find.byType(RecipesLookup<Library>), findsNothing);

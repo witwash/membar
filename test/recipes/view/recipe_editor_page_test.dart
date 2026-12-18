@@ -125,6 +125,22 @@ void main() {
       expect(inToast('That item no longer exists.'), findsOneWidget);
     });
 
+    testWidgets('pops with a toast when the recipe is in another library', (
+      tester,
+    ) async {
+      when(() => recipesBloc.state).thenReturn(
+        loaded.copyWith(libraries: [cocktailsLibrary, coffeeLibrary]),
+      );
+      await openEditor(
+        tester,
+        libraryId: coffeeLibrary.id,
+        recipeId: negroni.id,
+      );
+
+      expect(find.byType(RecipeEditorPage), findsNothing);
+      expect(inToast('That item no longer exists.'), findsOneWidget);
+    });
+
     testWidgets('waits for the recipes to load before resolving', (
       tester,
     ) async {
@@ -134,6 +150,7 @@ void main() {
       expect(find.byType(RecipeEditorPage), findsOneWidget);
       expect(find.byType(FProgress), findsOneWidget);
       expect(find.byType(RecipeEditorView), findsNothing);
+      expect(inToast('That item no longer exists.'), findsNothing);
     });
   });
 }

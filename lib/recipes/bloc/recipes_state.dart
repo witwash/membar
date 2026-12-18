@@ -138,6 +138,11 @@ final class RecipesState extends Equatable {
     return null;
   }
 
+  /// The recipes carrying [ids], in the order of [ids], leaving out any id
+  /// that no longer resolves.
+  List<Recipe> recipesByIds(Iterable<String> ids) =>
+      ids.map(recipeById).nonNulls.toList();
+
   /// The library whose name matches [name] without regard to case or
   /// surrounding whitespace, or null when none does or [name] is blank.
   ///

@@ -180,6 +180,20 @@ void main() {
         });
       });
 
+      group('recipesByIds', () {
+        test('is the recipes in the order of the ids, without unknown '
+            'ones', () {
+          expect(schema.recipesByIds(['r5', 'gone', 'r1']).map((it) => it.id), [
+            'r5',
+            'r1',
+          ]);
+        });
+
+        test('is empty when no id resolves', () {
+          expect(schema.recipesByIds(['gone']), isEmpty);
+        });
+      });
+
       group('libraryNamed', () {
         test('is the library whose name matches, ignoring case and '
             'padding', () {

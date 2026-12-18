@@ -23,12 +23,10 @@ class RecipeDetailsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return RecipesLookup<({Recipe recipe, Library library})>(
       resolve: (state) {
-        if (state.recipeById(recipeId) case final recipe?) {
-          if (state.libraryById(recipe.libraryId) case final library?) {
-            return (recipe: recipe, library: library);
-          }
-        }
-        return null;
+        final recipe = state.recipeById(recipeId);
+        if (recipe == null) return null;
+        final library = state.libraryById(recipe.libraryId);
+        return library == null ? null : (recipe: recipe, library: library);
       },
       builder: (_, resolved) =>
           RecipeDetailsView(recipe: resolved.recipe, library: resolved.library),

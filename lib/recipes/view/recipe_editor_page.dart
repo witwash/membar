@@ -50,7 +50,10 @@ class RecipeEditorPage extends StatelessWidget {
         if (library == null) return null;
         if (recipeId case final recipeId?) {
           final recipe = state.recipeById(recipeId);
-          return recipe == null ? null : (library: library, recipe: recipe);
+          // Saving writes the recipe under [libraryId], so a recipe from
+          // another library would be moved there with a foreign schema.
+          if (recipe == null || recipe.libraryId != libraryId) return null;
+          return (library: library, recipe: recipe);
         }
         return (library: library, recipe: null);
       },

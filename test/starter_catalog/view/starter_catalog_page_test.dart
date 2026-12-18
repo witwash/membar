@@ -109,6 +109,7 @@ void main() {
       expect(find.byType(StarterCatalogPage), findsOneWidget);
       expect(find.byType(FProgress), findsOneWidget);
       expect(find.byType(StarterCatalogView), findsNothing);
+      expect(inToast('That item no longer exists.'), findsNothing);
     });
   });
 }

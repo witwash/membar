@@ -9,8 +9,9 @@ import 'package:membar/ui/ui.dart';
 
 /// Opens the [QuizDeckSheet], completing once it closes.
 ///
-/// The sheet's route sits above the provider `RecipesPage` created, so [bloc]
-/// is re-provided here.
+/// `App` provides [bloc] above the navigator, so the sheet's route could read
+/// it directly; it is still re-provided here until the overlays move off
+/// routes.
 Future<void> showQuizDeckSheet(
   BuildContext context, {
   required RecipesBloc bloc,

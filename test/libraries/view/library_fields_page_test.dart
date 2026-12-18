@@ -88,6 +88,7 @@ void main() {
       expect(find.byType(LibraryFieldsPage), findsOneWidget);
       expect(find.byType(FProgress), findsOneWidget);
       expect(find.byType(LibraryFieldsView), findsNothing);
+      expect(inToast('That item no longer exists.'), findsNothing);
     });
   });
 }

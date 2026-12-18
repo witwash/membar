@@ -112,6 +112,7 @@ void main() {
       expect(find.byType(RecipeDetailsPage), findsOneWidget);
       expect(find.byType(FProgress), findsOneWidget);
       expect(find.byType(RecipeDetailsView), findsNothing);
+      expect(inToast('That item no longer exists.'), findsNothing);
     });
   });
 }

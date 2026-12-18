@@ -112,6 +112,7 @@ void main() {
       expect(find.byType(QuizPage), findsOneWidget);
       expect(find.byType(FProgress), findsOneWidget);
       expect(find.byType(QuizView), findsNothing);
+      expect(inToast('That item no longer exists.'), findsNothing);
     });
 
     testWidgets('records grades through the repository in context', (

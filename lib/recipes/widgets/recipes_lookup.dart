@@ -15,7 +15,8 @@ import 'package:membar/ui/ui.dart';
 /// it from the bloc itself.
 ///
 /// When [resolve] returns null, the page pops and a toast says the item no
-/// longer exists.
+/// longer exists. A failed load is not a missing item: the page stays and says
+/// the recipes could not be loaded, as the recipes screen does.
 class RecipesLookup<T extends Object> extends StatefulWidget {
   /// Creates a [RecipesLookup] that builds [builder] on what [resolve] finds.
   const RecipesLookup({
@@ -41,22 +42,29 @@ class _RecipesLookupState<T extends Object> extends State<RecipesLookup<T>> {
 
   @override
   Widget build(BuildContext context) {
-    if (_value case final value?) return widget.builder(context, value);
+    return BlocBuilder<RecipesBloc, RecipesState>(
+      // A `watch` would keep the dependency after resolving and rebuild the
+      // whole page on every emission; the resolved value never changes.
+      buildWhen: (_, _) => _value == null,
+      builder: (context, state) {
+        if (_value case final value?) return widget.builder(context, value);
 
-    final state = context.watch<RecipesBloc>().state;
-    if (state.status case RecipesStatus.initial || RecipesStatus.loading) {
-      return const _Waiting();
-    }
-    if (widget.resolve(state) case final value?) {
-      _value = value;
-      return widget.builder(context, value);
-    }
-    if (!_missed) {
-      _missed = true;
-      // Popping during build would unmount this route mid-frame.
-      WidgetsBinding.instance.addPostFrameCallback((_) => _leave());
-    }
-    return const _Waiting();
+        if (state.status case RecipesStatus.initial || RecipesStatus.loading) {
+          return const _Waiting();
+        }
+        if (widget.resolve(state) case final value?) {
+          _value = value;
+          return widget.builder(context, value);
+        }
+        if (state.status == RecipesStatus.failure) return const _LoadFailed();
+        if (!_missed) {
+          _missed = true;
+          // Popping during build would unmount this route mid-frame.
+          WidgetsBinding.instance.addPostFrameCallback((_) => _leave());
+        }
+        return const _Waiting();
+      },
+    );
   }
 
   void _leave() {
@@ -73,5 +81,16 @@ class _Waiting extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const FScaffold(child: Center(child: FProgress()));
+  }
+}
+
+class _LoadFailed extends StatelessWidget {
+  const _LoadFailed();
+
+  @override
+  Widget build(BuildContext context) {
+    return FScaffold(
+      child: Center(child: Text(context.l10n.recipesLoadFailure)),
+    );
   }
 }

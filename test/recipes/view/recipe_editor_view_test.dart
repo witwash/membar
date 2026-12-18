@@ -1194,14 +1194,5 @@ void main() {
         expect(previewPath(tester), equals('/tmp/picked.jpg'));
       });
     });
-
-    testWidgets('route re-provides the bloc to the pushed page', (
-      tester,
-    ) async {
-      await pushEditor(tester);
-
-      final context = tester.element(find.byType(RecipeEditorView));
-      expect(context.read<RecipesBloc>(), same(recipesBloc));
-    });
   });
 }
