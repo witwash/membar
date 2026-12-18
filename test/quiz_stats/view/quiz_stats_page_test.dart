@@ -153,12 +153,11 @@ void main() {
       await tester.pumpApp(
         Builder(
           builder: (context) => FButton(
-            onPress: () =>
-                Navigator.of(context)
-                    .push(QuizStatsPage.route(bloc: recipesBloc)),
+            onPress: () => Navigator.of(context).push(QuizStatsPage.route()),
             child: const Text('Open'),
           ),
         ),
+        recipesBloc: recipesBloc,
         quizStatsBloc: quizStatsBloc,
       );
       await tester.tap(find.text('Open'));

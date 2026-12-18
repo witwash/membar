@@ -1,5 +1,4 @@
 import 'package:bloc_test/bloc_test.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
@@ -29,25 +28,20 @@ void main() {
       );
     });
 
-    testWidgets('renders the view under a pushed route with the bloc '
-        're-provided', (tester) async {
-      // No bloc above the button: only the route's own provider can supply it.
+    testWidgets('renders the view under a pushed route', (tester) async {
       await tester.pumpApp(
         Builder(
           builder: (context) => FButton(
-            onPress: () =>
-                Navigator.of(context)
-                    .push(IngredientsPage.route(bloc: recipesBloc)),
+            onPress: () => Navigator.of(context).push(IngredientsPage.route()),
             child: const Text('Open'),
           ),
         ),
+        recipesBloc: recipesBloc,
       );
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
 
       expect(find.byType(IngredientsView), findsOneWidget);
-      final context = tester.element(find.byType(IngredientsView));
-      expect(context.read<RecipesBloc>(), same(recipesBloc));
     });
   });
 }

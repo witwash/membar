@@ -109,25 +109,20 @@ class _QuizDeckSheetState extends State<QuizDeckSheet> {
                   ? null
                   : () {
                       // The sheet's context is gone once it pops, so the
-                      // navigator and the bloc are captured first.
-                      final navigator = Navigator.of(context);
-                      final bloc = context.read<RecipesBloc>();
-                      navigator
+                      // navigator is captured first.
+                      final ids = [for (final recipe in deck) recipe.id];
+                      Navigator.of(context)
                         ..pop()
-                        ..push(QuizPage.route(bloc: bloc, recipes: deck));
+                        ..push(QuizPage.route(recipeIds: ids));
                     },
               child: Text(l10n.quizDeckStartLabel),
             ),
             FButton(
               variant: FButtonVariant.ghost,
               onPress: () {
-                final navigator = Navigator.of(context);
-                final route = QuizStatsPage.route(
-                  bloc: context.read<RecipesBloc>(),
-                );
-                navigator
+                Navigator.of(context)
                   ..pop()
-                  ..push(route);
+                  ..push(QuizStatsPage.route());
               },
               child: Text(l10n.quizDeckViewStatsLabel),
             ),

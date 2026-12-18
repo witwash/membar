@@ -9,10 +9,10 @@ import 'package:forui/forui.dart';
 FToasterEntry showRefusalToast(
   BuildContext context, {
   required String title,
-  required String description,
+  String? description,
 }) => showFToast(
   context: context,
   alignment: .bottomCenter,
   title: Text(title),
-  description: Text(description),
+  description: description == null ? null : Text(description),
 );

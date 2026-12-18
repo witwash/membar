@@ -25,10 +25,6 @@ extension PumpApp on WidgetTester {
     QuizStatsBloc? quizStatsBloc,
     CoverPhotoPicker? coverPhotoPicker,
   }) {
-    var home = widget;
-    if (recipesBloc != null) {
-      home = BlocProvider.value(value: recipesBloc, child: home);
-    }
     Widget app = MaterialApp(
       theme: membarMaterialTheme(Brightness.light),
       darkTheme: membarMaterialTheme(Brightness.dark),
@@ -38,9 +34,12 @@ extension PumpApp on WidgetTester {
       ],
       supportedLocales: AppLocalizations.supportedLocales,
       builder: (context, child) => MembarThemeScope(child: child!),
-      home: home,
+      home: widget,
     );
     // Above the navigator, as in `App`, so a pushed route can read them too.
+    if (recipesBloc != null) {
+      app = BlocProvider.value(value: recipesBloc, child: app);
+    }
     if (quizStatsBloc != null) {
       app = BlocProvider.value(value: quizStatsBloc, child: app);
     }

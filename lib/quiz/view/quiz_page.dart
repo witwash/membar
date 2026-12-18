@@ -7,35 +7,39 @@ import 'package:recipes_repository/recipes_repository.dart';
 
 /// A flash-card quiz over a snapshot of recipes.
 class QuizPage extends StatelessWidget {
-  /// Creates a [QuizPage].
-  const QuizPage({super.key});
+  /// Creates a [QuizPage] over the recipes carrying [recipeIds].
+  const QuizPage({required this.recipeIds, super.key});
 
-  /// The route that pushes a quiz over [recipes], re-providing [bloc] so the
-  /// cards can name their ingredients.
-  ///
-  /// The quiz records its answers through the [QuizStatsRepository] read from
-  /// the context the route is pushed from.
-  static Route<void> route({
-    required RecipesBloc bloc,
-    required List<Recipe> recipes,
-  }) {
+  /// The route that pushes a quiz over the recipes carrying [recipeIds], in
+  /// that order.
+  static Route<void> route({required List<String> recipeIds}) {
     return MaterialPageRoute<void>(
       settings: const RouteSettings(name: 'quiz'),
-      builder: (_) => MultiBlocProvider(
-        providers: [
-          BlocProvider.value(value: bloc),
-          BlocProvider(
-            create: (context) => QuizBloc(
-              recipes: recipes,
-              quizStatsRepository: context.read<QuizStatsRepository>(),
-            ),
-          ),
-        ],
-        child: const QuizPage(),
-      ),
+      builder: (_) => QuizPage(recipeIds: recipeIds),
     );
   }
 
+  /// The ids of the recipes in the deck, in the order they are dealt.
+  ///
+  /// An id that no longer resolves is left out; a deck left with none is
+  /// treated as missing.
+  final List<String> recipeIds;
+
   @override
-  Widget build(BuildContext context) => const QuizView();
+  Widget build(BuildContext context) {
+    return RecipesLookup<List<Recipe>>(
+      resolve: (state) {
+        final recipes = recipeIds.map(state.recipeById).nonNulls.toList();
+        return recipes.isEmpty ? null : recipes;
+      },
+      builder: (context, recipes) => BlocProvider(
+        // Answers are recorded through the repository `App` provides.
+        create: (context) => QuizBloc(
+          recipes: recipes,
+          quizStatsRepository: context.read<QuizStatsRepository>(),
+        ),
+        child: const QuizView(),
+      ),
+    );
+  }
 }

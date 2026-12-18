@@ -78,6 +78,19 @@ void main() {
       expect(context.read<CoverPhotoPicker>(), same(coverPhotoPicker));
     });
 
+    testWidgets('provides a recipes bloc subscribed to the repository '
+        'above the navigator', (tester) async {
+      await tester.pumpWidget(buildApp());
+      await tester.pump();
+
+      verify(recipesRepository.watch).called(1);
+      final navigator = tester.element(find.byType(Navigator));
+      expect(
+        navigator.read<RecipesBloc>().state.activeLibraryId,
+        cocktailsLibrary.id,
+      );
+    });
+
     testWidgets('provides a stats bloc subscribed to the repository', (
       tester,
     ) async {

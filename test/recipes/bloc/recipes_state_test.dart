@@ -170,6 +170,16 @@ void main() {
         });
       });
 
+      group('recipeById', () {
+        test('is the recipe carrying the id, in any library', () {
+          expect(schema.recipeById('r5')?.libraryId, coffeeLibrary.id);
+        });
+
+        test('is null for an unknown id', () {
+          expect(schema.recipeById('gone'), isNull);
+        });
+      });
+
       group('libraryNamed', () {
         test('is the library whose name matches, ignoring case and '
             'padding', () {

@@ -35,32 +35,47 @@ void main() {
     setUp(() {
       recipesBloc = _MockRecipesBloc();
       quizStatsRepository = _MockQuizStatsRepository();
-      when(() => recipesBloc.state).thenReturn(const RecipesState());
+      when(() => recipesBloc.state).thenReturn(
+        RecipesState(
+          status: RecipesStatus.success,
+          libraries: [cocktailsLibrary],
+          recipes: recipes,
+          activeLibraryId: cocktailsLibrary.id,
+        ),
+      );
       when(() => quizStatsRepository.record(any())).thenAnswer((_) async {});
     });
 
-    Future<void> openQuiz(WidgetTester tester) async {
+    Future<void> openQuiz(
+      WidgetTester tester, {
+      List<String>? recipeIds,
+      bool settle = true,
+    }) async {
+      final ids = recipeIds ?? [for (final recipe in recipes) recipe.id];
       await tester.pumpApp(
         Builder(
           builder: (context) => FButton(
             onPress: () =>
-                Navigator.of(context)
-                    .push(QuizPage.route(bloc: recipesBloc, recipes: recipes)),
+                Navigator.of(context).push(QuizPage.route(recipeIds: ids)),
             child: const Text('Open'),
           ),
         ),
+        recipesBloc: recipesBloc,
         quizStatsRepository: quizStatsRepository,
       );
 
       await tester.tap(find.text('Open'));
-      await tester.pumpAndSettle();
+      if (settle) {
+        await tester.pumpAndSettle();
+      } else {
+        // The progress bar never settles; this lets the push transition end.
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+      }
     }
 
     test('route is named quiz', () {
-      expect(
-        QuizPage.route(bloc: recipesBloc, recipes: recipes).settings.name,
-        'quiz',
-      );
+      expect(QuizPage.route(recipeIds: const []).settings.name, 'quiz');
     });
 
     testWidgets('renders QuizView over a quiz of the given recipes', (
@@ -71,7 +86,32 @@ void main() {
       expect(find.byType(QuizView), findsOneWidget);
       final context = tester.element(find.byType(QuizView));
       expect(context.read<QuizBloc>().state.deck, unorderedEquals(recipes));
-      expect(context.read<RecipesBloc>(), same(recipesBloc));
+    });
+
+    testWidgets('leaves out an id that no longer resolves', (tester) async {
+      await openQuiz(tester, recipeIds: [recipes.first.id, 'recipe-gone']);
+
+      final context = tester.element(find.byType(QuizView));
+      expect(context.read<QuizBloc>().state.deck, [recipes.first]);
+    });
+
+    testWidgets('pops with a toast when no id resolves', (tester) async {
+      await openQuiz(tester, recipeIds: ['recipe-gone']);
+
+      expect(find.byType(QuizPage), findsNothing);
+      expect(find.text('Open'), findsOneWidget);
+      expect(inToast('That item no longer exists.'), findsOneWidget);
+    });
+
+    testWidgets('waits for the recipes to load before resolving', (
+      tester,
+    ) async {
+      when(() => recipesBloc.state).thenReturn(const RecipesState());
+      await openQuiz(tester, settle: false);
+
+      expect(find.byType(QuizPage), findsOneWidget);
+      expect(find.byType(FProgress), findsOneWidget);
+      expect(find.byType(QuizView), findsNothing);
     });
 
     testWidgets('records grades through the repository in context', (
