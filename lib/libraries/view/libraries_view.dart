@@ -82,12 +82,7 @@ class _LibrariesViewState extends State<LibrariesView> {
 
   void _openFields(Library library) {
     _refusalToast?.dismiss();
-    Navigator.of(context).push(
-      LibraryFieldsPage.route(
-        bloc: context.read<RecipesBloc>(),
-        libraryId: library.id,
-      ),
-    );
+    Navigator.of(context).push(LibraryFieldsPage.route(libraryId: library.id));
   }
 
   void _edit([Library? library]) {

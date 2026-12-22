@@ -9,8 +9,9 @@ import 'package:membar/ui/ui.dart';
 
 /// Opens the [QuizDeckSheet], completing once it closes.
 ///
-/// The sheet's route sits above the provider `RecipesPage` created, so [bloc]
-/// is re-provided here.
+/// `App` provides [bloc] above the navigator, so the sheet's route could read
+/// it directly; it is still re-provided here until the overlays move off
+/// routes.
 Future<void> showQuizDeckSheet(
   BuildContext context, {
   required RecipesBloc bloc,
@@ -109,25 +110,20 @@ class _QuizDeckSheetState extends State<QuizDeckSheet> {
                   ? null
                   : () {
                       // The sheet's context is gone once it pops, so the
-                      // navigator and the bloc are captured first.
-                      final navigator = Navigator.of(context);
-                      final bloc = context.read<RecipesBloc>();
-                      navigator
+                      // navigator is captured first.
+                      final ids = [for (final recipe in deck) recipe.id];
+                      Navigator.of(context)
                         ..pop()
-                        ..push(QuizPage.route(bloc: bloc, recipes: deck));
+                        ..push(QuizPage.route(recipeIds: ids));
                     },
               child: Text(l10n.quizDeckStartLabel),
             ),
             FButton(
               variant: FButtonVariant.ghost,
               onPress: () {
-                final navigator = Navigator.of(context);
-                final route = QuizStatsPage.route(
-                  bloc: context.read<RecipesBloc>(),
-                );
-                navigator
+                Navigator.of(context)
                   ..pop()
-                  ..push(route);
+                  ..push(QuizStatsPage.route());
               },
               child: Text(l10n.quizDeckViewStatsLabel),
             ),

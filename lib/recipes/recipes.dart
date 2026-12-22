@@ -1,7 +1,9 @@
 export 'bloc/recipes_bloc.dart';
 export 'cubit/recipe_cover_cubit.dart';
 export 'view/recipe_details_page.dart';
+export 'view/recipe_details_view.dart';
 export 'view/recipe_editor_page.dart';
+export 'view/recipe_editor_view.dart';
 export 'view/recipes_page.dart';
 export 'view/recipes_view.dart';
 export 'widgets/ingredient_create_sheet.dart';
@@ -14,6 +16,7 @@ export 'widgets/recipe_cover_field.dart';
 export 'widgets/recipe_image.dart';
 export 'widgets/recipe_placeholder_image.dart';
 export 'widgets/recipe_tile.dart';
+export 'widgets/recipes_lookup.dart';
 export 'widgets/recipes_mutation_listener.dart';
 export 'widgets/required_field_label.dart';
 export 'widgets/schema_field_control.dart';

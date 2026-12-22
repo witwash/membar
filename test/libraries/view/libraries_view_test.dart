@@ -216,8 +216,7 @@ void main() {
     });
 
     group('fields', () {
-      testWidgets('opens the fields of a tapped library with the bloc '
-          're-provided', (tester) async {
+      testWidgets('opens the fields of a tapped library', (tester) async {
         await pumpView(tester, loaded);
 
         await tester.tap(find.text('Coffee'));
@@ -228,7 +227,6 @@ void main() {
           tester.widget<LibraryFieldsView>(fields).libraryId,
           coffeeLibrary.id,
         );
-        expect(tester.element(fields).read<RecipesBloc>(), same(recipesBloc));
       });
 
       testWidgets('dismisses the refusal once a library is opened', (

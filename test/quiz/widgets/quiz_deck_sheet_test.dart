@@ -82,6 +82,7 @@ void main() {
             child: const Text('Open'),
           ),
         ),
+        recipesBloc: recipesBloc,
         quizStatsRepository: quizStatsRepository,
         quizStatsBloc: quizStatsBloc,
       );

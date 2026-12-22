@@ -33,6 +33,27 @@ void main() {
       expect(inToast('Here is why.'), findsOneWidget);
     });
 
+    testWidgets('renders only the title when given no description', (
+      tester,
+    ) async {
+      await tester.pumpApp(
+        Builder(
+          builder: (context) => FButton(
+            onPress: () => showRefusalToast(context, title: 'Nope'),
+            child: const Text('Raise'),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Raise'));
+      await tester.pumpAndSettle();
+
+      expect(inToast('Nope'), findsOneWidget);
+      expect(
+        find.descendant(of: find.byType(FToast), matching: find.byType(Text)),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('shows the toast in the bottom half of the screen', (
       tester,
     ) async {
