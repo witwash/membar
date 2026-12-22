@@ -1,7 +1,8 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
-import 'package:membar/libraries/libraries.dart';
+import 'package:go_router/go_router.dart';
+import 'package:membar/app/app.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -13,9 +14,11 @@ class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
 void main() {
   group('LibrarySwitcher', () {
     late RecipesBloc recipesBloc;
+    late GoRouter goRouter;
 
     setUp(() {
       recipesBloc = _MockRecipesBloc();
+      goRouter = MockGoRouter();
       whenListen(
         recipesBloc,
         const Stream<RecipesState>.empty(),
@@ -29,6 +32,7 @@ void main() {
         activeLibrary: cocktailsLibrary,
       ),
       recipesBloc: recipesBloc,
+      goRouter: goRouter,
     );
 
     testWidgets('renders the active library name', (tester) async {
@@ -72,7 +76,7 @@ void main() {
           .called(1);
     });
 
-    testWidgets('closes the popover and pushes the libraries screen from the '
+    testWidgets('closes the popover and opens the libraries screen from the '
         'manage item', (tester) async {
       await pumpSwitcher(tester);
 
@@ -82,12 +86,7 @@ void main() {
       await tester.tap(find.text('Manage libraries…'));
       await tester.pumpAndSettle();
 
-      expect(find.byType(LibrariesPage), findsOneWidget);
-
-      await tester.tap(find.byType(FHeaderAction).first);
-      await tester.pumpAndSettle();
-
-      expect(find.byType(LibrariesPage), findsNothing);
+      verify(() => goRouter.go(const LibrariesRoute().location)).called(1);
       expect(find.text('Manage libraries…'), findsNothing);
     });
   });

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:membar/app/app.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/libraries/libraries.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -82,7 +83,7 @@ class _LibrariesViewState extends State<LibrariesView> {
 
   void _openFields(Library library) {
     _refusalToast?.dismiss();
-    Navigator.of(context).push(LibraryFieldsPage.route(libraryId: library.id));
+    LibraryFieldsRoute(libraryId: library.id).go(context);
   }
 
   void _edit([Library? library]) {

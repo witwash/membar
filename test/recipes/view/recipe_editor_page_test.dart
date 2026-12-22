@@ -40,19 +40,16 @@ void main() {
     });
 
     Future<void> openEditor(
-      WidgetTester tester, {
-      required String libraryId,
-      String? recipeId,
+      WidgetTester tester,
+      RecipeEditorPage page, {
       bool settle = true,
     }) async {
       await tester.pumpApp(
         Builder(
           builder: (context) => FButton(
-            onPress: () => RecipeEditorPage.open(
-              context,
-              libraryId: libraryId,
-              recipeId: recipeId,
-            ),
+            onPress: () =>
+                Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => page)),
             child: const Text('Open'),
           ),
         ),
@@ -69,15 +66,11 @@ void main() {
       }
     }
 
-    test('route is named recipe-editor', () {
-      expect(
-        RecipeEditorPage.route(libraryId: cocktailsLibrary.id).settings.name,
-        'recipe-editor',
-      );
-    });
-
     testWidgets('opens on a new recipe in the library', (tester) async {
-      await openEditor(tester, libraryId: cocktailsLibrary.id);
+      await openEditor(
+        tester,
+        RecipeEditorPage.add(libraryId: cocktailsLibrary.id),
+      );
 
       final view = tester.widget<RecipeEditorView>(
         find.byType(RecipeEditorView),
@@ -86,18 +79,14 @@ void main() {
       expect(view.recipe, isNull);
     });
 
-    testWidgets("opens on the recipe, keeping its photo's file", (
-      tester,
-    ) async {
-      await openEditor(
-        tester,
-        libraryId: cocktailsLibrary.id,
-        recipeId: negroni.id,
-      );
+    testWidgets("opens on the recipe in its library, keeping its photo's "
+        'file', (tester) async {
+      await openEditor(tester, RecipeEditorPage.edit(recipeId: negroni.id));
 
       final view = tester.widget<RecipeEditorView>(
         find.byType(RecipeEditorView),
       );
+      expect(view.library, cocktailsLibrary);
       expect(view.recipe, negroni);
       final context = tester.element(find.byType(RecipeEditorView));
       expect(
@@ -107,7 +96,10 @@ void main() {
     });
 
     testWidgets('pops with a toast when the library is gone', (tester) async {
-      await openEditor(tester, libraryId: 'library-gone');
+      await openEditor(
+        tester,
+        const RecipeEditorPage.add(libraryId: 'library-gone'),
+      );
 
       expect(find.byType(RecipeEditorPage), findsNothing);
       expect(find.text('Open'), findsOneWidget);
@@ -117,25 +109,19 @@ void main() {
     testWidgets('pops with a toast when the recipe is gone', (tester) async {
       await openEditor(
         tester,
-        libraryId: cocktailsLibrary.id,
-        recipeId: 'recipe-gone',
+        const RecipeEditorPage.edit(recipeId: 'recipe-gone'),
       );
 
       expect(find.byType(RecipeEditorPage), findsNothing);
       expect(inToast('That item no longer exists.'), findsOneWidget);
     });
 
-    testWidgets('pops with a toast when the recipe is in another library', (
+    testWidgets("pops with a toast when the recipe's library is gone", (
       tester,
     ) async {
-      when(() => recipesBloc.state).thenReturn(
-        loaded.copyWith(libraries: [cocktailsLibrary, coffeeLibrary]),
-      );
-      await openEditor(
-        tester,
-        libraryId: coffeeLibrary.id,
-        recipeId: negroni.id,
-      );
+      when(() => recipesBloc.state)
+          .thenReturn(loaded.copyWith(libraries: [coffeeLibrary]));
+      await openEditor(tester, RecipeEditorPage.edit(recipeId: negroni.id));
 
       expect(find.byType(RecipeEditorPage), findsNothing);
       expect(inToast('That item no longer exists.'), findsOneWidget);
@@ -145,7 +131,11 @@ void main() {
       tester,
     ) async {
       when(() => recipesBloc.state).thenReturn(const RecipesState());
-      await openEditor(tester, libraryId: cocktailsLibrary.id, settle: false);
+      await openEditor(
+        tester,
+        RecipeEditorPage.add(libraryId: cocktailsLibrary.id),
+        settle: false,
+      );
 
       expect(find.byType(RecipeEditorPage), findsOneWidget);
       expect(find.byType(FProgress), findsOneWidget);

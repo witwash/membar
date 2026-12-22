@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/widgets.dart';
 import 'package:membar/libraries/libraries.dart';
 import 'package:membar/recipes/recipes.dart';
 
@@ -9,11 +9,6 @@ import 'package:membar/recipes/recipes.dart';
 class LibrariesPage extends StatelessWidget {
   /// Creates a [LibrariesPage].
   const LibrariesPage({super.key});
-
-  /// The route that pushes this page.
-  static Route<void> route() {
-    return MaterialPageRoute<void>(builder: (_) => const LibrariesPage());
-  }
 
   @override
   Widget build(BuildContext context) => const LibrariesView();

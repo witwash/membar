@@ -5,6 +5,7 @@ import 'package:forui/forui.dart';
 import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/app/app.dart';
+import 'package:membar/ingredients/ingredients.dart';
 import 'package:membar/logging/logging.dart';
 import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -158,6 +159,23 @@ void main() {
         expect(context.luiTheme, equals(const LuiThemeData.dark()));
         expect(FTheme.of(context).colors, equals(FColors.neutralDark));
       });
+
+      testWidgets('keeps the navigation stack through a rebuild on a new '
+          'brightness', (tester) async {
+        await pumpWithPlatform(tester, Brightness.light);
+        await tester.pump();
+        const IngredientsRoute().go(tester.element(find.byType(RecipesPage)));
+        await tester.pumpAndSettle();
+
+        tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+        await tester.pumpWidget(buildApp());
+        await tester.pumpAndSettle();
+
+        expect(find.byType(IngredientsPage), findsOneWidget);
+        expect(find.byType(RecipesPage, skipOffstage: false), findsOneWidget);
+        final context = tester.element(find.byType(IngredientsPage));
+        expect(context.luiTheme, equals(const LuiThemeData.dark()));
+      });
     });
 
     testWidgets('logs navigation when given a talker', (tester) async {
@@ -165,17 +183,16 @@ void main() {
       await tester.pumpWidget(buildApp(talker: talker));
 
       expect(
-        talker.history.whereType<RouteLog>(),
-        isNotEmpty,
-        reason: 'the home route push should have been logged',
+        talker.history.whereType<RouteLog>().map((log) => log.message),
+        contains('pushed recipes'),
       );
     });
 
     testWidgets('observes nothing when given no talker', (tester) async {
       await tester.pumpWidget(buildApp());
 
-      final navigator = tester.widget<MaterialApp>(find.byType(MaterialApp));
-      expect(navigator.navigatorObservers, isEmpty);
+      final navigator = tester.widget<Navigator>(find.byType(Navigator));
+      expect(navigator.observers, isEmpty);
     });
   });
 }

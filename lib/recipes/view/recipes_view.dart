@@ -1,12 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
-import 'package:membar/ingredients/ingredients.dart';
+import 'package:membar/app/app.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/quiz/quiz.dart';
 import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/recipes/recipes.dart';
-import 'package:membar/starter_catalog/starter_catalog.dart';
 import 'package:membar/ui/ui.dart';
 import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 import 'package:recipes_repository/recipes_repository.dart';
@@ -36,8 +37,7 @@ class RecipesView extends StatelessWidget {
             FHeaderAction(
               icon: const Icon(FLucideIcons.carrot),
               semanticsLabel: l10n.ingredientsOpenLabel,
-              onPress: () =>
-                  Navigator.of(context).push(IngredientsPage.route()),
+              onPress: () => const IngredientsRoute().go(context),
             ),
             if (library.template != null)
               FHeaderAction(
@@ -48,8 +48,7 @@ class RecipesView extends StatelessWidget {
             FHeaderAction(
               icon: const Icon(FLucideIcons.plus),
               semanticsLabel: l10n.recipeAddLabel,
-              onPress: () =>
-                  RecipeEditorPage.open(context, libraryId: library.id),
+              onPress: () => RecipeNewRoute(libraryId: library.id).go(context),
             ),
           ],
         ],
@@ -124,10 +123,9 @@ class _RecipeList extends StatelessWidget {
                         // nothing does not, and offering one there would
                         // misread as "nothing exists".
                         onAdd: libraryRecipes.isEmpty
-                            ? () => RecipeEditorPage.open(
-                                context,
-                                libraryId: library.id,
-                              )
+                            ? () =>
+                                  RecipeNewRoute(libraryId: library.id)
+                                      .go(context)
                             : null,
                         onBrowse: switch ((
                           libraryRecipes.isEmpty,
@@ -182,9 +180,7 @@ class _RecipeListTile extends StatelessWidget {
       recipe: recipe,
       imagePath: imagePath,
       problematic: problematic,
-      onPress: () =>
-          Navigator.of(context)
-              .push(RecipeDetailsPage.route(recipeId: recipe.id)),
+      onPress: () => RecipeDetailsRoute(recipeId: recipe.id).go(context),
     );
   }
 }
@@ -305,6 +301,9 @@ class _EmptyState extends StatelessWidget {
   }
 }
 
+// Pushed rather than gone to: the catalog sits under `libraries` in the
+// route tree, and `go` would put the libraries screen behind it, so back
+// would no longer return to this list.
 void _openStarterCatalog(BuildContext context, String libraryId) {
-  Navigator.of(context).push(StarterCatalogPage.route(libraryId: libraryId));
+  unawaited(StarterCatalogRoute(libraryId: libraryId).push<void>(context));
 }
