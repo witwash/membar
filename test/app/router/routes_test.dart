@@ -40,6 +40,11 @@ void main() {
       libraryId: cocktailsLibrary.id,
       name: 'Negroni',
     );
+    final daiquiri = Recipe(
+      id: 'recipe-daiquiri',
+      libraryId: cocktailsLibrary.id,
+      name: 'Daiquiri',
+    );
 
     setUp(() {
       recipesRepository = _MockRecipesRepository();
@@ -48,7 +53,7 @@ void main() {
         (_) => Stream.value(
           RecipesSnapshot(
             libraries: [cocktailsLibrary],
-            recipes: [negroni],
+            recipes: [negroni, daiquiri],
             ingredientLibraries: [cocktailsPantry],
             ingredients: const [],
             activeLibraryId: cocktailsLibrary.id,
@@ -64,10 +69,15 @@ void main() {
       talker = Talker(settings: TalkerSettings(useConsoleLogs: false));
     });
 
-    setUpAll(() => registerFallbackValue(LibraryTemplate.cocktails));
+    setUpAll(() {
+      registerFallbackValue(LibraryTemplate.cocktails);
+      registerFallbackValue(
+        CardOutcome(recipeId: '', remembered: true, answeredAt: DateTime(2026)),
+      );
+    });
 
     /// Pumps the real app on its recipe list and returns its router.
-    Future<GoRouter> pumpApp(WidgetTester tester) async {
+    Future<GoRouter> pumpRealApp(WidgetTester tester) async {
       await tester.pumpWidget(
         App(
           recipesRepository: recipesRepository,
@@ -83,31 +93,6 @@ void main() {
 
     Iterable<String> routeLogs() =>
         talker.history.whereType<RouteLog>().map((log) => log.message ?? '');
-
-    test('every route is named', () {
-      final names = <String?>[];
-      void collect(List<RouteBase> routes) {
-        for (final route in routes.cast<GoRoute>()) {
-          names.add(route.name);
-          collect(route.routes);
-        }
-      }
-
-      collect($appRoutes);
-
-      expect(names, [
-        'recipes',
-        'recipe-new',
-        'recipe-details',
-        'recipe-edit',
-        'libraries',
-        'library-fields',
-        'starter-catalog',
-        'ingredients',
-        'quiz',
-        'quiz-stats',
-      ]);
-    });
 
     for (final (route, name, location, matches)
         in <(GoRouteData, String, String, bool Function(Widget page))>[
@@ -180,7 +165,7 @@ void main() {
         tester,
       ) async {
         expect(route.location, location);
-        final router = await pumpApp(tester);
+        final router = await pumpRealApp(tester);
 
         router.go(location);
         await tester.pumpAndSettle();
@@ -193,7 +178,7 @@ void main() {
     testWidgets('/ opens the recipe list and logs it as recipes', (
       tester,
     ) async {
-      await pumpApp(tester);
+      await pumpRealApp(tester);
 
       expect(const RecipesRoute().location, '/');
       expect(find.byType(RecipesPage), findsOneWidget);
@@ -201,7 +186,7 @@ void main() {
     });
 
     testWidgets('a quiz location without ids opens no quiz', (tester) async {
-      final router = await pumpApp(tester);
+      final router = await pumpRealApp(tester);
 
       router.go(const QuizRoute().location);
       await tester.pumpAndSettle();
@@ -213,7 +198,7 @@ void main() {
     testWidgets('a nested route stacks its parents, so back walks up them', (
       tester,
     ) async {
-      final router = await pumpApp(tester);
+      final router = await pumpRealApp(tester);
 
       router.go(RecipeEditRoute(recipeId: negroni.id).location);
       await tester.pumpAndSettle();
@@ -231,7 +216,7 @@ void main() {
 
     testWidgets('the starter catalog opened from the recipe list backs out to '
         'the list', (tester) async {
-      await pumpApp(tester);
+      await pumpRealApp(tester);
 
       await tester.tap(find.bySemanticsLabel('Browse starter recipes'));
       await tester.pumpAndSettle();
@@ -248,7 +233,7 @@ void main() {
     testWidgets("system back asks before discarding the editor's changes", (
       tester,
     ) async {
-      final router = await pumpApp(tester);
+      final router = await pumpRealApp(tester);
       router.go(RecipeNewRoute(libraryId: cocktailsLibrary.id).location);
       await tester.pumpAndSettle();
 
@@ -267,6 +252,30 @@ void main() {
 
       expect(find.text('Discard changes?'), findsOneWidget);
       expect(find.byType(RecipeEditorPage), findsOneWidget);
+    });
+
+    testWidgets('system back asks before leaving a graded quiz, and Leave '
+        'returns to the list', (tester) async {
+      when(() => quizStatsRepository.record(any())).thenAnswer((_) async {});
+      final router = await pumpRealApp(tester);
+      router.go(QuizRoute(ids: [negroni.id, daiquiri.id]).location);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Tap to reveal'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Remembered'));
+      await tester.pumpAndSettle();
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      expect(find.text('Leave the quiz?'), findsOneWidget);
+      expect(find.byType(QuizPage), findsOneWidget);
+
+      await tester.tap(find.text('Leave'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(QuizPage), findsNothing);
+      expect(find.byType(RecipesPage), findsOneWidget);
     });
   });
 }

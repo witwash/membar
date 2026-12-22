@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
-import 'package:membar/app/app.dart';
+import 'package:membar/app/router/routes.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/libraries/libraries.dart';
 import 'package:membar/recipes/recipes.dart';
