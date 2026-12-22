@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/widgets.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 
@@ -7,14 +7,6 @@ import 'package:recipes_repository/recipes_repository.dart';
 class RecipeDetailsPage extends StatelessWidget {
   /// Creates a [RecipeDetailsPage] for the recipe carrying [recipeId].
   const RecipeDetailsPage({required this.recipeId, super.key});
-
-  /// The route that pushes the details of the recipe carrying [recipeId].
-  static Route<void> route({required String recipeId}) {
-    return MaterialPageRoute<void>(
-      settings: const RouteSettings(name: 'recipe-details'),
-      builder: (_) => RecipeDetailsPage(recipeId: recipeId),
-    );
-  }
 
   /// The id of the recipe shown.
   final String recipeId;

@@ -153,7 +153,9 @@ void main() {
       await tester.pumpApp(
         Builder(
           builder: (context) => FButton(
-            onPress: () => Navigator.of(context).push(QuizStatsPage.route()),
+            onPress: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const QuizStatsPage()),
+            ),
             child: const Text('Open'),
           ),
         ),

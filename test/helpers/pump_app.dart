@@ -2,6 +2,7 @@ import 'package:cover_photo_picker/cover_photo_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/app/app.dart';
 import 'package:membar/l10n/l10n.dart';
@@ -16,6 +17,9 @@ extension PumpApp on WidgetTester {
   /// forui themes for the platform brightness, the toaster and tooltip
   /// group, both sets of localization delegates, and the repositories and
   /// blocs a recipe screen expects above it.
+  ///
+  /// [goRouter], usually a `MockGoRouter`, is what the typed routes navigate
+  /// through, so a test can verify where a tap leads.
   Future<void> pumpApp(
     Widget widget, {
     RecipesRepository? recipesRepository,
@@ -24,6 +28,7 @@ extension PumpApp on WidgetTester {
     RecipesBloc? recipesBloc,
     QuizStatsBloc? quizStatsBloc,
     CoverPhotoPicker? coverPhotoPicker,
+    GoRouter? goRouter,
   }) {
     Widget app = MaterialApp(
       theme: membarMaterialTheme(Brightness.light),
@@ -37,6 +42,9 @@ extension PumpApp on WidgetTester {
       home: widget,
     );
     // Above the navigator, as in `App`, so a pushed route can read them too.
+    if (goRouter != null) {
+      app = InheritedGoRouter(goRouter: goRouter, child: app);
+    }
     if (recipesBloc != null) {
       app = BlocProvider.value(value: recipesBloc, child: app);
     }

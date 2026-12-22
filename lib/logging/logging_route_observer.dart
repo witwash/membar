@@ -4,8 +4,8 @@ import 'package:talker/talker.dart';
 
 /// Reports every navigation change to [talker], by route name.
 ///
-/// A route with no name logs as its type, which every screen in this app
-/// shares — so the recipe screens name theirs.
+/// Every route in the app's route tree is named, so a screen logs by that
+/// name; an unnamed route, such as a sheet, logs as unnamed.
 class LoggingRouteObserver extends NavigatorObserver {
   /// Creates a [LoggingRouteObserver] logging through [talker].
   LoggingRouteObserver(this.talker);

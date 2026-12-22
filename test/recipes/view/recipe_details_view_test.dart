@@ -1,10 +1,11 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
-import 'package:cover_photo_picker/cover_photo_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:membar/app/app.dart';
 import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:mocktail/mocktail.dart';
@@ -12,8 +13,6 @@ import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 
 import '../../helpers/helpers.dart';
-
-class _MockCoverPhotoPicker extends Mock implements CoverPhotoPicker;
 
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
     implements RecipesBloc;
@@ -50,6 +49,7 @@ void main() {
     );
 
     late StreamController<RecipesState> states;
+    late GoRouter goRouter;
 
     setUp(() {
       recipesBloc = _MockRecipesBloc();
@@ -57,6 +57,7 @@ void main() {
       when(() => quizStatsBloc.state).thenReturn(const QuizStatsState());
       states = StreamController<RecipesState>.broadcast();
       addTearDown(states.close);
+      goRouter = MockGoRouter();
       whenListen(
         recipesBloc,
         states.stream,
@@ -75,8 +76,7 @@ void main() {
       RecipeDetailsView(recipe: recipe, library: library),
       recipesBloc: recipesBloc,
       quizStatsBloc: quizStatsBloc,
-      // Opening the editor creates its cover cubit from the picker.
-      coverPhotoPicker: _MockCoverPhotoPicker(),
+      goRouter: goRouter,
     );
 
     /// Pumps details on a pushed route, so popping it can be observed.
@@ -322,16 +322,10 @@ void main() {
       await pumpDetails(tester, recipe: negroni, library: cocktailsLibrary);
 
       await tester.tap(find.bySemanticsLabel('Edit recipe'));
-      // The mocked bloc never loads, so the editor waits behind a progress
-      // bar that never settles; this lets the push transition end.
-      await tester.pump();
-      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
 
-      final editor = tester.widget<RecipeEditorPage>(
-        find.byType(RecipeEditorPage),
-      );
-      expect(editor.libraryId, cocktailsLibrary.id);
-      expect(editor.recipeId, negroni.id);
+      verify(() => goRouter.go(RecipeEditRoute(recipeId: negroni.id).location))
+          .called(1);
     });
 
     group('delete', () {

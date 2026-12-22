@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:membar/app/router/routes.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/quiz/quiz.dart';
 import 'package:membar/quiz_stats/quiz_stats.dart';
@@ -108,29 +110,28 @@ class _QuizDeckSheetState extends State<QuizDeckSheet> {
             FButton(
               onPress: deck.isEmpty
                   ? null
-                  : () {
-                      // The sheet's context is gone once it pops, so the
-                      // navigator is captured first.
-                      final ids = [for (final recipe in deck) recipe.id];
-                      Navigator.of(context)
-                        ..pop()
-                        ..push(QuizPage.route(recipeIds: ids));
-                    },
+                  : () => _closeAndGo(
+                      QuizRoute(ids: [for (final recipe in deck) recipe.id]),
+                    ),
               child: Text(l10n.quizDeckStartLabel),
             ),
             FButton(
               variant: FButtonVariant.ghost,
-              onPress: () {
-                Navigator.of(context)
-                  ..pop()
-                  ..push(QuizStatsPage.route());
-              },
+              onPress: () => _closeAndGo(const QuizStatsRoute()),
               child: Text(l10n.quizDeckViewStatsLabel),
             ),
           ],
         ),
       ),
     );
+  }
+
+  // The sheet's context is gone once it pops, so the router is captured
+  // first.
+  void _closeAndGo(GoRouteData route) {
+    final router = GoRouter.of(context);
+    Navigator.of(context).pop();
+    router.go(route.location);
   }
 
   static String _modeLabel(AppLocalizations l10n, QuizDeckMode mode) =>

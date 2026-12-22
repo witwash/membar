@@ -1,7 +1,9 @@
 import 'package:cover_photo_picker/cover_photo_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:membar/app/router/routes.dart';
 import 'package:membar/app/theme/membar_theme.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/logging/logging.dart';
@@ -13,9 +15,10 @@ import 'package:starter_recipes_repository/starter_recipes_repository.dart';
 import 'package:talker/talker.dart';
 
 /// The themes every screen renders under, which follow the platform
-/// brightness, the repositories above it, and the one [RecipesBloc] and
-/// [QuizStatsBloc] that back every recipe and stats screen.
-class App extends StatelessWidget {
+/// brightness, the repositories above it, the one [RecipesBloc] and
+/// [QuizStatsBloc] that back every recipe and stats screen, and the router
+/// that opens every screen.
+class App extends StatefulWidget {
   /// Creates an [App] backed by [recipesRepository],
   /// [starterRecipesRepository] and [quizStatsRepository], picking photos
   /// through [coverPhotoPicker] and logging through [talker].
@@ -47,13 +50,33 @@ class App extends StatelessWidget {
   final Talker? talker;
 
   @override
+  State<App> createState() => _AppState();
+}
+
+class _AppState extends State<App> {
+  // Created once, so a rebuild above the navigator, such as a theme change,
+  // keeps the navigation stack.
+  late final GoRouter _router = GoRouter(
+    routes: $appRoutes,
+    observers: [
+      if (widget.talker case final talker?) LoggingRouteObserver(talker),
+    ],
+  );
+
+  @override
+  void dispose() {
+    _router.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return MultiRepositoryProvider(
       providers: [
-        RepositoryProvider.value(value: recipesRepository),
-        RepositoryProvider.value(value: starterRecipesRepository),
-        RepositoryProvider.value(value: quizStatsRepository),
-        RepositoryProvider.value(value: coverPhotoPicker),
+        RepositoryProvider.value(value: widget.recipesRepository),
+        RepositoryProvider.value(value: widget.starterRecipesRepository),
+        RepositoryProvider.value(value: widget.quizStatsRepository),
+        RepositoryProvider.value(value: widget.coverPhotoPicker),
       ],
       // Above the navigator, so every pushed route reads the same blocs
       // without re-providing them.
@@ -75,7 +98,8 @@ class App extends StatelessWidget {
             )..add(const QuizStatsSubscriptionRequested()),
           ),
         ],
-        child: MaterialApp(
+        child: MaterialApp.router(
+          routerConfig: _router,
           theme: membarMaterialTheme(Brightness.light),
           darkTheme: membarMaterialTheme(Brightness.dark),
           localizationsDelegates: const [
@@ -83,11 +107,7 @@ class App extends StatelessWidget {
             ...FLocalizations.localizationsDelegates,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
-          navigatorObservers: [
-            if (talker case final talker?) LoggingRouteObserver(talker),
-          ],
           builder: (context, child) => MembarThemeScope(child: child!),
-          home: const RecipesPage(),
         ),
       ),
     );
