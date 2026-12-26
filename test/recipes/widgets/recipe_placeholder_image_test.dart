@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/recipes/recipes.dart';
 
 import '../../helpers/helpers.dart';
@@ -10,7 +10,7 @@ void main() {
     testWidgets('always renders the placeholder icon', (tester) async {
       await tester.pumpApp(const RecipePlaceholderImage());
 
-      expect(find.byIcon(FLucideIcons.image), findsOneWidget);
+      expect(find.byIcon(LuiIcons.image), findsOneWidget);
     });
 
     testWidgets('carries an accessible label', (tester) async {

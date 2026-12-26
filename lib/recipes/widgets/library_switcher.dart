@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/app/router/routes.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -45,7 +46,7 @@ class LibrarySwitcher extends StatelessWidget {
                 suffix: library.id == activeLibrary.id
                     ? Semantics(
                         label: l10n.recipesActiveLibraryLabel,
-                        child: const Icon(FLucideIcons.check),
+                        child: const Icon(LuiIcons.check),
                       )
                     : null,
                 onPress: () {
@@ -78,7 +79,7 @@ class LibrarySwitcher extends StatelessWidget {
             Text(activeLibrary.name, style: theme.typography.body.lg),
             const SizedBox(width: 4),
             Icon(
-              FLucideIcons.chevronsUpDown,
+              LuiIcons.caretUpDown,
               size: 16,
               color: theme.colors.mutedForeground,
             ),

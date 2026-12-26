@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/quiz/quiz.dart';
@@ -121,14 +122,14 @@ class _PassState extends State<_Pass> {
             Expanded(
               child: FButton(
                 variant: FButtonVariant.outline,
-                prefix: const Icon(FLucideIcons.x),
+                prefix: const Icon(LuiIcons.x),
                 onPress: flipped ? () => _grade(remembered: false) : null,
                 child: Text(l10n.quizForgotLabel),
               ),
             ),
             Expanded(
               child: FButton(
-                prefix: const Icon(FLucideIcons.check),
+                prefix: const Icon(LuiIcons.check),
                 onPress: flipped ? () => _grade(remembered: true) : null,
                 child: Text(l10n.quizRememberedLabel),
               ),

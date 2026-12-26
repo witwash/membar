@@ -1,7 +1,7 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:quiz_stats_repository/quiz_stats_repository.dart';
@@ -49,7 +49,7 @@ void main() {
     ) async {
       await pumpSection(tester, statsOf(recipeId, [false, true]));
 
-      expect(iconsInOrder(tester), [FLucideIcons.x, FLucideIcons.check]);
+      expect(iconsInOrder(tester), [LuiIcons.x, LuiIcons.check]);
       expect(
         find.bySemanticsLabel(
           'Recent answers, oldest first: missed, remembered',
@@ -69,11 +69,11 @@ void main() {
       );
 
       expect(iconsInOrder(tester), [
-        FLucideIcons.check,
-        FLucideIcons.x,
-        FLucideIcons.check,
-        FLucideIcons.check,
-        FLucideIcons.x,
+        LuiIcons.check,
+        LuiIcons.x,
+        LuiIcons.check,
+        LuiIcons.check,
+        LuiIcons.x,
       ]);
       expect(
         find.bySemanticsLabel(

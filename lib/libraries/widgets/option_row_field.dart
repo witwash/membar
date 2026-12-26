@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/ui/ui.dart';
 
@@ -88,7 +89,7 @@ class OptionRowField extends StatelessWidget {
         FButton.icon(
           onPress: onRemove,
           semanticsLabel: l10n.fieldEditorRemoveOptionLabel(number),
-          child: const Icon(FLucideIcons.x),
+          child: const Icon(LuiIcons.x),
         ),
       ],
     );

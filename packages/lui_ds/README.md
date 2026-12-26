@@ -90,7 +90,28 @@ and the purity check enforces it.
 semantic label for an icon button, takes it as a required parameter, and the
 app passes it from its ARB files.
 
+## Icons
+
+`LuiIcons` holds the Phosphor icons Membar uses, in the regular weight, as
+plain `IconData` for the widgets-layer `Icon`:
+
+```dart
+const Icon(LuiIcons.plus);
+```
+
+The font is vendored rather than taken from `phosphor_flutter`, whose last
+release subclasses `IconData` and imports Material, so it does not build on
+Flutter 3.50. To add an icon, copy its codepoint from `src/regular/style.css`
+in `@phosphor-icons/web` 2.1.2, add it to `LuiIcons`, its test and the icons
+foundations page. The test fails when the bundled font has no glyph for a
+codepoint.
+
 ## Fonts
 
 Inter 4.1 Regular and Medium are bundled in `assets/fonts/` under the SIL Open
 Font License 1.1 (`assets/fonts/OFL.txt`).
+
+Phosphor 2.1.2 Regular (`assets/fonts/Phosphor-Regular.ttf`, from
+`@phosphor-icons/web`) is bundled under the MIT License
+(`assets/fonts/Phosphor-LICENSE.txt`). Release builds tree-shake it to the
+icons the app uses.

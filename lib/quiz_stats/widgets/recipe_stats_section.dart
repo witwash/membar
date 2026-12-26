@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/ui/ui.dart';
@@ -56,9 +57,9 @@ class RecipeStatsSection extends StatelessWidget {
                 children: [
                   for (final answer in stats.recent)
                     if (answer.remembered)
-                      const Icon(FLucideIcons.check)
+                      const Icon(LuiIcons.check)
                     else
-                      Icon(FLucideIcons.x, color: theme.colors.destructive),
+                      Icon(LuiIcons.x, color: theme.colors.destructive),
                 ],
               ),
             ),

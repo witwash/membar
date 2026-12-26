@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
 import 'package:intl/intl.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -153,7 +154,7 @@ class _RecipeEditorViewState extends State<RecipeEditorView> {
             ],
             suffixes: [
               FHeaderAction(
-                icon: const Icon(FLucideIcons.check),
+                icon: const Icon(LuiIcons.check),
                 semanticsLabel: l10n.recipeEditorSaveLabel,
                 onPress: saving || picking ? null : _save,
               ),
@@ -444,7 +445,7 @@ class _IngredientsSection extends StatelessWidget {
           ),
         FButton(
           variant: FButtonVariant.outline,
-          prefix: const Icon(FLucideIcons.plus),
+          prefix: const Icon(LuiIcons.plus),
           onPress: onAdd,
           child: Text(l10n.recipeEditorAddIngredientLabel),
         ),
@@ -482,7 +483,7 @@ class _StepsSection extends StatelessWidget {
           ),
         FButton(
           variant: FButtonVariant.outline,
-          prefix: const Icon(FLucideIcons.plus),
+          prefix: const Icon(LuiIcons.plus),
           onPress: onAdd,
           child: Text(l10n.recipeEditorAddStepLabel),
         ),

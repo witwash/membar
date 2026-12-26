@@ -13,6 +13,8 @@
 
 import 'package:lui_ds_widgetbook/widgetbook/use_cases/foundations/color_roles.dart'
     as _lui_ds_widgetbook_widgetbook_use_cases_foundations_color_roles;
+import 'package:lui_ds_widgetbook/widgetbook/use_cases/foundations/icons.dart'
+    as _lui_ds_widgetbook_widgetbook_use_cases_foundations_icons;
 import 'package:lui_ds_widgetbook/widgetbook/use_cases/foundations/radii.dart'
     as _lui_ds_widgetbook_widgetbook_use_cases_foundations_radii;
 import 'package:lui_ds_widgetbook/widgetbook/use_cases/foundations/shadows.dart'
@@ -35,6 +37,16 @@ final directories = <_widgetbook.WidgetbookNode>[
             builder:
                 _lui_ds_widgetbook_widgetbook_use_cases_foundations_color_roles
                     .colorRoles,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'LuiIcons',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'icons',
+            builder:
+                _lui_ds_widgetbook_widgetbook_use_cases_foundations_icons.icons,
           ),
         ],
       ),

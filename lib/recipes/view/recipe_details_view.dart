@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/app/router/routes.dart';
 import 'package:membar/l10n/l10n.dart';
@@ -64,12 +65,12 @@ class _RecipeDetailsViewState extends State<RecipeDetailsView> {
           ],
           suffixes: [
             FHeaderAction(
-              icon: const Icon(FLucideIcons.pencil),
+              icon: const Icon(LuiIcons.pencilSimple),
               semanticsLabel: l10n.recipeEditLabel,
               onPress: () => RecipeEditRoute(recipeId: recipe.id).go(context),
             ),
             FHeaderAction(
-              icon: const Icon(FLucideIcons.trash2),
+              icon: const Icon(LuiIcons.trash),
               semanticsLabel: l10n.recipeDeleteLabel,
               onPress: () => unawaited(_delete(recipe)),
             ),

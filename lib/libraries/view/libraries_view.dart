@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/app/router/routes.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/libraries/libraries.dart';
@@ -39,7 +40,7 @@ class _LibrariesViewState extends State<LibrariesView> {
         ],
         suffixes: [
           FHeaderAction(
-            icon: const Icon(FLucideIcons.plus),
+            icon: const Icon(LuiIcons.plus),
             semanticsLabel: l10n.librariesAddLabel,
             onPress: _edit,
           ),
@@ -64,13 +65,13 @@ class _LibrariesViewState extends State<LibrariesView> {
                   variant: FButtonVariant.ghost,
                   semanticsLabel: l10n.librariesRenameLabel(library.name),
                   onPress: () => _edit(library),
-                  child: const Icon(FLucideIcons.pencil),
+                  child: const Icon(LuiIcons.pencilSimple),
                 ),
                 FButton.icon(
                   variant: FButtonVariant.ghost,
                   semanticsLabel: l10n.librariesDeleteLabel(library.name),
                   onPress: () => _delete(library),
-                  child: const Icon(FLucideIcons.trash2),
+                  child: const Icon(LuiIcons.trash),
                 ),
               ],
             ),

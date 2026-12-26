@@ -4,6 +4,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:recipes_repository/recipes_repository.dart';
@@ -143,7 +144,7 @@ class _IngredientPickerState extends State<IngredientPicker> {
         ),
       FAutocompleteItem.raw(
         value: CreateOption(query),
-        prefix: const Icon(FLucideIcons.plus),
+        prefix: const Icon(LuiIcons.plus),
         child: Text(l10n.ingredientPickerCreateLabel),
       ),
     ];

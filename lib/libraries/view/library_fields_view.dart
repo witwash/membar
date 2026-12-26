@@ -4,6 +4,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/libraries/libraries.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -61,19 +62,19 @@ class _LibraryFieldsViewState extends State<LibraryFieldsView> {
               if (library != null)
                 if (_reordering)
                   FHeaderAction(
-                    icon: const Icon(FLucideIcons.check),
+                    icon: const Icon(LuiIcons.check),
                     semanticsLabel: l10n.libraryFieldsReorderDoneLabel,
                     onPress: () => setState(() => _reordering = false),
                   )
                 else ...[
                   if (fields.length > 1)
                     FHeaderAction(
-                      icon: const Icon(FLucideIcons.arrowUpDown),
+                      icon: const Icon(LuiIcons.arrowsDownUp),
                       semanticsLabel: l10n.libraryFieldsReorderLabel,
                       onPress: () => setState(() => _reordering = true),
                     ),
                   FHeaderAction(
-                    icon: const Icon(FLucideIcons.plus),
+                    icon: const Icon(LuiIcons.plus),
                     semanticsLabel: l10n.libraryFieldsAddLabel,
                     onPress: () => _edit(library),
                   ),
@@ -113,7 +114,7 @@ class _LibraryFieldsViewState extends State<LibraryFieldsView> {
                                           ),
                                       onPress: () =>
                                           unawaited(_delete(library, field)),
-                                      child: const Icon(FLucideIcons.trash2),
+                                      child: const Icon(LuiIcons.trash),
                                     ),
                               onPress: _reordering
                                   ? null
@@ -224,13 +225,13 @@ class _MoveButtons extends StatelessWidget {
           variant: FButtonVariant.ghost,
           semanticsLabel: l10n.libraryFieldsMoveUpLabel(field.label),
           onPress: onMoveUp,
-          child: const Icon(FLucideIcons.arrowUp),
+          child: const Icon(LuiIcons.arrowUp),
         ),
         FButton.icon(
           variant: FButtonVariant.ghost,
           semanticsLabel: l10n.libraryFieldsMoveDownLabel(field.label),
           onPress: onMoveDown,
-          child: const Icon(FLucideIcons.arrowDown),
+          child: const Icon(LuiIcons.arrowDown),
         ),
       ],
     );

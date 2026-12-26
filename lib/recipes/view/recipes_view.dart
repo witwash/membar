@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/app/router/routes.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/quiz/quiz.dart';
@@ -35,18 +36,18 @@ class RecipesView extends StatelessWidget {
         suffixes: [
           if (library != null) ...[
             FHeaderAction(
-              icon: const Icon(FLucideIcons.carrot),
+              icon: const Icon(LuiIcons.carrot),
               semanticsLabel: l10n.ingredientsOpenLabel,
               onPress: () => const IngredientsRoute().go(context),
             ),
             if (library.template != null)
               FHeaderAction(
-                icon: const Icon(FLucideIcons.bookOpen),
+                icon: const Icon(LuiIcons.bookOpen),
                 semanticsLabel: l10n.starterCatalogOpenLabel,
                 onPress: () => _openStarterCatalog(context, library.id),
               ),
             FHeaderAction(
-              icon: const Icon(FLucideIcons.plus),
+              icon: const Icon(LuiIcons.plus),
               semanticsLabel: l10n.recipeAddLabel,
               onPress: () => RecipeNewRoute(libraryId: library.id).go(context),
             ),
@@ -192,7 +193,7 @@ class _QuizButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return FButton(
       mainAxisSize: MainAxisSize.min,
-      prefix: const Icon(FLucideIcons.layers),
+      prefix: const Icon(LuiIcons.stack),
       onPress: () =>
           showQuizDeckSheet(context, bloc: context.read<RecipesBloc>()),
       child: Text(context.l10n.quizStartLabel),
@@ -280,7 +281,7 @@ class _EmptyState extends StatelessWidget {
             const SizedBox(height: 16),
             FButton(
               mainAxisSize: MainAxisSize.min,
-              prefix: const Icon(FLucideIcons.plus),
+              prefix: const Icon(LuiIcons.plus),
               onPress: onAdd,
               child: Text(context.l10n.recipeAddLabel),
             ),
@@ -290,7 +291,7 @@ class _EmptyState extends StatelessWidget {
             FButton(
               variant: FButtonVariant.outline,
               mainAxisSize: MainAxisSize.min,
-              prefix: const Icon(FLucideIcons.bookOpen),
+              prefix: const Icon(LuiIcons.bookOpen),
               onPress: onBrowse,
               child: Text(context.l10n.recipesBrowseStarterLabel),
             ),

@@ -4,6 +4,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/libraries/libraries.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -564,13 +565,10 @@ void main() {
 
         await tapAction(tester, 'Reorder fields');
 
-        expect(moveButton(tester, FLucideIcons.arrowUp, 0).onPress, isNull);
-        expect(
-          moveButton(tester, FLucideIcons.arrowDown, 0).onPress,
-          isNotNull,
-        );
-        expect(moveButton(tester, FLucideIcons.arrowUp, 1).onPress, isNotNull);
-        expect(moveButton(tester, FLucideIcons.arrowDown, 1).onPress, isNull);
+        expect(moveButton(tester, LuiIcons.arrowUp, 0).onPress, isNull);
+        expect(moveButton(tester, LuiIcons.arrowDown, 0).onPress, isNotNull);
+        expect(moveButton(tester, LuiIcons.arrowUp, 1).onPress, isNotNull);
+        expect(moveButton(tester, LuiIcons.arrowDown, 1).onPress, isNull);
       });
 
       testWidgets('dispatches a move one place up or down', (tester) async {

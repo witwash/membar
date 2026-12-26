@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/l10n/l10n.dart';
 
 /// The controller behind one editable step, with the id that keys its row.
@@ -67,7 +68,7 @@ class StepRowField extends StatelessWidget {
         FButton.icon(
           onPress: onRemove,
           semanticsLabel: l10n.recipeEditorRemoveStepLabel,
-          child: const Icon(FLucideIcons.x),
+          child: const Icon(LuiIcons.x),
         ),
       ],
     );
