@@ -48,9 +48,11 @@ void main() {
       await tester.pumpApp(
         Builder(
           builder: (context) => FButton(
-            onPress: () =>
-                Navigator.of(context)
-                    .push(RecipeDetailsPage.route(recipeId: recipeId)),
+            onPress: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => RecipeDetailsPage(recipeId: recipeId),
+              ),
+            ),
             child: const Text('Open'),
           ),
         ),
@@ -66,13 +68,6 @@ void main() {
         await tester.pump(const Duration(seconds: 1));
       }
     }
-
-    test('route is named recipe-details', () {
-      expect(
-        RecipeDetailsPage.route(recipeId: negroni.id).settings.name,
-        'recipe-details',
-      );
-    });
 
     testWidgets('renders the recipe under its own library', (tester) async {
       await openDetails(tester, recipeId: negroni.id);

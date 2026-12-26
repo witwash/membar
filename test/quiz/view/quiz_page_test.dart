@@ -1,8 +1,8 @@
 import 'package:bloc_test/bloc_test.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:membar/quiz/quiz.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:mocktail/mocktail.dart';
@@ -55,8 +55,9 @@ void main() {
       await tester.pumpApp(
         Builder(
           builder: (context) => FButton(
-            onPress: () =>
-                Navigator.of(context).push(QuizPage.route(recipeIds: ids)),
+            onPress: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => QuizPage(recipeIds: ids)),
+            ),
             child: const Text('Open'),
           ),
         ),
@@ -73,10 +74,6 @@ void main() {
         await tester.pump(const Duration(seconds: 1));
       }
     }
-
-    test('route is named quiz', () {
-      expect(QuizPage.route(recipeIds: const []).settings.name, 'quiz');
-    });
 
     testWidgets('renders QuizView over a quiz of the given recipes', (
       tester,

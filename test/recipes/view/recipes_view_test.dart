@@ -1,24 +1,19 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
-import 'package:cover_photo_picker/cover_photo_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:membar/ingredients/ingredients.dart';
+import 'package:go_router/go_router.dart';
+import 'package:membar/app/app.dart';
 import 'package:membar/quiz/quiz.dart';
 import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/recipes/recipes.dart';
-import 'package:membar/starter_catalog/starter_catalog.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 import 'package:recipes_repository/recipes_repository.dart';
-import 'package:starter_recipes_repository/starter_recipes_repository.dart';
 
 import '../../helpers/helpers.dart';
-
-class _MockCoverPhotoPicker extends Mock implements CoverPhotoPicker;
 
 class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
     implements RecipesBloc;
@@ -26,13 +21,11 @@ class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
 class _MockQuizStatsBloc extends MockBloc<QuizStatsEvent, QuizStatsState>
     implements QuizStatsBloc;
 
-class _MockStarterRecipesRepository extends Mock
-    implements StarterRecipesRepository;
-
 void main() {
   group('RecipesView', () {
     late RecipesBloc recipesBloc;
     late QuizStatsBloc quizStatsBloc;
+    late GoRouter goRouter;
 
     final negroni = Recipe(
       id: 'recipe-negroni',
@@ -50,6 +43,8 @@ void main() {
       recipesBloc = _MockRecipesBloc();
       quizStatsBloc = _MockQuizStatsBloc();
       when(() => quizStatsBloc.state).thenReturn(const QuizStatsState());
+      goRouter = MockGoRouter();
+      when(() => goRouter.push<void>(any())).thenAnswer((_) async {});
     });
 
     void mockState(RecipesState state) {
@@ -64,8 +59,7 @@ void main() {
       const RecipesView(),
       recipesBloc: recipesBloc,
       quizStatsBloc: quizStatsBloc,
-      // Opening the editor creates its cover cubit from the picker.
-      coverPhotoPicker: _MockCoverPhotoPicker(),
+      goRouter: goRouter,
     );
 
     testWidgets('renders a progress indicator before the first snapshot', (
@@ -327,7 +321,11 @@ void main() {
       await tester.tap(find.bySemanticsLabel('Add recipe'));
       await tester.pumpAndSettle();
 
-      expect(find.byType(RecipeEditorPage), findsOneWidget);
+      verify(
+        () => goRouter.go(
+          RecipeNewRoute(libraryId: cocktailsLibrary.id).location,
+        ),
+      ).called(1);
     });
 
     testWidgets('opens the ingredients screen from the header action', (
@@ -345,7 +343,7 @@ void main() {
       await tester.tap(find.bySemanticsLabel('Manage ingredients'));
       await tester.pumpAndSettle();
 
-      expect(find.byType(IngredientsPage), findsOneWidget);
+      verify(() => goRouter.go(const IngredientsRoute().location)).called(1);
     });
 
     testWidgets('offers an Add button on an empty library', (tester) async {
@@ -361,7 +359,11 @@ void main() {
       await tester.tap(find.widgetWithText(FButton, 'Add recipe'));
       await tester.pumpAndSettle();
 
-      expect(find.byType(RecipeEditorPage), findsOneWidget);
+      verify(
+        () => goRouter.go(
+          RecipeNewRoute(libraryId: cocktailsLibrary.id).location,
+        ),
+      ).called(1);
     });
 
     testWidgets('offers no Add button when a filter emptied the list', (
@@ -409,9 +411,7 @@ void main() {
       expect(find.text('Negroni'), findsOneWidget);
     });
 
-    testWidgets('opens the details screen for a tapped recipe, with stats', (
-      tester,
-    ) async {
+    testWidgets('opens the details screen for a tapped recipe', (tester) async {
       mockState(
         RecipesState(
           status: RecipesStatus.success,
@@ -425,9 +425,9 @@ void main() {
       await tester.tap(find.text('Negroni'));
       await tester.pumpAndSettle();
 
-      expect(find.byType(RecipeDetailsPage), findsOneWidget);
-      final context = tester.element(find.byType(RecipeDetailsPage));
-      expect(context.read<QuizStatsBloc>(), same(quizStatsBloc));
+      verify(
+        () => goRouter.go(RecipeDetailsRoute(recipeId: negroni.id).location),
+      ).called(1);
     });
 
     group('quiz', () {
@@ -505,37 +505,18 @@ void main() {
     });
 
     group('starter catalog', () {
-      late StarterRecipesRepository starterRecipesRepository;
-
       final blankLibrary = Library(
         id: 'library-blank',
         name: 'Blank',
         ingredientLibraryId: cocktailsPantry.id,
       );
 
-      setUp(() {
-        starterRecipesRepository = _MockStarterRecipesRepository();
-        when(() => starterRecipesRepository.load(LibraryTemplate.cocktails))
-            .thenAnswer(
-              (_) async => const StarterSet(ingredients: [], recipes: []),
-            );
-      });
-
-      Future<void> pumpWithCatalog(WidgetTester tester) => tester.pumpApp(
-        const RecipesView(),
-        recipesBloc: recipesBloc,
-        quizStatsBloc: quizStatsBloc,
-        starterRecipesRepository: starterRecipesRepository,
-      );
-
-      void expectCatalogPushed(WidgetTester tester) {
-        final page = find.byType(StarterCatalogPage);
-        expect(page, findsOneWidget);
-        expect(
-          ModalRoute.of(tester.element(page))?.settings.name,
-          'starter-catalog',
-        );
-      }
+      // Pushed rather than gone to, so back returns to this list.
+      void expectCatalogPushed(Library library) => verify(
+        () => goRouter.push<void>(
+          StarterCatalogRoute(libraryId: library.id).location,
+        ),
+      ).called(1);
 
       testWidgets('opens the catalog from the header action', (tester) async {
         mockState(
@@ -546,12 +527,12 @@ void main() {
             activeLibraryId: cocktailsLibrary.id,
           ),
         );
-        await pumpWithCatalog(tester);
+        await pumpView(tester);
 
         await tester.tap(find.bySemanticsLabel('Browse starter recipes'));
         await tester.pumpAndSettle();
 
-        expectCatalogPushed(tester);
+        expectCatalogPushed(cocktailsLibrary);
       });
 
       testWidgets('opens the catalog from the empty state', (tester) async {
@@ -562,23 +543,19 @@ void main() {
             activeLibraryId: cocktailsLibrary.id,
           ),
         );
-        await pumpWithCatalog(tester);
+        await pumpView(tester);
 
         await tester.tap(
           find.widgetWithText(FButton, 'Browse starter recipes'),
         );
         await tester.pumpAndSettle();
 
-        expectCatalogPushed(tester);
+        expectCatalogPushed(cocktailsLibrary);
       });
 
       testWidgets('opens the Coffee catalog from a Coffee library', (
         tester,
       ) async {
-        when(() => starterRecipesRepository.load(LibraryTemplate.coffee))
-            .thenAnswer(
-              (_) async => const StarterSet(ingredients: [], recipes: []),
-            );
         mockState(
           RecipesState(
             status: RecipesStatus.success,
@@ -593,20 +570,12 @@ void main() {
             activeLibraryId: coffeeLibrary.id,
           ),
         );
-        await pumpWithCatalog(tester);
+        await pumpView(tester);
 
         await tester.tap(find.bySemanticsLabel('Browse starter recipes'));
         await tester.pumpAndSettle();
 
-        expectCatalogPushed(tester);
-        expect(
-          tester
-              .widget<StarterCatalogPage>(find.byType(StarterCatalogPage))
-              .libraryId,
-          coffeeLibrary.id,
-        );
-        verify(() => starterRecipesRepository.load(LibraryTemplate.coffee))
-            .called(1);
+        expectCatalogPushed(coffeeLibrary);
       });
 
       testWidgets('offers no empty-state button once the library has recipes', (

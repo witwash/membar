@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:membar/app/router/routes.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -65,11 +66,7 @@ class _RecipeDetailsViewState extends State<RecipeDetailsView> {
             FHeaderAction(
               icon: const Icon(FLucideIcons.pencil),
               semanticsLabel: l10n.recipeEditLabel,
-              onPress: () => RecipeEditorPage.open(
-                context,
-                libraryId: widget.library.id,
-                recipeId: recipe.id,
-              ),
+              onPress: () => RecipeEditRoute(recipeId: recipe.id).go(context),
             ),
             FHeaderAction(
               icon: const Icon(FLucideIcons.trash2),

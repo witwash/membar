@@ -120,9 +120,11 @@ void main() {
       await tester.pumpApp(
         Builder(
           builder: (context) => FButton(
-            onPress: () =>
-                Navigator.of(context)
-                    .push(StarterCatalogPage.route(libraryId: target.id)),
+            onPress: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => StarterCatalogPage(libraryId: target.id),
+              ),
+            ),
             child: const Text('Open'),
           ),
         ),
@@ -159,17 +161,6 @@ void main() {
     RecipesStarterRecipesImported dispatched() =>
         verify(() => recipesBloc.add(captureAny())).captured.single
             as RecipesStarterRecipesImported;
-
-    testWidgets('pushes a route named starter-catalog', (tester) async {
-      mockState(baseState);
-      await openCatalog(tester);
-
-      final route = ModalRoute.of(
-        tester.element(find.byType(StarterCatalogPage)),
-      );
-      expect(route?.settings.name, 'starter-catalog');
-      expect(find.text('Starter recipes'), findsOneWidget);
-    });
 
     testWidgets('renders a progress indicator while the set loads', (
       tester,

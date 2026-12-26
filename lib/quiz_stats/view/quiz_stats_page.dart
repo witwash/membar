@@ -1,6 +1,6 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -14,14 +14,6 @@ import 'package:membar/ui/ui.dart';
 class QuizStatsPage extends StatelessWidget {
   /// Creates a [QuizStatsPage].
   const QuizStatsPage({super.key});
-
-  /// The route that pushes this page.
-  static Route<void> route() {
-    return MaterialPageRoute<void>(
-      settings: const RouteSettings(name: 'quiz-stats'),
-      builder: (_) => const QuizStatsPage(),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {

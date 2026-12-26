@@ -4,7 +4,9 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:membar/app/app.dart';
 import 'package:membar/libraries/libraries.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:membar/ui/ui.dart';
@@ -20,6 +22,7 @@ void main() {
   group('LibrariesView', () {
     late RecipesBloc recipesBloc;
     late StreamController<RecipesState> states;
+    late GoRouter goRouter;
 
     Recipe recipeIn(Library library, String name) =>
         Recipe(id: name, libraryId: library.id, name: name);
@@ -44,11 +47,16 @@ void main() {
       recipesBloc = _MockRecipesBloc();
       states = StreamController<RecipesState>.broadcast();
       addTearDown(states.close);
+      goRouter = MockGoRouter();
     });
 
     Future<void> pumpView(WidgetTester tester, RecipesState state) async {
       whenListen(recipesBloc, states.stream, initialState: state);
-      await tester.pumpApp(const LibrariesView(), recipesBloc: recipesBloc);
+      await tester.pumpApp(
+        const LibrariesView(),
+        recipesBloc: recipesBloc,
+        goRouter: goRouter,
+      );
     }
 
     Future<void> emit(WidgetTester tester, RecipesState state) async {
@@ -222,11 +230,11 @@ void main() {
         await tester.tap(find.text('Coffee'));
         await tester.pumpAndSettle();
 
-        final fields = find.byType(LibraryFieldsView);
-        expect(
-          tester.widget<LibraryFieldsView>(fields).libraryId,
-          coffeeLibrary.id,
-        );
+        verify(
+          () => goRouter.go(
+            LibraryFieldsRoute(libraryId: coffeeLibrary.id).location,
+          ),
+        ).called(1);
       });
 
       testWidgets('dismisses the refusal once a library is opened', (
@@ -239,7 +247,11 @@ void main() {
         await tester.tap(find.text('Cocktails'));
         await tester.pumpAndSettle();
 
-        expect(find.byType(LibraryFieldsView), findsOneWidget);
+        verify(
+          () => goRouter.go(
+            LibraryFieldsRoute(libraryId: cocktailsLibrary.id).location,
+          ),
+        ).called(1);
         expect(find.byType(FToast), findsNothing);
       });
     });

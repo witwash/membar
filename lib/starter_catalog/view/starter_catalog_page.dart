@@ -1,5 +1,5 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:membar/starter_catalog/starter_catalog.dart';
 import 'package:recipes_repository/recipes_repository.dart';
@@ -14,15 +14,6 @@ class StarterCatalogPage extends StatelessWidget {
   /// Creates a [StarterCatalogPage] importing into the library carrying
   /// [libraryId].
   const StarterCatalogPage({required this.libraryId, super.key});
-
-  /// The route that pushes the starter recipes of the library carrying
-  /// [libraryId].
-  static Route<void> route({required String libraryId}) {
-    return MaterialPageRoute<void>(
-      settings: const RouteSettings(name: 'starter-catalog'),
-      builder: (_) => StarterCatalogPage(libraryId: libraryId),
-    );
-  }
 
   /// The id of the library the picked recipes are imported into.
   final String libraryId;

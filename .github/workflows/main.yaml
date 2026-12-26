@@ -21,6 +21,25 @@ jobs:
     with:
       flutter_version: "3.50.x"
       run_bloc_lint: true
+      coverage_excludes: "**/*.g.dart"
+
+  # The generated routes are committed; a stale or missing one fails the
+  # clean-tree check.
+  generated-routes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: "3.50.x"
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter pub run build_runner build
+      - name: Generated files are committed and current
+        run: |
+          git status --porcelain --untracked-files=all -- lib
+          test -z "$(git status --porcelain --untracked-files=all -- lib)"
 
   build-lui-ds:
     uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/flutter_package.yml@v1

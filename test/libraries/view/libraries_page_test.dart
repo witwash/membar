@@ -32,7 +32,9 @@ void main() {
       await tester.pumpApp(
         Builder(
           builder: (context) => FButton(
-            onPress: () => Navigator.of(context).push(LibrariesPage.route()),
+            onPress: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const LibrariesPage()),
+            ),
             child: const Text('Open'),
           ),
         ),

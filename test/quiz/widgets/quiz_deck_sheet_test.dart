@@ -1,13 +1,13 @@
 import 'package:bloc_test/bloc_test.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:membar/app/app.dart';
 import 'package:membar/quiz/quiz.dart';
 import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:quiz_stats_repository/quiz_stats_repository.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 
 import '../../helpers/helpers.dart';
@@ -18,12 +18,11 @@ class _MockRecipesBloc extends MockBloc<RecipesEvent, RecipesState>
 class _MockQuizStatsBloc extends MockBloc<QuizStatsEvent, QuizStatsState>
     implements QuizStatsBloc;
 
-class _MockQuizStatsRepository extends Mock implements QuizStatsRepository;
-
 void main() {
   group('QuizDeckSheet', () {
     late RecipesBloc recipesBloc;
     late QuizStatsBloc quizStatsBloc;
+    late GoRouter goRouter;
 
     // Twelve recipes in creation order; the even ones are tagged Gin.
     final recipes = [
@@ -50,6 +49,7 @@ void main() {
       recipesBloc = _MockRecipesBloc();
       quizStatsBloc = _MockQuizStatsBloc();
       when(() => quizStatsBloc.state).thenReturn(QuizStatsState(stats: stats));
+      goRouter = MockGoRouter();
     });
 
     void mockRecipes(
@@ -71,10 +71,7 @@ void main() {
       );
     }
 
-    Future<void> openSheet(
-      WidgetTester tester, {
-      QuizStatsRepository? quizStatsRepository,
-    }) async {
+    Future<void> openSheet(WidgetTester tester) async {
       await tester.pumpApp(
         Builder(
           builder: (context) => FButton(
@@ -83,8 +80,8 @@ void main() {
           ),
         ),
         recipesBloc: recipesBloc,
-        quizStatsRepository: quizStatsRepository,
         quizStatsBloc: quizStatsBloc,
+        goRouter: goRouter,
       );
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
@@ -94,6 +91,18 @@ void main() {
       (widget) => widget is FSelect<String?>,
     );
     final startButton = find.widgetWithText(FButton, 'Start');
+
+    /// The ids of the deck the sheet sent the router to a quiz of.
+    List<String> quizzedIds() {
+      final location =
+          verify(() => goRouter.go(captureAny())).captured.single as String;
+      expect(Uri.parse(location).path, const QuizRoute().location);
+      return Uri.parse(location).queryParametersAll['ids'] ?? const [];
+    }
+
+    List<String> idsOf(List<Recipe> recipes) => [
+      for (final recipe in recipes) recipe.id,
+    ];
 
     Finder modeRow(String label) => find.ancestor(
       of: find.text(label),
@@ -137,7 +146,7 @@ void main() {
     testWidgets("ignores the list's search and tag filters", (tester) async {
       // The list shows only Recipe 1, Recipe 10 and Recipe 11 here.
       mockRecipes(recipes, searchTerm: 'Recipe 1', activeTags: {'Rum'});
-      await openSheet(tester, quizStatsRepository: _MockQuizStatsRepository());
+      await openSheet(tester);
 
       expect(countIn(tester, 'All'), '12 recipes');
       expect(find.text('Any tag'), findsOneWidget);
@@ -145,10 +154,7 @@ void main() {
       await tester.tap(startButton);
       await tester.pumpAndSettle();
 
-      expect(
-        tester.element(find.byType(QuizView)).read<QuizBloc>().state.deck,
-        unorderedEquals(recipes),
-      );
+      expect(quizzedIds(), unorderedEquals(idsOf(recipes)));
     });
 
     testWidgets('updates the counts as the tag changes', (tester) async {
@@ -261,69 +267,47 @@ void main() {
     ]) {
       testWidgets('Start in $label quizzes its deck', (tester) async {
         mockRecipes(recipes);
-        await openSheet(
-          tester,
-          quizStatsRepository: _MockQuizStatsRepository(),
-        );
+        await openSheet(tester);
 
         await pickMode(tester, label);
         await tester.tap(startButton);
         await tester.pumpAndSettle();
 
-        expect(
-          tester.element(find.byType(QuizView)).read<QuizBloc>().state.deck,
-          unorderedEquals(deck),
-        );
+        expect(quizzedIds(), unorderedEquals(idsOf(deck)));
       });
     }
 
-    testWidgets('closes the sheet and quizzes the chosen deck, returning to '
-        'the screen it was opened from', (tester) async {
+    testWidgets('closes the sheet and goes to a quiz of the chosen deck', (
+      tester,
+    ) async {
       mockRecipes(recipes);
-      await openSheet(tester, quizStatsRepository: _MockQuizStatsRepository());
+      await openSheet(tester);
 
       await pickTag(tester, 'Gin');
       await pickMode(tester, 'Never quizzed');
       await tester.tap(startButton);
       await tester.pumpAndSettle();
 
-      final view = find.byType(QuizView);
-      expect(view, findsOneWidget);
       expect(find.byType(QuizDeckSheet), findsNothing);
-      expect(ModalRoute.of(tester.element(view))?.settings.name, 'quiz');
-      expect(
-        tester.element(view).read<QuizBloc>().state.deck,
-        unorderedEquals([for (var i = 2; i < 12; i += 2) recipes[i]]),
-      );
-      expect(tester.element(view).read<RecipesBloc>(), same(recipesBloc));
-
-      Navigator.of(tester.element(view)).pop();
-      await tester.pumpAndSettle();
-
       expect(find.text('Open'), findsOneWidget);
-      expect(find.byType(QuizDeckSheet), findsNothing);
+      expect(
+        quizzedIds(),
+        unorderedEquals([for (var i = 2; i < 12; i += 2) 'r$i']),
+      );
     });
 
-    testWidgets('closes the sheet and opens the stats screen, returning to '
-        'the screen it was opened from', (tester) async {
+    testWidgets('closes the sheet and goes to the stats screen', (
+      tester,
+    ) async {
       mockRecipes(recipes);
       await openSheet(tester);
 
       await tester.tap(find.text('View stats'));
       await tester.pumpAndSettle();
 
-      final page = find.byType(QuizStatsPage);
-      expect(page, findsOneWidget);
       expect(find.byType(QuizDeckSheet), findsNothing);
-      expect(ModalRoute.of(tester.element(page))?.settings.name, 'quiz-stats');
-      expect(tester.element(page).read<RecipesBloc>(), same(recipesBloc));
-      expect(tester.element(page).read<QuizStatsBloc>(), same(quizStatsBloc));
-
-      Navigator.of(tester.element(page)).pop();
-      await tester.pumpAndSettle();
-
       expect(find.text('Open'), findsOneWidget);
-      expect(find.byType(QuizDeckSheet), findsNothing);
+      verify(() => goRouter.go(const QuizStatsRoute().location)).called(1);
     });
   });
 }
