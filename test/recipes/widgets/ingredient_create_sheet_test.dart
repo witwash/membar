@@ -201,13 +201,7 @@ void main() {
         await tap(tester, 'Save ingredient');
         await emit(tester, RecipesMutationStatus.loading);
 
-        final save = tester.widget<FButton>(
-          find.ancestor(
-            of: find.text('Save ingredient'),
-            matching: find.byType(FButton),
-          ),
-        );
-        expect(save.onPress, isNull);
+        expect(tester.isButtonEnabled('Save ingredient'), isFalse);
       });
 
       testWidgets('ignores a success it did not start', (tester) async {

@@ -141,11 +141,6 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    FButton buttonLabelled(WidgetTester tester, String label) =>
-        tester.widget<FButton>(
-          find.ancestor(of: find.text(label), matching: find.byType(FButton)),
-        );
-
     final measureSelect = find.byWidgetPredicate(
       (widget) => widget is FSelect<MeasureSystem>,
     );
@@ -266,7 +261,7 @@ void main() {
     testWidgets('counts selections the search hides', (tester) async {
       mockState(baseState);
       await openCatalog(tester);
-      expect(buttonLabelled(tester, 'Import').onPress, isNull);
+      expect(tester.isButtonEnabled('Import'), isFalse);
 
       await tap(tester, 'Negroni');
       await tester.enterText(searchField, 'daiq');
@@ -519,14 +514,14 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(buttonLabelled(tester, 'Import 1').onPress, isNull);
+      expect(tester.isButtonEnabled('Import 1'), isFalse);
     });
 
     testWidgets('pops from the back action', (tester) async {
       mockState(baseState);
       await openCatalog(tester);
 
-      await tester.tap(find.byType(FHeaderAction));
+      await tester.tap(findButton('Back'));
       await tester.pumpAndSettle();
 
       expect(find.byType(StarterCatalogPage), findsNothing);

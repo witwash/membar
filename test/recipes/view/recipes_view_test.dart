@@ -356,7 +356,7 @@ void main() {
       );
       await pumpView(tester);
 
-      await tester.tap(find.widgetWithText(FButton, 'Add recipe'));
+      await tester.tap(find.text('Add recipe'));
       await tester.pumpAndSettle();
 
       verify(
@@ -380,7 +380,7 @@ void main() {
       );
       await pumpView(tester);
 
-      expect(find.widgetWithText(FButton, 'Add recipe'), findsNothing);
+      expect(find.text('Add recipe'), findsNothing);
     });
 
     testWidgets('shows a newly saved recipe without a restart', (tester) async {
@@ -431,7 +431,7 @@ void main() {
     });
 
     group('quiz', () {
-      final quizButton = find.widgetWithText(FButton, 'Quiz');
+      final quizButton = findButton('Quiz');
 
       testWidgets('offers no Quiz button on an empty library', (tester) async {
         mockState(
@@ -545,9 +545,7 @@ void main() {
         );
         await pumpView(tester);
 
-        await tester.tap(
-          find.widgetWithText(FButton, 'Browse starter recipes'),
-        );
+        await tester.tap(find.text('Browse starter recipes'));
         await tester.pumpAndSettle();
 
         expectCatalogPushed(cocktailsLibrary);
@@ -592,10 +590,7 @@ void main() {
         );
         await pumpView(tester);
 
-        expect(
-          find.widgetWithText(FButton, 'Browse starter recipes'),
-          findsNothing,
-        );
+        expect(find.text('Browse starter recipes'), findsNothing);
       });
 
       testWidgets('offers no catalog in a library without a template', (
@@ -612,7 +607,7 @@ void main() {
 
         expect(find.bySemanticsLabel('Browse starter recipes'), findsNothing);
         expect(find.text('Browse starter recipes'), findsNothing);
-        expect(find.widgetWithText(FButton, 'Add recipe'), findsOneWidget);
+        expect(find.text('Add recipe'), findsOneWidget);
       });
     });
   });

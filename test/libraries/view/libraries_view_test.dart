@@ -187,7 +187,7 @@ void main() {
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byType(FHeaderAction).first);
+      await tester.tap(findButton('Back'));
       await tester.pumpAndSettle();
 
       expect(find.byType(LibrariesView), findsNothing);

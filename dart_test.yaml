@@ -1,3 +1,5 @@
 tags:
   golden:
     description: Compares a rendering against a stored golden image.
+  a11y:
+    description: Checks the accessibility a control family must keep.

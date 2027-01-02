@@ -7,7 +7,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:leak_tracker_flutter_testing/leak_tracker_flutter_testing.dart';
-import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:mocktail/mocktail.dart';
@@ -663,7 +662,7 @@ void main() {
         testWidgets('does not open the editor dirty', (tester) async {
           await pushEditor(tester, recipe: martini);
 
-          await tester.tap(find.byType(FHeaderAction).first);
+          await tester.tap(findButton('Back'));
           await tester.pumpAndSettle();
 
           expect(find.text('Discard changes?'), findsNothing);
@@ -692,7 +691,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(IngredientCreateSheet), findsNothing);
-        await tester.tap(find.byType(FHeaderAction).first);
+        await tester.tap(findButton('Back'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Discard'));
         await tester.pumpAndSettle();
@@ -923,7 +922,7 @@ void main() {
 
     group('leaving the editor', () {
       Future<void> tapBack(WidgetTester tester) async {
-        await tester.tap(find.byType(FHeaderAction).first);
+        await tester.tap(findButton('Back'));
         await tester.pumpAndSettle();
       }
 
@@ -1034,18 +1033,10 @@ void main() {
           .path;
 
       bool saveEnabled(WidgetTester tester) =>
-          tester
-              .widget<FHeaderAction>(
-                find.ancestor(
-                  of: find.byIcon(LuiIcons.check),
-                  matching: find.byType(FHeaderAction),
-                ),
-              )
-              .onPress !=
-          null;
+          tester.isButtonEnabled(tester.l10n.recipeEditorSaveLabel);
 
       Future<void> tapBack(WidgetTester tester) async {
-        await tester.tap(find.byType(FHeaderAction).first);
+        await tester.tap(findButton('Back'));
         await tester.pumpAndSettle();
       }
 

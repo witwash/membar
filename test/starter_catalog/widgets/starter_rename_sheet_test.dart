@@ -91,10 +91,6 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    FButton importButton(WidgetTester tester) => tester.widget<FButton>(
-      find.ancestor(of: find.text('Import'), matching: find.byType(FButton)),
-    );
-
     testWidgets('marks its title as a heading', (tester) async {
       await openSheet(tester);
 
@@ -139,7 +135,7 @@ void main() {
         find.text('Another recipe here is already called Sazerac.'),
         findsOneWidget,
       );
-      expect(importButton(tester).onPress, isNull);
+      expect(tester.isButtonEnabled('Import'), isFalse);
     });
 
     testWidgets('refuses a blank name', (tester) async {
@@ -169,7 +165,7 @@ void main() {
         find.text('Another recipe you are importing has this name.'),
         findsNWidgets(2),
       );
-      expect(importButton(tester).onPress, isNull);
+      expect(tester.isButtonEnabled('Import'), isFalse);
     });
 
     testWidgets('leaves a skipped row out of validation and duplicates', (
@@ -186,7 +182,7 @@ void main() {
         find.text('Another recipe you are importing has this name.'),
         findsNothing,
       );
-      expect(importButton(tester).onPress, isNotNull);
+      expect(tester.isButtonEnabled('Import'), isTrue);
     });
 
     testWidgets('puts an undone skip back into validation', (tester) async {
@@ -236,7 +232,7 @@ void main() {
       await tap(tester, 'Skip all');
 
       expect(find.text('Undo skip'), findsNWidgets(2));
-      expect(importButton(tester).onPress, isNull);
+      expect(tester.isButtonEnabled('Import'), isFalse);
     });
 
     testWidgets('resolves to null when cancelled', (tester) async {

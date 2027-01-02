@@ -4,7 +4,6 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
-import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/libraries/libraries.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -221,7 +220,7 @@ void main() {
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byType(FHeaderAction).first);
+      await tester.tap(findButton('Back'));
       await tester.pumpAndSettle();
 
       expect(find.byType(LibraryFieldsView), findsNothing);
@@ -232,7 +231,8 @@ void main() {
     ) async {
       await pumpView(tester, libraryId: 'library-gone');
 
-      expect(find.byType(FHeaderAction), findsOneWidget);
+      expect(findButton(), findsOneWidget);
+      expect(findButton('Back'), findsOneWidget);
       expect(find.byType(FTile), findsNothing);
       expect(find.text('No fields yet'), findsNothing);
     });
@@ -305,7 +305,7 @@ void main() {
       ) async {
         await pumpView(tester, libraryId: blankLibrary.id);
 
-        await tester.tap(find.widgetWithText(FButton, 'Add field'));
+        await tester.tap(find.text('Add field'));
         await tester.pumpAndSettle();
 
         expect(sheet(tester).library, blankLibrary);
@@ -511,9 +511,6 @@ void main() {
         movedFieldId: garnishField.id,
       );
 
-      FButton moveButton(WidgetTester tester, IconData icon, int tile) =>
-          tester.widget<FButton>(find.widgetWithIcon(FButton, icon).at(tile));
-
       testWidgets('is offered beside add for two or more fields', (
         tester,
       ) async {
@@ -555,7 +552,7 @@ void main() {
         expect(find.bySemanticsLabel('Add field'), findsNothing);
         expect(find.bySemanticsLabel('Reorder fields'), findsNothing);
         expect(find.bySemanticsLabel('Done reordering'), findsOneWidget);
-        expect(find.byType(FHeaderAction), findsNWidgets(2));
+        expect(findButton('Back'), findsOneWidget);
       });
 
       testWidgets('disables up on the first field and down on the last', (
@@ -565,10 +562,10 @@ void main() {
 
         await tapAction(tester, 'Reorder fields');
 
-        expect(moveButton(tester, LuiIcons.arrowUp, 0).onPress, isNull);
-        expect(moveButton(tester, LuiIcons.arrowDown, 0).onPress, isNotNull);
-        expect(moveButton(tester, LuiIcons.arrowUp, 1).onPress, isNotNull);
-        expect(moveButton(tester, LuiIcons.arrowDown, 1).onPress, isNull);
+        expect(tester.isButtonEnabled('Move Glassware up'), isFalse);
+        expect(tester.isButtonEnabled('Move Glassware down'), isTrue);
+        expect(tester.isButtonEnabled('Move Garnish up'), isTrue);
+        expect(tester.isButtonEnabled('Move Garnish down'), isFalse);
       });
 
       testWidgets('dispatches a move one place up or down', (tester) async {
@@ -797,7 +794,8 @@ void main() {
           loaded.copyWith(libraries: [coffeeLibrary, blankLibrary]),
         );
 
-        expect(find.byType(FHeaderAction), findsOneWidget);
+        expect(findButton(), findsOneWidget);
+        expect(findButton('Back'), findsOneWidget);
         expect(find.byType(FTile), findsNothing);
       });
     });

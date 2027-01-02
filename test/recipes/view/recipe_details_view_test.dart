@@ -299,8 +299,7 @@ void main() {
       await pushDetails(tester);
       expect(find.byType(RecipeDetailsView), findsOneWidget);
 
-      // The back action is the header's only prefix; edit and delete follow.
-      await tester.tap(find.byType(FHeaderAction).first);
+      await tester.tap(findButton('Back'));
       await tester.pumpAndSettle();
 
       expect(find.byType(RecipeDetailsView), findsNothing);

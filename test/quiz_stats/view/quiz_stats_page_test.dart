@@ -170,7 +170,7 @@ void main() {
 
       expect(find.byType(QuizStatsPage), findsOneWidget);
 
-      await tester.tap(find.byType(FHeaderAction));
+      await tester.tap(findButton('Back'));
       await tester.pumpAndSettle();
 
       expect(find.byType(QuizStatsPage), findsNothing);

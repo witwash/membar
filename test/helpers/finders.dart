@@ -1,3 +1,6 @@
+import 'dart:ui';
+
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:membar/ui/ui.dart';
@@ -5,6 +8,26 @@ import 'package:membar/ui/ui.dart';
 /// Finds [text] rendered inside a toast.
 Finder inToast(String text) =>
     find.descendant(of: find.byType(FToast), matching: find.text(text));
+
+/// Finds the buttons a screen reader announces as [label], or every button
+/// when [label] is null.
+///
+/// It reads the semantics tree, so it does not depend on which widget draws
+/// the button.
+Finder findButton([String? label]) => find.byElementPredicate((element) {
+  if (element is! RenderObjectElement) return false;
+  final node = element.renderObject.debugSemantics;
+  return node != null &&
+      node.flagsCollection.isButton &&
+      (label == null || node.label == label);
+}, description: label == null ? 'button' : 'button labelled "$label"');
+
+extension ButtonSemantics on WidgetTester {
+  /// Whether the button announced as [label] is announced as enabled.
+  bool isButtonEnabled(String label) =>
+      getSemantics(findButton(label)).flagsCollection.isEnabled ==
+      Tristate.isTrue;
+}
 
 /// Finds the [SectionTitle] for [title], which it renders in upper case.
 Finder sectionTitle(String title) => find.byWidgetPredicate(

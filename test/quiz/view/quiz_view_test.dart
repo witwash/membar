@@ -126,14 +126,9 @@ void main() {
     }
 
     Future<void> pressBack(WidgetTester tester) async {
-      await tester.tap(find.byType(FHeaderAction).first);
+      await tester.tap(findButton('Back'));
       await tester.pumpAndSettle();
     }
-
-    FButton buttonLabelled(WidgetTester tester, String label) =>
-        tester.widget<FButton>(
-          find.ancestor(of: find.text(label), matching: find.byType(FButton)),
-        );
 
     testWidgets('shows the title and the card on top of the deck', (
       tester,
@@ -159,8 +154,8 @@ void main() {
       testWidgets('are disabled before the flip', (tester) async {
         await pumpView(tester, fresh);
 
-        expect(buttonLabelled(tester, "Didn't remember").onPress, isNull);
-        expect(buttonLabelled(tester, 'Remembered').onPress, isNull);
+        expect(tester.isButtonEnabled("Didn't remember"), isFalse);
+        expect(tester.isButtonEnabled('Remembered'), isFalse);
       });
 
       testWidgets('grade the flipped card as not remembered', (tester) async {
@@ -200,7 +195,7 @@ void main() {
             tester.view.physicalSize.height / tester.view.devicePixelRatio;
         final bottomInset = 102 / tester.view.devicePixelRatio;
         expect(
-          tester.getBottomLeft(find.byType(FButton).last).dy,
+          tester.getBottomLeft(findButton('Remembered')).dy,
           lessThanOrEqualTo(screenBottom - bottomInset),
         );
       });
