@@ -147,11 +147,9 @@ class _FieldEditorSheetState extends State<FieldEditorSheet> {
                   ),
                 ),
                 if (_saveFailed) FailureBanner(l10n.fieldEditorSaveFailure),
-                FTextFormField(
-                  label: Text(l10n.fieldEditorLabelLabel),
-                  control: FTextFieldControl.managed(
-                    controller: _labelController,
-                  ),
+                LuiTextFormField(
+                  label: l10n.fieldEditorLabelLabel,
+                  controller: _labelController,
                   autovalidateMode: AutovalidateMode.onUserInteraction,
                   validator: _validateLabel,
                 ),
@@ -170,11 +168,9 @@ class _FieldEditorSheetState extends State<FieldEditorSheet> {
                   ),
                 ),
                 if (_type == FieldType.number)
-                  FTextFormField(
-                    label: Text(l10n.fieldEditorUnitLabel),
-                    control: FTextFieldControl.managed(
-                      controller: _unitController,
-                    ),
+                  LuiTextFormField(
+                    label: l10n.fieldEditorUnitLabel,
+                    controller: _unitController,
                   ),
                 if (_type == FieldType.select)
                   _OptionList(

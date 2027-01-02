@@ -1,6 +1,5 @@
 import 'package:cover_photo_picker/cover_photo_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:forui/forui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/app/app.dart';
@@ -237,16 +236,7 @@ void main() {
       router.go(RecipeNewRoute(libraryId: cocktailsLibrary.id).location);
       await tester.pumpAndSettle();
 
-      await tester.enterText(
-        find.descendant(
-          of: find.ancestor(
-            of: find.text('Name *'),
-            matching: find.byType(FTextFormField),
-          ),
-          matching: find.byType(EditableText),
-        ),
-        'Martini',
-      );
+      await tester.enterText(findTextField('Name, required'), 'Martini');
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
 

@@ -1,5 +1,6 @@
 import 'package:forui/forui.dart';
 import 'package:intl/intl.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -208,29 +209,37 @@ class SchemaFieldControl extends StatelessWidget {
     // Every control validates as the user works, so a correction clears its
     // error there and then rather than leaving it up until the next Save.
     const autovalidate = AutovalidateMode.onUserInteraction;
-    Widget label(String text) =>
-        field.required ? RequiredFieldLabel(text) : Text(text);
+    final name = switch (field.unit) {
+      final unit? => '${field.label} ($unit)',
+      null => field.label,
+    };
+    final label = field.required
+        ? l10n.recipeEditorRequiredFieldMark(name)
+        : name;
+    final semanticLabel = field.required
+        ? l10n.recipeEditorRequiredFieldSemanticLabel(name)
+        : null;
 
     return switch (controller) {
-      _TextSchemaFieldController(controller: final text) => FTextFormField(
-        label: label(field.label),
-        control: FTextFieldControl.managed(controller: text),
+      _TextSchemaFieldController(controller: final text) => LuiTextFormField(
+        label: label,
+        semanticLabel: semanticLabel,
+        controller: text,
         minLines: field.type == FieldType.longText ? 3 : null,
         maxLines: field.type == FieldType.longText ? 5 : 1,
         autovalidateMode: autovalidate,
         validator: (_) => validate(),
       ),
-      _NumberSchemaFieldController(controller: final text) => FTextFormField(
-        label: label(
-          field.unit == null ? field.label : '${field.label} (${field.unit})',
-        ),
-        control: FTextFieldControl.managed(controller: text),
+      _NumberSchemaFieldController(controller: final text) => LuiTextFormField(
+        label: label,
+        semanticLabel: semanticLabel,
+        controller: text,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         autovalidateMode: autovalidate,
         validator: (_) => validate(),
       ),
       _SelectSchemaFieldController(controller: final select) => FSelect<String>(
-        label: label(field.label),
+        label: field.required ? RequiredFieldLabel(name) : Text(name),
         items: {for (final option in field.optionsOrEmpty) option: option},
         control: FSelectControl.managed(controller: select),
         autovalidateMode: autovalidate,

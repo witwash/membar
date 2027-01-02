@@ -1,5 +1,4 @@
 import 'package:flutter/widgets.dart';
-import 'package:forui/forui.dart';
 import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/l10n/l10n.dart';
 
@@ -80,9 +79,9 @@ class OptionRowField extends StatelessWidget {
       spacing: LuiSpacing.spacing100,
       children: [
         Expanded(
-          child: FTextFormField(
-            label: Text(l10n.fieldEditorOptionLabel(number)),
-            control: FTextFieldControl.managed(controller: controllers.text),
+          child: LuiTextFormField(
+            label: l10n.fieldEditorOptionLabel(number),
+            controller: controllers.text,
           ),
         ),
         LuiIconButton(

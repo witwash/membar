@@ -4,7 +4,6 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:forui/forui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/app/app.dart';
@@ -310,7 +309,7 @@ void main() {
       );
       await pumpView(tester);
 
-      await tester.enterText(find.byType(FTextField), 'neg');
+      await tester.enterText(findTextField('Search recipes'), 'neg');
 
       verify(() => recipesBloc.add(const RecipesSearchTermChanged('neg')))
           .called(1);

@@ -87,6 +87,13 @@ abstract final class LuiIcons {
     fontPackage: _package,
   );
 
+  /// `magnifying-glass`.
+  static const magnifyingGlass = IconData(
+    0xe30c,
+    fontFamily: _family,
+    fontPackage: _package,
+  );
+
   /// `pencil-simple`.
   static const pencilSimple = IconData(
     0xe3b4,
@@ -138,6 +145,7 @@ abstract final class LuiIcons {
     'check': check,
     'checkCircle': checkCircle,
     'image': image,
+    'magnifyingGlass': magnifyingGlass,
     'pencilSimple': pencilSimple,
     'plus': plus,
     'stack': stack,

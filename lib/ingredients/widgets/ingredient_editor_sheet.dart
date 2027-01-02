@@ -97,11 +97,9 @@ class _IngredientEditorSheetState extends State<IngredientEditorSheet> {
                   ),
                 ),
                 if (_saveFailed) FailureBanner(l10n.ingredientEditSaveFailure),
-                FTextFormField(
-                  label: Text(l10n.ingredientEditNameLabel),
-                  control: FTextFieldControl.managed(
-                    controller: _nameController,
-                  ),
+                LuiTextFormField(
+                  label: l10n.ingredientEditNameLabel,
+                  controller: _nameController,
                   autovalidateMode: AutovalidateMode.onUserInteraction,
                   validator: _validateName,
                 ),

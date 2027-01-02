@@ -108,11 +108,9 @@ class _LibraryEditorSheetState extends State<LibraryEditorSheet> {
                   ),
                 ),
                 if (_saveFailed) FailureBanner(l10n.libraryEditorSaveFailure),
-                FTextFormField(
-                  label: Text(l10n.libraryEditorNameLabel),
-                  control: FTextFieldControl.managed(
-                    controller: _nameController,
-                  ),
+                LuiTextFormField(
+                  label: l10n.libraryEditorNameLabel,
+                  controller: _nameController,
                   autovalidateMode: AutovalidateMode.onUserInteraction,
                   validator: _validateName,
                 ),

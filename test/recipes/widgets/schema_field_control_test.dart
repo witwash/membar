@@ -102,9 +102,7 @@ void main() {
         );
 
         expect(formKey.currentState!.validate(), isFalse);
-        // forui swaps the error widget in a frame later, from a post-frame
-        // callback on the field's states controller.
-        await tester.pumpAndSettle();
+        await tester.pump();
         expect(find.text('This field is required.'), findsOneWidget);
       });
     });
@@ -119,8 +117,8 @@ void main() {
       testWidgets('renders a multi-line control', (tester) async {
         await pumpControl(tester, field);
 
-        final textField = tester.widget<FTextFormField>(
-          find.byType(FTextFormField),
+        final textField = tester.widget<EditableText>(
+          findTextField('Tasting notes'),
         );
         expect(textField.minLines, 3);
         expect(textField.maxLines, 5);
@@ -153,6 +151,20 @@ void main() {
         await pumpControl(tester, field);
 
         expect(find.text('Dose (g)'), findsOneWidget);
+      });
+
+      testWidgets('asks for a number keyboard', (tester) async {
+        await pumpControl(tester, field);
+
+        await tester.showKeyboard(find.byType(EditableText));
+
+        final inputType =
+            tester.testTextInput.setClientArgs!['inputType']
+                as Map<String, dynamic>;
+        expect(
+          inputType['name'],
+          equals(TextInputType.number.toJson()['name']),
+        );
       });
 
       testWidgets('renders a label without a unit when it has none', (
@@ -240,9 +252,7 @@ void main() {
         final (_, formKey) = await pumpControl(tester, requiredField);
 
         expect(formKey.currentState!.validate(), isFalse);
-        // forui swaps the error widget in a frame later, from a post-frame
-        // callback on the field's states controller.
-        await tester.pumpAndSettle();
+        await tester.pump();
         expect(find.text('This field is required.'), findsOneWidget);
       });
 
@@ -260,9 +270,7 @@ void main() {
         await tester.enterText(find.byType(EditableText), 'lots');
 
         expect(formKey.currentState!.validate(), isFalse);
-        // forui swaps the error widget in a frame later, from a post-frame
-        // callback on the field's states controller.
-        await tester.pumpAndSettle();
+        await tester.pump();
         expect(find.text('Enter a number.'), findsOneWidget);
         expect(find.text('This field is required.'), findsNothing);
         expect(controller.value, isNull);
@@ -435,7 +443,7 @@ void main() {
           await pumpControl(tester, field(required: false));
 
           expect(find.text(label), findsOneWidget);
-          expect(find.byType(RequiredFieldLabel), findsNothing);
+          expect(find.text('$label *'), findsNothing);
           expect(
             tester.getSemantics(find.text(label)).label,
             isNot(contains('required')),

@@ -64,14 +64,6 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    Finder fieldNamed(String label) => find.descendant(
-      of: find.ancestor(
-        of: find.text(label),
-        matching: find.byType(FTextFormField),
-      ),
-      matching: find.byType(EditableText),
-    );
-
     final standardUnitSelect = find.byWidgetPredicate(
       (widget) => widget is FSelect<StandardUnit>,
     );
@@ -129,7 +121,7 @@ void main() {
     testWidgets('saves a rename under the same id', (tester) async {
       await openSheet(tester);
 
-      await tester.enterText(fieldNamed('Name'), 'London Dry Gin');
+      await tester.enterText(findTextField('Name'), 'London Dry Gin');
       await tap(tester, 'Save changes');
 
       expect(
@@ -146,7 +138,7 @@ void main() {
     testWidgets('accepts a rename that only changes case', (tester) async {
       await openSheet(tester);
 
-      await tester.enterText(fieldNamed('Name'), 'GIN');
+      await tester.enterText(findTextField('Name'), 'GIN');
       await tap(tester, 'Save changes');
 
       expect(savedEntry().name, 'GIN');
@@ -157,7 +149,7 @@ void main() {
     ) async {
       await openSheet(tester);
 
-      await tester.enterText(fieldNamed('Name'), ' SUGAR ');
+      await tester.enterText(findTextField('Name'), ' SUGAR ');
       await tap(tester, 'Save changes');
 
       expect(
@@ -172,7 +164,7 @@ void main() {
     ) async {
       await openSheet(tester);
 
-      await tester.enterText(fieldNamed('Name'), 'Cinnamon');
+      await tester.enterText(findTextField('Name'), 'Cinnamon');
       await tap(tester, 'Save changes');
 
       expect(savedEntry().name, 'Cinnamon');
@@ -181,7 +173,7 @@ void main() {
     testWidgets('refuses a blank name', (tester) async {
       await openSheet(tester);
 
-      await tester.enterText(fieldNamed('Name'), ' ');
+      await tester.enterText(findTextField('Name'), ' ');
       await tap(tester, 'Save changes');
 
       expect(find.text('Enter a name.'), findsOneWidget);
@@ -205,7 +197,7 @@ void main() {
       await openSheet(tester);
 
       await tap(tester, 'Custom…');
-      await tester.enterText(fieldNamed('Custom unit'), ' pour ');
+      await tester.enterText(findTextField('Custom unit'), ' pour ');
       await tap(tester, 'Save changes');
 
       expect(savedEntry().defaultUnit, CustomUnit('pour'));
@@ -268,7 +260,7 @@ void main() {
       ) async {
         await openSheet(tester);
 
-        await tester.enterText(fieldNamed('Name'), 'Old Tom');
+        await tester.enterText(findTextField('Name'), 'Old Tom');
         await tap(tester, 'Save changes');
         await emit(tester, RecipesMutationStatus.failure);
 

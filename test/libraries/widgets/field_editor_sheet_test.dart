@@ -72,17 +72,6 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    Finder textFieldLabelled(String label) => find.descendant(
-      of: find.ancestor(
-        of: find.text(label),
-        matching: find.byType(FTextFormField),
-      ),
-      matching: find.byType(EditableText),
-    );
-
-    String textIn(WidgetTester tester, String label) =>
-        tester.widget<EditableText>(textFieldLabelled(label)).controller.text;
-
     final typeSelect = find.byWidgetPredicate(
       (widget) => widget is FSelect<FieldType>,
     );
@@ -100,8 +89,8 @@ void main() {
     }
 
     Future<void> enter(WidgetTester tester, String label, String text) async {
-      await tester.ensureVisible(textFieldLabelled(label));
-      await tester.enterText(textFieldLabelled(label), text);
+      await tester.ensureVisible(findTextField(label));
+      await tester.enterText(findTextField(label), text);
       await tester.pumpAndSettle();
     }
 
@@ -151,7 +140,7 @@ void main() {
         await openSheet(tester);
 
         expect(find.text('New field'), findsOneWidget);
-        expect(textIn(tester, 'Label'), isEmpty);
+        expect(tester.textIn('Label'), isEmpty);
         expect(
           find.descendant(of: typeSelect, matching: find.text('Text')),
           findsOneWidget,
@@ -414,7 +403,7 @@ void main() {
         await openSheet(tester, field: glasswareField);
 
         expect(find.text('Edit field'), findsOneWidget);
-        expect(textIn(tester, 'Label'), 'Glassware');
+        expect(tester.textIn('Label'), 'Glassware');
         expect(
           find.descendant(of: typeSelect, matching: find.text('Choice')),
           findsOneWidget,
@@ -424,8 +413,8 @@ void main() {
           find.text("A field's type cannot be changed once the field exists."),
           findsOneWidget,
         );
-        expect(textIn(tester, 'Option 1'), 'Coupe');
-        expect(textIn(tester, 'Option 2'), 'Rocks');
+        expect(tester.textIn('Option 1'), 'Coupe');
+        expect(tester.textIn('Option 2'), 'Rocks');
         expect(tester.widget<FCheckbox>(find.byType(FCheckbox)).value, isFalse);
       });
 
@@ -461,7 +450,7 @@ void main() {
           field: abvField,
         );
 
-        expect(textIn(tester, 'Unit'), '%');
+        expect(tester.textIn('Unit'), '%');
         expect(tester.widget<FCheckbox>(find.byType(FCheckbox)).value, isTrue);
       });
 
@@ -546,7 +535,7 @@ void main() {
 
         await tapAction(tester, 'Remove option 1');
 
-        expect(textIn(tester, 'Option 1'), 'Rocks');
+        expect(tester.textIn('Option 1'), 'Rocks');
         expect(find.text('Option 2'), findsNothing);
       });
 
@@ -654,7 +643,7 @@ void main() {
 
         expect(find.byType(FDialog), findsNothing);
         expect(find.byType(FieldEditorSheet), findsOneWidget);
-        expect(textIn(tester, 'Option 1'), 'Coupe');
+        expect(tester.textIn('Option 1'), 'Coupe');
         expectNothingSaved();
       });
 
@@ -715,13 +704,13 @@ void main() {
 
         expect(find.byType(FieldEditorSheet), findsOneWidget);
         expect(find.text('Your field could not be saved.'), findsOneWidget);
-        expect(textIn(tester, 'Label'), 'Roast');
+        expect(tester.textIn('Label'), 'Roast');
         expect(
           find.descendant(of: typeSelect, matching: find.text('Choice')),
           findsOneWidget,
         );
-        expect(textIn(tester, 'Option 1'), 'Light');
-        expect(textIn(tester, 'Option 2'), 'Dark');
+        expect(tester.textIn('Option 1'), 'Light');
+        expect(tester.textIn('Option 2'), 'Dark');
         expect(tester.widget<FCheckbox>(find.byType(FCheckbox)).value, isTrue);
       });
 

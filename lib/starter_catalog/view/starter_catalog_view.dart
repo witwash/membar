@@ -183,12 +183,10 @@ class _Catalog extends StatelessWidget {
               ),
             ),
           ),
-        FTextField(
+        LuiTextField(
           hint: l10n.starterCatalogSearchHint,
-          control: FTextFieldControl.managed(
-            onChange: (value) =>
-                bloc.add(StarterCatalogSearchChanged(value.text)),
-          ),
+          variant: LuiTextFieldVariant.search,
+          onChanged: (text) => bloc.add(StarterCatalogSearchChanged(text)),
         ),
         if (visible.isEmpty)
           Expanded(child: Center(child: Text(l10n.starterCatalogNoResults)))

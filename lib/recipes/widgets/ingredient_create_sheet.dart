@@ -111,11 +111,9 @@ class _IngredientCreateSheetState extends State<IngredientCreateSheet> {
                 ),
                 if (_saveFailed)
                   FailureBanner(l10n.ingredientCreateSaveFailure),
-                FTextFormField(
-                  label: Text(l10n.ingredientCreateNameLabel),
-                  control: FTextFieldControl.managed(
-                    controller: _nameController,
-                  ),
+                LuiTextFormField(
+                  label: l10n.ingredientCreateNameLabel,
+                  controller: _nameController,
                   autovalidateMode: AutovalidateMode.onUserInteraction,
                   validator: (value) => (value ?? '').trim().isEmpty
                       ? l10n.ingredientCreateNameRequiredError

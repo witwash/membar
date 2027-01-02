@@ -95,13 +95,11 @@ class _RecipeList extends StatelessWidget {
         // library they were already in; without this they would have nothing
         // to tell them why.
         if (switchFailed) FailureBanner(l10n.recipesLibrarySwitchFailure),
-        FTextField(
+        LuiTextField(
           hint: l10n.recipesSearchHint,
-          control: FTextFieldControl.managed(
-            onChange: (value) => context.read<RecipesBloc>().add(
-              RecipesSearchTermChanged(value.text),
-            ),
-          ),
+          variant: LuiTextFieldVariant.search,
+          onChanged: (text) =>
+              context.read<RecipesBloc>().add(RecipesSearchTermChanged(text)),
         ),
         if (tags.isNotEmpty) ...[
           const SizedBox(height: LuiSpacing.spacing150),

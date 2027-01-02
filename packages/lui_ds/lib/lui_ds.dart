@@ -12,6 +12,8 @@ export 'src/components/progress/progress_bar.dart';
 export 'src/components/progress/progress_ring.dart';
 export 'src/components/progress/spinner.dart';
 export 'src/components/tag/tag.dart';
+export 'src/components/text_field/text_field.dart';
+export 'src/components/text_field/text_form_field.dart';
 export 'src/foundation/focus_ring.dart';
 export 'src/foundation/interactive.dart';
 export 'src/foundation/tap_target.dart';
