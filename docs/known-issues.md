@@ -249,3 +249,19 @@ recovered photo would have no form to return to.
 
 **Closing it:** restore the editor's state after a kill, then hand it the
 photo from `retrieveLostData`.
+
+## List separators stop short of the leading image
+
+In the recipe list, the line between two rows starts at the recipe's name and
+leaves a gap under the cover image. The same gap shows under the checkboxes in
+the starter catalog and the icons in the photo source sheet.
+
+It comes from `FTileGroup` and `FItemGroup`, whose default divider is
+`FItemDivider.indented`: it skips whatever a row puts in `prefix`.
+
+**Why it was left:** it is cosmetic, and #37 replaces these groups with
+`LuiTileGroup`, so a fix on forui would be thrown away.
+
+**Closing it:** have `LuiTileGroup` draw its separators across the whole row,
+including under the leading widget, and check all three lists. To close it
+before then, pass `divider: FItemDivider.full` to the three groups.
