@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
@@ -59,6 +60,29 @@ void main() {
       await pumpTile(tester);
 
       await tester.tap(find.text('Gin'));
+      await tester.pumpAndSettle();
+
+      expect(presses, equals(['tile']));
+    });
+
+    testWidgets('is one Tab stop', (tester) async {
+      await pumpTile(tester);
+
+      // The tile, the button, then back round to the tile.
+      for (var stop = 0; stop < 3; stop++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pumpAndSettle();
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pumpAndSettle();
+      }
+
+      expect(presses, equals(['tile', 'delete', 'tile']));
+    });
+
+    testWidgets('leaves a press to the tile while disabled', (tester) async {
+      await pumpTile(tester, enabled: false);
+
+      await tester.tap(button);
       await tester.pumpAndSettle();
 
       expect(presses, equals(['tile']));

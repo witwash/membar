@@ -8,6 +8,9 @@ import 'package:lui_ds/lui_ds.dart';
 /// and a [LuiIconButton] is not one. On its own, holding it would press the
 /// tile instead. The [FTappable] behind it takes the press from the tile, and
 /// answers a slow press, which the group claims before the button can.
+///
+/// While [onPressed] is null the tile gets the press, as it does behind a
+/// disabled forui button.
 class TileIconButton extends StatelessWidget {
   /// Creates a button that shows [icon] and reads as [semanticLabel].
   const TileIconButton({

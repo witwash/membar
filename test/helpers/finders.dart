@@ -24,9 +24,15 @@ Finder findButton([String? label]) => find.byElementPredicate((element) {
 
 extension ButtonSemantics on WidgetTester {
   /// Whether the button announced as [label] is announced as enabled.
-  bool isButtonEnabled(String label) =>
-      getSemantics(findButton(label)).flagsCollection.isEnabled ==
-      Tristate.isTrue;
+  bool isButtonEnabled(String label) {
+    final enabled = getSemantics(findButton(label)).flagsCollection.isEnabled;
+    expect(
+      enabled,
+      isNot(Tristate.none),
+      reason: '"$label" announces neither enabled nor disabled',
+    );
+    return enabled == Tristate.isTrue;
+  }
 }
 
 /// Finds the [SectionTitle] for [title], which it renders in upper case.

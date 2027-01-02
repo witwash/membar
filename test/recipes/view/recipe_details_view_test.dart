@@ -300,7 +300,7 @@ void main() {
       await pushDetails(tester);
       expect(find.byType(RecipeDetailsView), findsOneWidget);
 
-      await tester.tap(findButton('Back'));
+      await tester.tap(findButton(tester.l10n.backLabel));
       await tester.pumpAndSettle();
 
       expect(find.byType(RecipeDetailsView), findsNothing);

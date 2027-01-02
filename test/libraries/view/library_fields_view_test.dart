@@ -221,7 +221,7 @@ void main() {
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
 
-      await tester.tap(findButton('Back'));
+      await tester.tap(findButton(tester.l10n.backLabel));
       await tester.pumpAndSettle();
 
       expect(find.byType(LibraryFieldsView), findsNothing);
@@ -233,7 +233,7 @@ void main() {
       await pumpView(tester, libraryId: 'library-gone');
 
       expect(findButton(), findsOneWidget);
-      expect(findButton('Back'), findsOneWidget);
+      expect(findButton(tester.l10n.backLabel), findsOneWidget);
       expect(find.byType(FTile), findsNothing);
       expect(find.text('No fields yet'), findsNothing);
     });
@@ -553,7 +553,14 @@ void main() {
         expect(find.bySemanticsLabel('Add field'), findsNothing);
         expect(find.bySemanticsLabel('Reorder fields'), findsNothing);
         expect(find.bySemanticsLabel('Done reordering'), findsOneWidget);
-        expect(findButton('Back'), findsOneWidget);
+        expect(findButton(tester.l10n.backLabel), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byWidgetPredicate((widget) => widget is FHeader),
+            matching: find.byType(LuiIconButton),
+          ),
+          findsNWidgets(2),
+        );
       });
 
       testWidgets('disables up on the first field and down on the last', (
@@ -796,7 +803,7 @@ void main() {
         );
 
         expect(findButton(), findsOneWidget);
-        expect(findButton('Back'), findsOneWidget);
+        expect(findButton(tester.l10n.backLabel), findsOneWidget);
         expect(find.byType(FTile), findsNothing);
       });
     });

@@ -120,25 +120,29 @@ class _PassState extends State<_Pass> {
         Expanded(
           child: QuizCard(key: _card, recipe: widget.recipe, flipped: flipped),
         ),
-        Row(
-          spacing: LuiSpacing.spacing100,
-          children: [
-            Expanded(
-              child: LuiButton(
-                label: l10n.quizForgotLabel,
-                variant: LuiButtonVariant.secondary,
-                icon: LuiIcons.x,
-                onPressed: flipped ? () => _grade(remembered: false) : null,
+        // Keeps the two buttons level when a narrow phone wraps one label.
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: LuiSpacing.spacing100,
+            children: [
+              Expanded(
+                child: LuiButton(
+                  label: l10n.quizForgotLabel,
+                  variant: LuiButtonVariant.secondary,
+                  icon: LuiIcons.x,
+                  onPressed: flipped ? () => _grade(remembered: false) : null,
+                ),
               ),
-            ),
-            Expanded(
-              child: LuiButton(
-                label: l10n.quizRememberedLabel,
-                icon: LuiIcons.check,
-                onPressed: flipped ? () => _grade(remembered: true) : null,
+              Expanded(
+                child: LuiButton(
+                  label: l10n.quizRememberedLabel,
+                  icon: LuiIcons.check,
+                  onPressed: flipped ? () => _grade(remembered: true) : null,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ],
     );

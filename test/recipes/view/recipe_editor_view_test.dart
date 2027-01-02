@@ -663,7 +663,7 @@ void main() {
         testWidgets('does not open the editor dirty', (tester) async {
           await pushEditor(tester, recipe: martini);
 
-          await tester.tap(findButton('Back'));
+          await tester.tap(findButton(tester.l10n.backLabel));
           await tester.pumpAndSettle();
 
           expect(find.text('Discard changes?'), findsNothing);
@@ -692,7 +692,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(IngredientCreateSheet), findsNothing);
-        await tester.tap(findButton('Back'));
+        await tester.tap(findButton(tester.l10n.backLabel));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Discard'));
         await tester.pumpAndSettle();
@@ -923,7 +923,7 @@ void main() {
 
     group('leaving the editor', () {
       Future<void> tapBack(WidgetTester tester) async {
-        await tester.tap(findButton('Back'));
+        await tester.tap(findButton(tester.l10n.backLabel));
         await tester.pumpAndSettle();
       }
 
@@ -1037,7 +1037,7 @@ void main() {
           tester.isButtonEnabled(tester.l10n.recipeEditorSaveLabel);
 
       Future<void> tapBack(WidgetTester tester) async {
-        await tester.tap(findButton('Back'));
+        await tester.tap(findButton(tester.l10n.backLabel));
         await tester.pumpAndSettle();
       }
 

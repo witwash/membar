@@ -518,11 +518,24 @@ void main() {
       expect(tester.isButtonEnabled('Import 1'), isFalse);
     });
 
+    testWidgets('fills the footer with the Import button', (tester) async {
+      mockState(baseState);
+      await openCatalog(tester);
+
+      expect(
+        tester.getSize(findButton('Import')).width,
+        equals(
+          tester.getSize(find.byType(FScaffold)).width -
+              2 * LuiSpacing.spacing200,
+        ),
+      );
+    });
+
     testWidgets('pops from the back action', (tester) async {
       mockState(baseState);
       await openCatalog(tester);
 
-      await tester.tap(findButton('Back'));
+      await tester.tap(findButton(tester.l10n.backLabel));
       await tester.pumpAndSettle();
 
       expect(find.byType(StarterCatalogPage), findsNothing);

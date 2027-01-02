@@ -126,7 +126,7 @@ void main() {
     }
 
     Future<void> pressBack(WidgetTester tester) async {
-      await tester.tap(findButton('Back'));
+      await tester.tap(findButton(tester.l10n.backLabel));
       await tester.pumpAndSettle();
     }
 
@@ -184,6 +184,16 @@ void main() {
 
         verify(() => quizBloc.add(const QuizCardGraded(remembered: false)))
             .called(1);
+      });
+
+      testWidgets('stay the same height when one label wraps', (tester) async {
+        tester.view.physicalSize = const Size(360, 720) * 3;
+        addTearDown(tester.view.reset);
+        await pumpView(tester, flipped);
+
+        final height = tester.getSize(findButton("Didn't remember")).height;
+        expect(height, greaterThan(LuiTapTarget.minDimension));
+        expect(tester.getSize(findButton('Remembered')).height, equals(height));
       });
 
       testWidgets('keep clear of the bottom safe area', (tester) async {
