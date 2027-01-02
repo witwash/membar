@@ -4,6 +4,10 @@
     "@backLabel": {
         "description": "Accessibility label of the header action that leaves a screen"
     },
+    "loadingLabel": "Loading",
+    "@loadingLabel": {
+        "description": "Accessibility label of the spinner shown while a screen, or the photo being added to a recipe, loads"
+    },
     "recipesTitle": "Recipes",
     "@recipesTitle": {
         "description": "Header title on the recipe list before the first snapshot names a library"

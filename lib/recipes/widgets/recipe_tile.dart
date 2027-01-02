@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:recipes_repository/recipes_repository.dart';
@@ -25,7 +26,7 @@ class RecipeTile extends StatelessWidget {
   final String? imagePath;
 
   /// Whether the recipe was missed recently enough to need practice, which
-  /// the tile flags with a badge.
+  /// the tile flags with a tag.
   final bool problematic;
 
   @override
@@ -40,9 +41,9 @@ class RecipeTile extends StatelessWidget {
       title: Text(recipe.name),
       subtitle: recipe.tags.isEmpty ? null : Text(recipe.tags.join(' · ')),
       suffix: problematic
-          ? FBadge(
-              variant: FBadgeVariant.destructive,
-              child: Text(context.l10n.recipeProblematicBadge),
+          ? LuiTag(
+              label: context.l10n.recipeProblematicBadge,
+              variant: LuiTagVariant.accent,
             )
           : null,
       onPress: onPress,

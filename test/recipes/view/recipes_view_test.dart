@@ -70,7 +70,7 @@ void main() {
       mockState(const RecipesState());
       await pumpView(tester);
 
-      expect(find.byType(FProgress), findsOneWidget);
+      expect(tester.findLoading(), findsOneWidget);
       expect(find.text('Recipes'), findsOneWidget);
     });
 
@@ -86,7 +86,7 @@ void main() {
       );
       await pumpView(tester);
 
-      expect(find.byType(FProgress), findsOneWidget);
+      expect(tester.findLoading(), findsOneWidget);
     });
 
     testWidgets('renders a failure message when the subscription fails', (
@@ -255,6 +255,48 @@ void main() {
 
       verify(() => recipesBloc.add(const RecipesTagFilterToggled('Stirred')))
           .called(1);
+    });
+
+    testWidgets(
+      'reads each tag as a 48dp button that says whether it filters',
+      (tester) async {
+        mockState(
+          RecipesState(
+            status: RecipesStatus.success,
+            libraries: [cocktailsLibrary],
+            recipes: [negroni],
+            activeLibraryId: cocktailsLibrary.id,
+            activeTags: const {'Stirred'},
+          ),
+        );
+        await pumpView(tester);
+
+        for (final (tag, active) in [('Bitter', false), ('Stirred', true)]) {
+          final node = tester.getSemantics(findButton(tag));
+          expect(node, isSemantics(isSelected: active), reason: tag);
+          expect(node.rect.height, greaterThanOrEqualTo(48), reason: tag);
+          expect(node.rect.width, greaterThanOrEqualTo(48), reason: tag);
+        }
+      },
+      tags: TestTag.a11y,
+    );
+
+    testWidgets('outlines the tags that filter the list', (tester) async {
+      mockState(
+        RecipesState(
+          status: RecipesStatus.success,
+          libraries: [cocktailsLibrary],
+          recipes: [negroni],
+          activeLibraryId: cocktailsLibrary.id,
+          activeTags: const {'Stirred'},
+        ),
+      );
+      await pumpView(tester);
+
+      LuiTagVariant variant(String tag) =>
+          tester.widget<LuiTag>(find.widgetWithText(LuiTag, tag)).variant;
+      expect(variant('Stirred'), equals(LuiTagVariant.outline));
+      expect(variant('Bitter'), equals(LuiTagVariant.neutral));
     });
 
     testWidgets('dispatches the search term as it is typed', (tester) async {

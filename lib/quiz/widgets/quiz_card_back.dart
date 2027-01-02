@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:forui/forui.dart';
 import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -55,7 +54,8 @@ class _QuizCardBackState extends State<QuizCardBack> {
       for (final row in recipe.ingredients) ?ingredientLine(state, row),
     ];
 
-    return FCard(
+    return LuiCard(
+      padding: EdgeInsets.zero,
       child: SizedBox.expand(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(LuiSpacing.spacing200),

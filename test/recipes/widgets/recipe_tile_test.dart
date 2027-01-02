@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 
@@ -138,11 +139,12 @@ void main() {
         ),
       );
 
-      expect(find.byType(FBadge), findsNothing);
       expect(find.text('Needs practice'), findsNothing);
     });
 
-    testWidgets('renders a destructive badge when problematic', (tester) async {
+    testWidgets('reads a problematic recipe as needing practice', (
+      tester,
+    ) async {
       await pumpTile(
         tester,
         RecipeTile(
@@ -152,9 +154,15 @@ void main() {
         ),
       );
 
-      final badge = find.widgetWithText(FBadge, 'Needs practice');
-      expect(badge, findsOneWidget);
-      expect(tester.widget<FBadge>(badge).variant, FBadgeVariant.destructive);
+      final label = tester.l10n.recipeProblematicBadge;
+      expect(
+        find.bySemanticsLabel(RegExp('Daiquiri.*$label', dotAll: true)),
+        findsOneWidget,
+      );
+      expect(
+        tester.widget<LuiTag>(find.widgetWithText(LuiTag, label)).variant,
+        equals(LuiTagVariant.accent),
+      );
     });
 
     testWidgets('calls onPress when tapped', (tester) async {

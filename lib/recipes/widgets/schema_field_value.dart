@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:forui/forui.dart';
 import 'package:intl/intl.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 
 /// Formats [value] for display in the ambient locale.
@@ -28,7 +28,7 @@ String? schemaFieldText(
   return recipe.textValue(field.id);
 }
 
-/// Renders [value] the way [field]'s type calls for: a Select as a badge, a
+/// Renders [value] the way [field]'s type calls for: a Select as a tag, a
 /// Number alongside its unit, and free text inline with its newlines intact.
 class SchemaFieldValue extends StatelessWidget {
   /// Creates a [SchemaFieldValue] rendering [value] as [field] prescribes.
@@ -45,7 +45,7 @@ class SchemaFieldValue extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return switch (field.type) {
-      FieldType.select => FBadge(child: Text(value)),
+      FieldType.select => LuiTag(label: value),
       FieldType.number => Text(
         field.unit == null ? value : '$value ${field.unit}',
       ),

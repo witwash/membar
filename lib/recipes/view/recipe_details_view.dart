@@ -126,7 +126,8 @@ class _RecipeDetailsViewState extends State<RecipeDetailsView> {
                     spacing: LuiSpacing.spacing100,
                     runSpacing: LuiSpacing.spacing100,
                     children: [
-                      for (final tag in recipe.tags) FBadge(child: Text(tag)),
+                      for (final tag in recipe.tags)
+                        LuiTag(label: tag, variant: LuiTagVariant.accent),
                     ],
                   ),
                 ],

@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/quiz/quiz.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:mocktail/mocktail.dart';
@@ -75,7 +75,7 @@ void main() {
       await tester.pump();
     }
 
-    final card = find.byType(FCard);
+    final card = find.byType(LuiCard);
 
     double cardWidth(WidgetTester tester) =>
         tester.getSize(find.byType(QuizCard)).width;
@@ -88,6 +88,29 @@ void main() {
       Offset(dx, 0),
       const Duration(seconds: 1),
     );
+
+    testWidgets('is sunken until its answer shows', (tester) async {
+      await pumpCard(tester);
+      expect(tester.widget<LuiCard>(card).sunken, isTrue);
+
+      await pumpCard(tester, flipped: true);
+      await tester.pumpAndSettle();
+      expect(tester.widget<LuiCard>(card).sunken, isFalse);
+    });
+
+    testWidgets('scrolls its answer right up to the edge', (tester) async {
+      await pumpCard(tester, flipped: true);
+
+      expect(
+        tester.getRect(
+          find.descendant(
+            of: card,
+            matching: find.byType(SingleChildScrollView),
+          ),
+        ),
+        equals(tester.getRect(card)),
+      );
+    });
 
     group('front', () {
       testWidgets('shows the name and the reveal hint', (tester) async {

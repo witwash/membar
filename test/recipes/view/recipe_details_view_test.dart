@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:forui/forui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
@@ -156,13 +155,10 @@ void main() {
       expect(find.text('Orange peel'), findsOneWidget);
     });
 
-    testWidgets('renders a Select value as a badge', (tester) async {
+    testWidgets('renders a Select value as a tag', (tester) async {
       await pumpDetails(tester, recipe: negroni, library: cocktailsLibrary);
 
-      expect(
-        find.descendant(of: find.byType(FBadge), matching: find.text('Rocks')),
-        findsOneWidget,
-      );
+      expect(find.widgetWithText(LuiTag, 'Rocks'), findsOneWidget);
     });
 
     testWidgets('renders core sections', (tester) async {
@@ -183,6 +179,10 @@ void main() {
       expect(find.text('1. Stir with ice.'), findsOneWidget);
       expect(find.text('2. Strain over a big cube.'), findsOneWidget);
       expect(sectionTitle(tester.l10n.recipeTagsSectionTitle), findsOneWidget);
+      expect(
+        tester.widget<LuiTag>(find.widgetWithText(LuiTag, 'Bitter')).variant,
+        equals(LuiTagVariant.accent),
+      );
       expect(sectionTitle(tester.l10n.recipeNotesSectionTitle), findsOneWidget);
       expect(find.text('Equal parts.'), findsOneWidget);
     });

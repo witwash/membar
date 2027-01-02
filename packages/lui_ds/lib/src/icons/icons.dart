@@ -73,6 +73,13 @@ abstract final class LuiIcons {
     fontPackage: _package,
   );
 
+  /// `check-circle`.
+  static const checkCircle = IconData(
+    0xe184,
+    fontFamily: _family,
+    fontPackage: _package,
+  );
+
   /// `image`.
   static const image = IconData(
     0xe2ca,
@@ -108,6 +115,13 @@ abstract final class LuiIcons {
     fontPackage: _package,
   );
 
+  /// `warning-circle`.
+  static const warningCircle = IconData(
+    0xe4e2,
+    fontFamily: _family,
+    fontPackage: _package,
+  );
+
   /// `x`.
   static const x = IconData(0xe4f6, fontFamily: _family, fontPackage: _package);
 
@@ -122,11 +136,13 @@ abstract final class LuiIcons {
     'caretUpDown': caretUpDown,
     'carrot': carrot,
     'check': check,
+    'checkCircle': checkCircle,
     'image': image,
     'pencilSimple': pencilSimple,
     'plus': plus,
     'stack': stack,
     'trash': trash,
+    'warningCircle': warningCircle,
     'x': x,
   };
 }

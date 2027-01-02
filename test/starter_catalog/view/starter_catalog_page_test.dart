@@ -1,6 +1,5 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:forui/forui.dart';
 import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -110,7 +109,7 @@ void main() {
       await openCatalog(tester, libraryId: coffeeLibrary.id, settle: false);
 
       expect(find.byType(StarterCatalogPage), findsOneWidget);
-      expect(find.byType(FProgress), findsOneWidget);
+      expect(tester.findLoading(), findsOneWidget);
       expect(find.byType(StarterCatalogView), findsNothing);
       expect(inToast('That item no longer exists.'), findsNothing);
     });

@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
-import 'package:lui_ds/src/components/button/button_spinner.dart';
 import 'package:lui_ds/src/foundation/focus_ring.dart';
 import 'package:lui_ds/src/foundation/interactive.dart';
+import 'package:lui_ds/src/foundation/spinner_arc.dart';
 import 'package:lui_ds/src/foundation/state_style.dart';
 import 'package:lui_ds/src/theme/theme.dart';
 import 'package:lui_ds/src/tokens/colors.dart';
@@ -120,7 +120,7 @@ class LuiButton extends StatelessWidget {
               spacing: LuiSpacing.spacing75,
               children: [
                 if (busyLabel != null)
-                  ButtonSpinner(
+                  SpinnerArc(
                     color: style.foreground,
                     dimension: MediaQuery.textScalerOf(context)
                         .scale(_iconSize),

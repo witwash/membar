@@ -2,17 +2,13 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
-/// The turning arc in a busy `LuiButton`.
+/// The turning arc that `LuiSpinner` and a busy `LuiButton` draw.
 ///
 /// It stands still when the platform asks for no animations or reduced
-/// motion; the busy label next to it carries the meaning.
-class ButtonSpinner extends StatefulWidget {
+/// motion, and it is silent: the widget that draws it carries the busy label.
+class SpinnerArc extends StatefulWidget {
   /// Creates a spinner [dimension] wide and high.
-  const ButtonSpinner({
-    required this.color,
-    required this.dimension,
-    super.key,
-  });
+  const SpinnerArc({required this.color, required this.dimension, super.key});
 
   /// The arc's color.
   final Color color;
@@ -21,10 +17,10 @@ class ButtonSpinner extends StatefulWidget {
   final double dimension;
 
   @override
-  State<ButtonSpinner> createState() => _ButtonSpinnerState();
+  State<SpinnerArc> createState() => _SpinnerArcState();
 }
 
-class _ButtonSpinnerState extends State<ButtonSpinner>
+class _SpinnerArcState extends State<SpinnerArc>
     with SingleTickerProviderStateMixin {
   late final AnimationController _turns = AnimationController(
     vsync: this,

@@ -104,7 +104,8 @@ class LuiColors extends Equatable {
   /// Cards and inputs.
   final Color surface;
 
-  /// Surfaces set below [background]: the tab bar, rows, a flashcard's back.
+  /// Surfaces set below [background]: the tab bar, rows, a flashcard whose
+  /// answer is hidden.
   final Color surfaceSunken;
 
   /// The unfilled part of a progress bar or ring, the avatar fill, and an

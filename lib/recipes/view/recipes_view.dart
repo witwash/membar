@@ -66,7 +66,7 @@ class RecipesView extends StatelessWidget {
           state: state,
           library: library,
         ),
-        _ => const Center(child: FProgress()),
+        _ => Center(child: LuiSpinner(busyLabel: l10n.loadingLabel)),
       },
     );
   }
@@ -227,10 +227,10 @@ class _TagFilter extends StatelessWidget {
           l10n.recipesTagFilterLabel,
           style: theme.typography.body.copyWith(color: theme.colors.textMuted),
         ),
-        const SizedBox(height: LuiSpacing.spacing100),
         Wrap(
+          // No run spacing, and no gap above: the tap targets already leave
+          // room around the smaller tags.
           spacing: LuiSpacing.spacing100,
-          runSpacing: LuiSpacing.spacing100,
           children: [
             for (final tag in tags)
               FTappable(
@@ -239,11 +239,16 @@ class _TagFilter extends StatelessWidget {
                 onPress: () => context.read<RecipesBloc>().add(
                   RecipesTagFilterToggled(tag),
                 ),
-                child: FBadge(
-                  variant: activeTags.contains(tag)
-                      ? FBadgeVariant.primary
-                      : FBadgeVariant.outline,
-                  child: Text(tag),
+                child: LuiTapTarget(
+                  // The tappable's label already reads the tag.
+                  child: ExcludeSemantics(
+                    child: LuiTag(
+                      label: tag,
+                      variant: activeTags.contains(tag)
+                          ? LuiTagVariant.outline
+                          : LuiTagVariant.neutral,
+                    ),
+                  ),
                 ),
               ),
           ],

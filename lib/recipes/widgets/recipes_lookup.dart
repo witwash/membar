@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:membar/ui/ui.dart';
@@ -80,7 +81,9 @@ class _Waiting extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const FScaffold(child: Center(child: FProgress()));
+    return FScaffold(
+      child: Center(child: LuiSpinner(busyLabel: context.l10n.loadingLabel)),
+    );
   }
 }
 
