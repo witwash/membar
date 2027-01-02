@@ -139,8 +139,8 @@ void main() {
         expect(standardUnitSelect, findsNothing);
         expect(find.text('pinch'), findsOneWidget);
         expect(
-          tester.widget<FTextFormField>(find.byType(FTextFormField)).enabled,
-          isFalse,
+          tester.getSemantics(findTextField('Custom unit')),
+          isSemantics(hasEnabledState: true, isEnabled: false),
         );
       });
 

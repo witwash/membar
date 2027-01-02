@@ -119,8 +119,8 @@ void main() {
       testWidgets('renders a multi-line control', (tester) async {
         await pumpControl(tester, field);
 
-        final textField = tester.widget<FTextFormField>(
-          find.byType(FTextFormField),
+        final textField = tester.widget<EditableText>(
+          findTextField('Tasting notes'),
         );
         expect(textField.minLines, 3);
         expect(textField.maxLines, 5);

@@ -1,6 +1,5 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:forui/forui.dart';
 import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -73,13 +72,7 @@ void main() {
       return () => result;
     }
 
-    Finder fieldFor(String recipe) => find.descendant(
-      of: find.ancestor(
-        of: find.text('New name for $recipe'),
-        matching: find.byType(FTextFormField),
-      ),
-      matching: find.byType(EditableText),
-    );
+    Finder fieldFor(String recipe) => findTextField('New name for $recipe');
 
     Future<void> rename(WidgetTester tester, String recipe, String to) async {
       await tester.enterText(fieldFor(recipe), to);

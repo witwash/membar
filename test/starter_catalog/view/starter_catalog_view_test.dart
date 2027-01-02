@@ -146,13 +146,7 @@ void main() {
       (widget) => widget is FSelect<MeasureSystem>,
     );
 
-    final searchField = find.descendant(
-      of: find.ancestor(
-        of: find.text('Search starter recipes'),
-        matching: find.byType(FTextField),
-      ),
-      matching: find.byType(EditableText),
-    );
+    final searchField = findTextField('Search starter recipes');
 
     RecipesStarterRecipesImported dispatched() =>
         verify(() => recipesBloc.add(captureAny())).captured.single

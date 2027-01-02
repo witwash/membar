@@ -128,17 +128,7 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    /// The editable behind the field labelled [label]. `enterText` needs the
-    /// [EditableText], not the label that names it.
-    Finder fieldNamed(String label) => find.descendant(
-      of: find.ancestor(
-        of: find.text(label),
-        matching: find.byType(FTextFormField),
-      ),
-      matching: find.byType(EditableText),
-    );
-
-    Finder nameField() => fieldNamed('Name *');
+    Finder nameField() => findTextField('Name, required');
 
     /// Scrolls [finder] into view before tapping it: the form is taller than
     /// the test view, so most of its controls start off-screen.
@@ -325,7 +315,7 @@ void main() {
         await pumpEditor(tester, library: coffeeLibrary);
 
         await tester.enterText(nameField(), 'Pour-over');
-        await tester.enterText(fieldNamed('Dose (g)'), '1,234');
+        await tester.enterText(findTextField('Dose (g)'), '1,234');
         await tapSave(tester);
 
         expect(savedRecipe().numberValue('field-dose'), 1234);
@@ -334,7 +324,7 @@ void main() {
       testWidgets('drops a field the user cleared', (tester) async {
         await pumpEditor(tester, recipe: negroni);
 
-        await tester.enterText(fieldNamed('Garnish'), '');
+        await tester.enterText(findTextField('Garnish'), '');
         await tapSave(tester);
 
         expect(savedRecipe().fieldValues.containsKey('field-garnish'), isFalse);
@@ -399,11 +389,11 @@ void main() {
 
         await tester.enterText(nameField(), 'Martini');
         await tapVisible(tester, find.text('Add ingredient'));
-        await tester.enterText(fieldNamed('Ingredient'), 'Gin');
-        await tester.enterText(fieldNamed('Quantity'), '2');
-        await tester.enterText(fieldNamed('Unit'), 'oz');
+        await tester.enterText(findTextField('Ingredient'), 'Gin');
+        await tester.enterText(findTextField('Quantity'), '2');
+        await tester.enterText(findTextField('Unit'), 'oz');
         await tapVisible(tester, find.text('Add step'));
-        await tester.enterText(fieldNamed('Step 1'), 'Stir.');
+        await tester.enterText(findTextField('Step 1'), 'Stir.');
         await tapSave(tester);
 
         final recipe = savedRecipe();
@@ -449,7 +439,8 @@ void main() {
       }
 
       /// The editable behind the ingredient row at [index].
-      Finder ingredientField(int index) => fieldNamed('Ingredient').at(index);
+      Finder ingredientField(int index) =>
+          findTextField('Ingredient').at(index);
 
       Future<void> fillName(WidgetTester tester) async {
         await tester.enterText(nameField(), 'Martini');
@@ -711,7 +702,7 @@ void main() {
         await pumpEditor(tester);
 
         await tester.enterText(nameField(), 'Martini');
-        await tester.enterText(fieldNamed('New tag'), '  Stirred  ');
+        await tester.enterText(findTextField('New tag'), '  Stirred  ');
         await tapVisible(tester, find.text('Add tag'));
         await tapSave(tester);
 
@@ -723,7 +714,7 @@ void main() {
       ) async {
         await pumpEditor(tester, recipe: negroni);
 
-        await tester.enterText(fieldNamed('New tag'), 'BITTER');
+        await tester.enterText(findTextField('New tag'), 'BITTER');
         await tapVisible(tester, find.text('Add tag'));
         await tapSave(tester);
 
@@ -736,7 +727,7 @@ void main() {
         await pumpEditor(tester);
 
         await tester.enterText(nameField(), 'Martini');
-        await tester.enterText(fieldNamed('New tag'), 'Stirred');
+        await tester.enterText(findTextField('New tag'), 'Stirred');
         await tester.testTextInput.receiveAction(TextInputAction.done);
         await tester.pumpAndSettle();
         await tapSave(tester);
@@ -748,7 +739,7 @@ void main() {
         await pumpEditor(tester);
 
         await tester.enterText(nameField(), 'Martini');
-        await tester.enterText(fieldNamed('New tag'), '   ');
+        await tester.enterText(findTextField('New tag'), '   ');
         await tapVisible(tester, find.text('Add tag'));
         await tapSave(tester);
 

@@ -57,13 +57,7 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    final nameField = find.descendant(
-      of: find.ancestor(
-        of: find.text('Name'),
-        matching: find.byType(FTextFormField),
-      ),
-      matching: find.byType(EditableText),
-    );
+    final nameField = findTextField('Name');
 
     final templateSelect = find.byWidgetPredicate(
       (widget) => widget is FSelect,
@@ -118,7 +112,7 @@ void main() {
         await openSheet(tester);
 
         expect(find.text('New library'), findsOneWidget);
-        expect(tester.widget<EditableText>(nameField).controller.text, isEmpty);
+        expect(tester.textIn('Name'), isEmpty);
         expect(
           find.descendant(of: templateSelect, matching: find.text('Blank')),
           findsOneWidget,
@@ -132,7 +126,7 @@ void main() {
 
         await startFrom(tester, 'Cocktails');
 
-        expect(tester.widget<EditableText>(nameField).controller.text, isEmpty);
+        expect(tester.textIn('Name'), isEmpty);
       });
 
       testWidgets('refuses a blank name', (tester) async {
@@ -257,10 +251,7 @@ void main() {
         await openSheet(tester, library: cocktailsLibrary);
 
         expect(find.text('Rename library'), findsOneWidget);
-        expect(
-          tester.widget<EditableText>(nameField).controller.text,
-          'Cocktails',
-        );
+        expect(tester.textIn('Name'), 'Cocktails');
         expect(templateSelect, findsNothing);
       });
 

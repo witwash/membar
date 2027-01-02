@@ -64,14 +64,6 @@ void main() {
       return () => result;
     }
 
-    Finder fieldNamed(String label) => find.descendant(
-      of: find.ancestor(
-        of: find.text(label),
-        matching: find.byType(FTextFormField),
-      ),
-      matching: find.byType(EditableText),
-    );
-
     final standardUnitSelect = find.byWidgetPredicate(
       (widget) => widget is FSelect<StandardUnit>,
     );
@@ -154,7 +146,7 @@ void main() {
 
       await tap(tester, 'Custom…');
       expect(standardUnitSelect, findsNothing);
-      await tester.enterText(fieldNamed('Custom unit'), ' pour ');
+      await tester.enterText(findTextField('Custom unit'), ' pour ');
       await tap(tester, 'Save ingredient');
 
       expect(savedEntry().defaultUnit, CustomUnit('pour'));
@@ -219,7 +211,7 @@ void main() {
         await openSheet(tester);
 
         await tap(tester, 'Custom…');
-        await tester.enterText(fieldNamed('Custom unit'), 'pour');
+        await tester.enterText(findTextField('Custom unit'), 'pour');
         await tap(tester, 'Save ingredient');
         await emit(tester, RecipesMutationStatus.failure);
 
@@ -260,7 +252,7 @@ void main() {
         );
         expect(find.text('pinch'), findsNothing);
 
-        await tester.enterText(fieldNamed('Name'), 'cinnamon');
+        await tester.enterText(findTextField('Name'), 'cinnamon');
         await tester.pumpAndSettle();
 
         expect(find.text('pinch'), findsOneWidget);
