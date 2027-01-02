@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lui_ds/lui_ds.dart';
-import 'package:lui_ds/src/components/button/button_spinner.dart';
+import 'package:lui_ds/src/components/progress/spinner_arc.dart';
 
 import '../../../helpers/contrast.dart';
 import '../../../helpers/pump_lui.dart';
@@ -186,7 +186,7 @@ void main() {
         await tester.tap(subject);
 
         expect(presses, equals(0));
-        expect(find.byType(ButtonSpinner), findsOneWidget);
+        expect(find.byType(SpinnerArc), findsOneWidget);
         expect(find.byIcon(LuiIcons.plus), findsNothing);
         expect(find.text('Save'), findsNothing);
         expect(
@@ -211,7 +211,7 @@ void main() {
     testWidgets('scales its spinner with the text', (tester) async {
       await tester.pumpLui(buildSubject(busyLabel: 'Saving'), textScale: 2);
 
-      expect(tester.getSize(find.byType(ButtonSpinner)).width, equals(36));
+      expect(tester.getSize(find.byType(SpinnerArc)).width, equals(36));
     });
 
     for (final MapEntry(key: themeName, value: theme) in luiThemes.entries) {

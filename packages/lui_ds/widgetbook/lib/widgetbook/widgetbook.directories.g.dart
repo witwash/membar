@@ -11,10 +11,26 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
+import 'package:lui_ds_widgetbook/widgetbook/use_cases/components/avatar.dart'
+    as _lui_ds_widgetbook_widgetbook_use_cases_components_avatar;
+import 'package:lui_ds_widgetbook/widgetbook/use_cases/components/banner.dart'
+    as _lui_ds_widgetbook_widgetbook_use_cases_components_banner;
 import 'package:lui_ds_widgetbook/widgetbook/use_cases/components/button.dart'
     as _lui_ds_widgetbook_widgetbook_use_cases_components_button;
+import 'package:lui_ds_widgetbook/widgetbook/use_cases/components/card.dart'
+    as _lui_ds_widgetbook_widgetbook_use_cases_components_card;
+import 'package:lui_ds_widgetbook/widgetbook/use_cases/components/divider.dart'
+    as _lui_ds_widgetbook_widgetbook_use_cases_components_divider;
 import 'package:lui_ds_widgetbook/widgetbook/use_cases/components/icon_button.dart'
     as _lui_ds_widgetbook_widgetbook_use_cases_components_icon_button;
+import 'package:lui_ds_widgetbook/widgetbook/use_cases/components/progress_bar.dart'
+    as _lui_ds_widgetbook_widgetbook_use_cases_components_progress_bar;
+import 'package:lui_ds_widgetbook/widgetbook/use_cases/components/progress_ring.dart'
+    as _lui_ds_widgetbook_widgetbook_use_cases_components_progress_ring;
+import 'package:lui_ds_widgetbook/widgetbook/use_cases/components/spinner.dart'
+    as _lui_ds_widgetbook_widgetbook_use_cases_components_spinner;
+import 'package:lui_ds_widgetbook/widgetbook/use_cases/components/tag.dart'
+    as _lui_ds_widgetbook_widgetbook_use_cases_components_tag;
 import 'package:lui_ds_widgetbook/widgetbook/use_cases/foundations/color_roles.dart'
     as _lui_ds_widgetbook_widgetbook_use_cases_foundations_color_roles;
 import 'package:lui_ds_widgetbook/widgetbook/use_cases/foundations/icons.dart'
@@ -36,6 +52,26 @@ final directories = <_widgetbook.WidgetbookNode>[
     name: 'Components',
     children: [
       _widgetbook.WidgetbookComponent(
+        name: 'LuiAvatar',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'initials',
+            builder: _lui_ds_widgetbook_widgetbook_use_cases_components_avatar
+                .avatarInitials,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'LuiBanner',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'tones',
+            builder: _lui_ds_widgetbook_widgetbook_use_cases_components_banner
+                .bannerTones,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
         name: 'LuiButton',
         useCases: [
           _widgetbook.WidgetbookUseCase(
@@ -51,6 +87,26 @@ final directories = <_widgetbook.WidgetbookNode>[
         ],
       ),
       _widgetbook.WidgetbookComponent(
+        name: 'LuiCard',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'surfaces',
+            builder: _lui_ds_widgetbook_widgetbook_use_cases_components_card
+                .cardSurfaces,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'LuiDivider',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'widths',
+            builder: _lui_ds_widgetbook_widgetbook_use_cases_components_divider
+                .dividerWidths,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
         name: 'LuiIconButton',
         useCases: [
           _widgetbook.WidgetbookUseCase(
@@ -58,6 +114,48 @@ final directories = <_widgetbook.WidgetbookNode>[
             builder:
                 _lui_ds_widgetbook_widgetbook_use_cases_components_icon_button
                     .iconButtonStates,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'LuiProgressBar',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'values',
+            builder:
+                _lui_ds_widgetbook_widgetbook_use_cases_components_progress_bar
+                    .progressBarValues,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'LuiProgressRing',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'values',
+            builder:
+                _lui_ds_widgetbook_widgetbook_use_cases_components_progress_ring
+                    .progressRingValues,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'LuiSpinner',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'default',
+            builder: _lui_ds_widgetbook_widgetbook_use_cases_components_spinner
+                .spinnerDefault,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'LuiTag',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'variants',
+            builder: _lui_ds_widgetbook_widgetbook_use_cases_components_tag
+                .tagVariants,
           ),
         ],
       ),

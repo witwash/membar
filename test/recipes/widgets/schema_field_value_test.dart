@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 
@@ -64,15 +64,12 @@ void main() {
   });
 
   group('SchemaFieldValue', () {
-    testWidgets('renders a Select value as a badge', (tester) async {
+    testWidgets('renders a Select value as a tag', (tester) async {
       await tester.pumpApp(
         SchemaFieldValue(field: glasswareField, value: 'Rocks'),
       );
 
-      expect(
-        find.descendant(of: find.byType(FBadge), matching: find.text('Rocks')),
-        findsOneWidget,
-      );
+      expect(find.widgetWithText(LuiTag, 'Rocks'), findsOneWidget);
     });
 
     testWidgets('renders a Number alongside its unit', (tester) async {
@@ -110,7 +107,7 @@ void main() {
 
       expect(find.text('Orange peel'), findsOneWidget);
       expect(find.text('Stone fruit\nCocoa'), findsOneWidget);
-      expect(find.byType(FBadge), findsNothing);
+      expect(find.byType(LuiTag), findsNothing);
     });
   });
 }

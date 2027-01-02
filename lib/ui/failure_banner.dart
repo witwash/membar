@@ -15,17 +15,9 @@ class FailureBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = context.luiTheme;
-
     return Padding(
       padding: const EdgeInsets.only(bottom: LuiSpacing.spacing150),
-      child: Semantics(
-        liveRegion: true,
-        child: Text(
-          message,
-          style: theme.typography.body.copyWith(color: theme.colors.dangerText),
-        ),
-      ),
+      child: LuiBanner.danger(title: message),
     );
   }
 }

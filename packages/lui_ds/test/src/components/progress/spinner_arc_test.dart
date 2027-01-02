@@ -1,14 +1,14 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lui_ds/lui_ds.dart';
-import 'package:lui_ds/src/components/button/button_spinner.dart';
+import 'package:lui_ds/src/components/progress/spinner_arc.dart';
 
 import '../../../helpers/pump_lui.dart';
 
 void main() {
-  group(ButtonSpinner, () {
+  group(SpinnerArc, () {
     Widget buildSubject({Color? color}) =>
-        ButtonSpinner(color: color ?? LuiColors.dark.accentText, dimension: 18);
+        SpinnerArc(color: color ?? LuiColors.dark.accentText, dimension: 18);
 
     double turns(WidgetTester tester) => tester
         .widget<RotationTransition>(find.byType(RotationTransition))
@@ -59,7 +59,7 @@ void main() {
       );
 
       expect(
-        find.byType(ButtonSpinner),
+        find.byType(SpinnerArc),
         paints..arc(color: LuiColors.dark.dangerText),
       );
     });

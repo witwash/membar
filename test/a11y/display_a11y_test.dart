@@ -31,18 +31,17 @@ void main() {
               problematic: true,
               onPress: () {},
             ),
-            Wrap(
+            const Wrap(
               spacing: LuiSpacing.spacing100,
               children: [
-                FBadge(child: const Text('Rocks')),
-                FBadge(
-                  variant: FBadgeVariant.outline,
-                  child: const Text('Stirred'),
-                ),
+                LuiTag(label: 'Rocks'),
+                LuiTag(label: 'Stirred', variant: LuiTagVariant.accent),
+                LuiTag(label: 'Bitter', variant: LuiTagVariant.outline),
               ],
             ),
-            const FCard(child: Text('Say it out loud')),
-            const Center(child: FProgress()),
+            const LuiCard(child: Text('Say it out loud')),
+            const LuiCard(sunken: true, child: Text('Negroni, front')),
+            const Center(child: LuiSpinner(busyLabel: 'Loading')),
           ],
         ),
       ),

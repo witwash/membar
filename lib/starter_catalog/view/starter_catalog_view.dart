@@ -82,7 +82,7 @@ class _StarterCatalogViewState extends State<StarterCatalogView> {
           StarterCatalogStatus.failure => Center(
             child: Text(l10n.starterCatalogLoadFailure),
           ),
-          _ => const Center(child: FProgress()),
+          _ => Center(child: LuiSpinner(busyLabel: l10n.loadingLabel)),
         },
       ),
     );

@@ -196,34 +196,32 @@ class _Front extends StatelessWidget {
       onPress: onPress,
       child: Semantics(
         onTapHint: l10n.quizRevealAction,
-        child: FCard(
+        child: LuiCard(
+          sunken: true,
           child: SizedBox.expand(
-            child: Padding(
-              padding: const EdgeInsets.all(LuiSpacing.spacing200),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                spacing: LuiSpacing.spacing200,
-                children: [
-                  // The tappable's label already reads the name.
-                  ExcludeSemantics(
-                    child: Text(
-                      name,
-                      textAlign: TextAlign.center,
-                      style: theme.typography.display.copyWith(
-                        color: theme.colors.text,
-                      ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: LuiSpacing.spacing200,
+              children: [
+                // The tappable's label already reads the name.
+                ExcludeSemantics(
+                  child: Text(
+                    name,
+                    textAlign: TextAlign.center,
+                    style: theme.typography.display.copyWith(
+                      color: theme.colors.text,
                     ),
                   ),
-                  ExcludeSemantics(
-                    child: Text(
-                      l10n.quizRevealHint,
-                      style: theme.typography.body.copyWith(
-                        color: theme.colors.textMuted,
-                      ),
+                ),
+                ExcludeSemantics(
+                  child: Text(
+                    l10n.quizRevealHint,
+                    style: theme.typography.body.copyWith(
+                      color: theme.colors.textMuted,
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),

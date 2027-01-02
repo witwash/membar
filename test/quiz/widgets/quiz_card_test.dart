@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/quiz/quiz.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:mocktail/mocktail.dart';
@@ -75,7 +75,7 @@ void main() {
       await tester.pump();
     }
 
-    final card = find.byType(FCard);
+    final card = find.byType(LuiCard);
 
     double cardWidth(WidgetTester tester) =>
         tester.getSize(find.byType(QuizCard)).width;

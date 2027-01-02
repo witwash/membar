@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/semantics.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:forui/forui.dart';
 import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/l10n/l10n.dart';
@@ -67,9 +66,11 @@ class _RecipeCoverFieldState extends State<RecipeCoverField> {
         children: [
           Center(
             child: picking
-                ? const SizedBox.square(
+                ? SizedBox.square(
                     dimension: _previewSize,
-                    child: Center(child: FProgress()),
+                    child: Center(
+                      child: LuiSpinner(busyLabel: l10n.loadingLabel),
+                    ),
                   )
                 : RecipeImage(
                     path: cover.pickedPath ?? keptPath,

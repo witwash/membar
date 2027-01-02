@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 
 /// A tile carrying a checkbox, read out as one node: its title, subtitle and
 /// badge, and whether it is selected.
@@ -23,7 +24,7 @@ class SelectableTile extends StatelessWidget {
   /// A secondary line under [title]; hidden when null or empty.
   final String? subtitle;
 
-  /// A short outlined tag at the row's end; hidden when null.
+  /// A short tag at the row's end; hidden when null.
   final String? badge;
 
   /// Whether the checkbox is ticked.
@@ -59,9 +60,7 @@ class SelectableTile extends StatelessWidget {
       subtitle: hasSubtitle ? ExcludeSemantics(child: Text(subtitle)) : null,
       suffix: badge == null
           ? null
-          : ExcludeSemantics(
-              child: FBadge(variant: FBadgeVariant.outline, child: Text(badge)),
-            ),
+          : ExcludeSemantics(child: LuiTag(label: badge)),
       onPress: onPress,
     );
   }

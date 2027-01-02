@@ -279,8 +279,6 @@ void main() {
         }
       },
       tags: TestTag.a11y,
-      // Reads each tag twice, in a 30dp target, until the swap.
-      skip: true,
     );
 
     testWidgets('dispatches the search term as it is typed', (tester) async {
