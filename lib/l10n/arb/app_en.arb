@@ -1,5 +1,9 @@
 {
     "@@locale": "en",
+    "backLabel": "Back",
+    "@backLabel": {
+        "description": "Accessibility label of the header action that leaves a screen"
+    },
     "recipesTitle": "Recipes",
     "@recipesTitle": {
         "description": "Header title on the recipe list before the first snapshot names a library"

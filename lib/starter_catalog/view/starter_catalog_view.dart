@@ -52,16 +52,23 @@ class _StarterCatalogViewState extends State<StarterCatalogView> {
         header: FHeader.nested(
           title: Text(l10n.starterCatalogTitle),
           prefixes: [
-            FHeaderAction.back(onPress: () => Navigator.of(context).maybePop()),
+            LuiIconButton(
+              icon: LuiIcons.arrowLeft,
+              semanticLabel: l10n.backLabel,
+              onPressed: () => Navigator.of(context).maybePop(),
+            ),
           ],
         ),
         footer: set == null
             ? null
             : Padding(
                 padding: const EdgeInsets.all(LuiSpacing.spacing200),
-                child: FButton(
-                  onPress: count == 0 || importing ? null : () => _import(set),
-                  child: Text(l10n.starterCatalogImportLabel(count)),
+                child: LuiButton(
+                  label: l10n.starterCatalogImportLabel(count),
+                  block: true,
+                  onPressed: count == 0 || importing
+                      ? null
+                      : () => _import(set),
                 ),
               ),
         child: switch (state.status) {

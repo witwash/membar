@@ -93,25 +93,21 @@ class _RecipeCoverFieldState extends State<RecipeCoverField> {
             spacing: LuiSpacing.spacing100,
             runSpacing: LuiSpacing.spacing100,
             children: [
-              FButton(
-                variant: FButtonVariant.outline,
-                mainAxisSize: MainAxisSize.min,
+              LuiButton(
+                label: cover.hasPhoto
+                    ? l10n.recipeEditorPhotoChange
+                    : l10n.recipeEditorPhotoAdd,
+                variant: LuiButtonVariant.secondary,
+                icon: LuiIcons.camera,
                 focusNode: _pickFocus,
-                prefix: const Icon(LuiIcons.camera),
-                onPress: enabled ? _pick : null,
-                child: Text(
-                  cover.hasPhoto
-                      ? l10n.recipeEditorPhotoChange
-                      : l10n.recipeEditorPhotoAdd,
-                ),
+                onPressed: enabled ? _pick : null,
               ),
               if (cover.hasPhoto)
-                FButton(
-                  variant: FButtonVariant.outline,
-                  mainAxisSize: MainAxisSize.min,
-                  prefix: const Icon(LuiIcons.trash),
-                  onPress: enabled ? _remove : null,
-                  child: Text(l10n.recipeEditorPhotoRemove),
+                LuiButton(
+                  label: l10n.recipeEditorPhotoRemove,
+                  variant: LuiButtonVariant.secondary,
+                  icon: LuiIcons.trash,
+                  onPressed: enabled ? _remove : null,
                 ),
             ],
           ),

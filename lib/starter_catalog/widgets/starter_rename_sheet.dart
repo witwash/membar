@@ -111,13 +111,12 @@ class _StarterRenameSheetState extends State<StarterRenameSheet> {
                     ),
                   ),
                 ),
-                FButton(
-                  variant: FButtonVariant.ghost,
-                  mainAxisSize: MainAxisSize.min,
-                  onPress: () => setState(
+                LuiButton(
+                  label: l10n.starterRenameSkipAllLabel,
+                  variant: LuiButtonVariant.ghost,
+                  onPressed: () => setState(
                     () => _skipped.fillRange(0, _skipped.length, true),
                   ),
-                  child: Text(l10n.starterRenameSkipAllLabel),
                 ),
               ],
             ),
@@ -142,27 +141,24 @@ class _StarterRenameSheetState extends State<StarterRenameSheet> {
                       validator: (_) => _validate(index, state),
                     ),
                   ),
-                  FButton(
-                    variant: FButtonVariant.outline,
-                    mainAxisSize: MainAxisSize.min,
-                    onPress: () =>
+                  LuiButton(
+                    label: _skipped[index]
+                        ? l10n.starterRenameUndoSkipLabel
+                        : l10n.starterRenameSkipLabel,
+                    variant: LuiButtonVariant.secondary,
+                    onPressed: () =>
                         setState(() => _skipped[index] = !_skipped[index]),
-                    child: Text(
-                      _skipped[index]
-                          ? l10n.starterRenameUndoSkipLabel
-                          : l10n.starterRenameSkipLabel,
-                    ),
                   ),
                 ],
               ),
-            FButton(
-              onPress: _canImport(state) ? _import : null,
-              child: Text(l10n.starterRenameImportLabel),
+            LuiButton(
+              label: l10n.starterRenameImportLabel,
+              onPressed: _canImport(state) ? _import : null,
             ),
-            FButton(
-              variant: FButtonVariant.outline,
-              onPress: () => Navigator.of(context).pop(),
-              child: Text(l10n.starterRenameCancelLabel),
+            LuiButton(
+              label: l10n.starterRenameCancelLabel,
+              variant: LuiButtonVariant.secondary,
+              onPressed: () => Navigator.of(context).pop(),
             ),
           ],
         ),

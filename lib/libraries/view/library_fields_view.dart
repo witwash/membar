@@ -56,27 +56,31 @@ class _LibraryFieldsViewState extends State<LibraryFieldsView> {
           header: FHeader.nested(
             title: Text(library?.name ?? ''),
             prefixes: [
-              FHeaderAction.back(onPress: () => Navigator.of(context).pop()),
+              LuiIconButton(
+                icon: LuiIcons.arrowLeft,
+                semanticLabel: l10n.backLabel,
+                onPressed: () => Navigator.of(context).pop(),
+              ),
             ],
             suffixes: [
               if (library != null)
                 if (_reordering)
-                  FHeaderAction(
-                    icon: const Icon(LuiIcons.check),
-                    semanticsLabel: l10n.libraryFieldsReorderDoneLabel,
-                    onPress: () => setState(() => _reordering = false),
+                  LuiIconButton(
+                    icon: LuiIcons.check,
+                    semanticLabel: l10n.libraryFieldsReorderDoneLabel,
+                    onPressed: () => setState(() => _reordering = false),
                   )
                 else ...[
                   if (fields.length > 1)
-                    FHeaderAction(
-                      icon: const Icon(LuiIcons.arrowsDownUp),
-                      semanticsLabel: l10n.libraryFieldsReorderLabel,
-                      onPress: () => setState(() => _reordering = true),
+                    LuiIconButton(
+                      icon: LuiIcons.arrowsDownUp,
+                      semanticLabel: l10n.libraryFieldsReorderLabel,
+                      onPressed: () => setState(() => _reordering = true),
                     ),
-                  FHeaderAction(
-                    icon: const Icon(LuiIcons.plus),
-                    semanticsLabel: l10n.libraryFieldsAddLabel,
-                    onPress: () => _edit(library),
+                  LuiIconButton(
+                    icon: LuiIcons.plus,
+                    semanticLabel: l10n.libraryFieldsAddLabel,
+                    onPressed: () => _edit(library),
                   ),
                 ],
             ],
@@ -106,15 +110,14 @@ class _LibraryFieldsViewState extends State<LibraryFieldsView> {
                                           ? null
                                           : () => _move(library, field, 1),
                                     )
-                                  : FButton.icon(
-                                      variant: FButtonVariant.ghost,
-                                      semanticsLabel: l10n
+                                  : TileIconButton(
+                                      icon: LuiIcons.trash,
+                                      semanticLabel: l10n
                                           .libraryFieldsDeleteLabel(
                                             field.label,
                                           ),
-                                      onPress: () =>
+                                      onPressed: () =>
                                           unawaited(_delete(library, field)),
-                                      child: const Icon(LuiIcons.trash),
                                     ),
                               onPress: _reordering
                                   ? null
@@ -221,17 +224,15 @@ class _MoveButtons extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        FButton.icon(
-          variant: FButtonVariant.ghost,
-          semanticsLabel: l10n.libraryFieldsMoveUpLabel(field.label),
-          onPress: onMoveUp,
-          child: const Icon(LuiIcons.arrowUp),
+        TileIconButton(
+          icon: LuiIcons.arrowUp,
+          semanticLabel: l10n.libraryFieldsMoveUpLabel(field.label),
+          onPressed: onMoveUp,
         ),
-        FButton.icon(
-          variant: FButtonVariant.ghost,
-          semanticsLabel: l10n.libraryFieldsMoveDownLabel(field.label),
-          onPress: onMoveDown,
-          child: const Icon(LuiIcons.arrowDown),
+        TileIconButton(
+          icon: LuiIcons.arrowDown,
+          semanticLabel: l10n.libraryFieldsMoveDownLabel(field.label),
+          onPressed: onMoveDown,
         ),
       ],
     );
@@ -265,11 +266,7 @@ class _EmptyState extends StatelessWidget {
             ),
           ),
           const SizedBox(height: LuiSpacing.spacing100),
-          FButton(
-            mainAxisSize: MainAxisSize.min,
-            onPress: onAdd,
-            child: Text(l10n.libraryFieldsAddLabel),
-          ),
+          LuiButton(label: l10n.libraryFieldsAddLabel, onPressed: onAdd),
         ],
       ),
     );

@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:forui/forui.dart';
 import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/quiz/quiz.dart';
@@ -55,15 +54,17 @@ class QuizSummary extends StatelessWidget {
           ),
         ),
         if (missed.isNotEmpty)
-          FButton(
-            onPress: () =>
+          LuiButton(
+            label: l10n.quizRetryMissedLabel,
+            onPressed: () =>
                 context.read<QuizBloc>().add(const QuizMissedRetried()),
-            child: Text(l10n.quizRetryMissedLabel),
           ),
-        FButton(
-          variant: missed.isEmpty ? FButtonVariant.primary : .outline,
-          onPress: () => Navigator.of(context).maybePop(),
-          child: Text(l10n.quizDoneLabel),
+        LuiButton(
+          label: l10n.quizDoneLabel,
+          variant: missed.isEmpty
+              ? LuiButtonVariant.primary
+              : LuiButtonVariant.secondary,
+          onPressed: () => Navigator.of(context).maybePop(),
         ),
       ],
     );

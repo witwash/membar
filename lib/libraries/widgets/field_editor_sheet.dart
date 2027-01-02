@@ -188,14 +188,14 @@ class _FieldEditorSheetState extends State<FieldEditorSheet> {
                   value: _required,
                   onChange: (checked) => setState(() => _required = checked),
                 ),
-                FButton(
-                  onPress: saving ? null : () => unawaited(_save()),
-                  child: Text(l10n.fieldEditorSaveLabel),
+                LuiButton(
+                  label: l10n.fieldEditorSaveLabel,
+                  onPressed: saving ? null : () => unawaited(_save()),
                 ),
-                FButton(
-                  variant: FButtonVariant.outline,
-                  onPress: () => Navigator.of(context).pop(),
-                  child: Text(l10n.fieldEditorCancelLabel),
+                LuiButton(
+                  label: l10n.fieldEditorCancelLabel,
+                  variant: LuiButtonVariant.secondary,
+                  onPressed: () => Navigator.of(context).pop(),
                 ),
               ],
             ),
@@ -374,11 +374,11 @@ class _OptionList extends StatelessWidget {
               ),
             ),
           ),
-        FButton(
-          variant: FButtonVariant.outline,
-          prefix: const Icon(LuiIcons.plus),
-          onPress: onAdd,
-          child: Text(l10n.fieldEditorAddOptionLabel),
+        LuiButton(
+          label: l10n.fieldEditorAddOptionLabel,
+          variant: LuiButtonVariant.secondary,
+          icon: LuiIcons.plus,
+          onPressed: onAdd,
         ),
       ],
     );

@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:leak_tracker_flutter_testing/leak_tracker_flutter_testing.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/libraries/libraries.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -45,9 +46,9 @@ void main() {
     Future<void> openSheet(WidgetTester tester, {Library? library}) async {
       await tester.pumpApp(
         Builder(
-          builder: (context) => FButton(
-            onPress: () => LibraryEditorSheet.show(context, library: library),
-            child: const Text('Open'),
+          builder: (context) => LuiButton(
+            label: 'Open',
+            onPressed: () => LibraryEditorSheet.show(context, library: library),
           ),
         ),
         recipesBloc: recipesBloc,

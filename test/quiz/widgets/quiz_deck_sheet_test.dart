@@ -2,6 +2,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/app/app.dart';
 import 'package:membar/quiz/quiz.dart';
@@ -74,9 +75,9 @@ void main() {
     Future<void> openSheet(WidgetTester tester) async {
       await tester.pumpApp(
         Builder(
-          builder: (context) => FButton(
-            onPress: () => showQuizDeckSheet(context, bloc: recipesBloc),
-            child: const Text('Open'),
+          builder: (context) => LuiButton(
+            label: 'Open',
+            onPressed: () => showQuizDeckSheet(context, bloc: recipesBloc),
           ),
         ),
         recipesBloc: recipesBloc,

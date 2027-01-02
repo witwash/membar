@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:lui_ds/lui_ds.dart';
+import 'package:membar/ui/ui.dart';
 
 import '../helpers/helpers.dart';
 
@@ -21,12 +22,18 @@ void main() {
       return FScaffold(
         header: FHeader.nested(
           title: const Text('Title'),
-          prefixes: [FHeaderAction.back(onPress: press('Back'))],
+          prefixes: [
+            LuiIconButton(
+              icon: LuiIcons.arrowLeft,
+              semanticLabel: 'Back',
+              onPressed: press('Back'),
+            ),
+          ],
           suffixes: [
-            FHeaderAction(
-              icon: const Icon(LuiIcons.plus),
-              semanticsLabel: 'Add',
-              onPress: press('Add'),
+            LuiIconButton(
+              icon: LuiIcons.plus,
+              semanticLabel: 'Add',
+              onPressed: press('Add'),
             ),
           ],
         ),
@@ -35,32 +42,31 @@ void main() {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: LuiSpacing.spacing100,
             children: [
-              FButton(onPress: press('Save'), child: const Text('Save')),
-              FButton(
-                variant: FButtonVariant.outline,
-                prefix: const Icon(LuiIcons.camera),
-                onPress: press('Cancel'),
-                child: const Text('Cancel'),
+              LuiButton(label: 'Save', onPressed: press('Save')),
+              LuiButton(
+                label: 'Cancel',
+                variant: LuiButtonVariant.secondary,
+                icon: LuiIcons.camera,
+                onPressed: press('Cancel'),
               ),
-              FButton(
-                variant: FButtonVariant.ghost,
-                onPress: press('Skip'),
-                child: const Text('Skip'),
+              LuiButton(
+                label: 'Skip',
+                variant: LuiButtonVariant.ghost,
+                onPressed: press('Skip'),
               ),
-              FButton(
-                variant: FButtonVariant.destructive,
-                onPress: press('Discard'),
-                child: const Text('Discard'),
+              LuiButton(
+                label: 'Discard',
+                variant: LuiButtonVariant.destructive,
+                onPressed: press('Discard'),
               ),
               FTileGroup(
                 children: [
                   FTile(
                     title: const Text('Gin'),
-                    suffix: FButton.icon(
-                      variant: FButtonVariant.ghost,
-                      semanticsLabel: 'Delete Gin',
-                      onPress: press('Delete Gin'),
-                      child: const Icon(LuiIcons.trash),
+                    suffix: TileIconButton(
+                      icon: LuiIcons.trash,
+                      semanticLabel: 'Delete Gin',
+                      onPressed: press('Delete Gin'),
                     ),
                     onPress: () => pressed.add('Gin'),
                   ),
@@ -114,22 +120,17 @@ void main() {
       }
     }, tags: TestTag.a11y);
 
-    testWidgets(
-      'are announced as focusable',
-      (tester) async {
-        await tester.pumpApp(buildSubject());
+    testWidgets('are announced as focusable', (tester) async {
+      await tester.pumpApp(buildSubject());
 
-        for (final label in labels) {
-          expect(
-            tester.getSemantics(find.bySemanticsLabel(label)),
-            isSemantics(isFocusable: true),
-            reason: label,
-          );
-        }
-      },
-      tags: TestTag.a11y,
-      skip: true,
-    ); // forui defect — fixed by swap
+      for (final label in labels) {
+        expect(
+          tester.getSemantics(find.bySemanticsLabel(label)),
+          isSemantics(isFocusable: true),
+          reason: label,
+        );
+      }
+    }, tags: TestTag.a11y);
 
     testWidgets('are announced as disabled without a callback', (tester) async {
       await tester.pumpApp(buildSubject(enabled: false));
@@ -216,31 +217,22 @@ void main() {
       }
     }, tags: TestTag.a11y);
 
-    testWidgets(
-      'have a 48dp labelled tap target',
-      (tester) async {
-        await tester.pumpApp(buildSubject());
+    testWidgets('have a 48dp labelled tap target', (tester) async {
+      await tester.pumpApp(buildSubject());
 
-        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
-        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-      },
-      tags: TestTag.a11y,
-      skip: true,
-    ); // forui defect — fixed by swap
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    }, tags: TestTag.a11y);
 
     for (final brightness in Brightness.values) {
-      testWidgets(
-        'have readable labels in the ${brightness.name} theme',
-        (tester) async {
-          useBrightness(tester, brightness);
-          await tester.pumpApp(buildSubject());
+      testWidgets('have readable labels in the ${brightness.name} theme', (
+        tester,
+      ) async {
+        useBrightness(tester, brightness);
+        await tester.pumpApp(buildSubject());
 
-          await expectLater(tester, meetsGuideline(textContrastGuideline));
-          // forui defect — fixed by swap
-        },
-        tags: TestTag.a11y,
-        skip: brightness == Brightness.light,
-      );
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
+      }, tags: TestTag.a11y);
     }
 
     testWidgets('fit a phone at 200% text', (tester) async {

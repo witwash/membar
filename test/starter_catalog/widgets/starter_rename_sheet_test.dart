@@ -1,6 +1,7 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:membar/starter_catalog/starter_catalog.dart';
@@ -55,14 +56,14 @@ void main() {
       Map<String, String?>? result;
       await tester.pumpApp(
         Builder(
-          builder: (context) => FButton(
-            onPress: () async => result = await StarterRenameSheet.show(
+          builder: (context) => LuiButton(
+            label: 'Open',
+            onPressed: () async => result = await StarterRenameSheet.show(
               context,
               library: cocktailsLibrary,
               clashes: clashes,
               others: others,
             ),
-            child: const Text('Open'),
           ),
         ),
         recipesBloc: recipesBloc,

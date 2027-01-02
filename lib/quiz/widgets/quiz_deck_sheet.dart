@@ -115,18 +115,18 @@ class _QuizDeckSheetState extends State<QuizDeckSheet> {
                   onChange: (tag) => setState(() => _tag = tag),
                 ),
               ),
-            FButton(
-              onPress: deck.isEmpty
+            LuiButton(
+              label: l10n.quizDeckStartLabel,
+              onPressed: deck.isEmpty
                   ? null
                   : () => _closeAndGo(
                       QuizRoute(ids: [for (final recipe in deck) recipe.id]),
                     ),
-              child: Text(l10n.quizDeckStartLabel),
             ),
-            FButton(
-              variant: FButtonVariant.ghost,
-              onPress: () => _closeAndGo(const QuizStatsRoute()),
-              child: Text(l10n.quizDeckViewStatsLabel),
+            LuiButton(
+              label: l10n.quizDeckViewStatsLabel,
+              variant: LuiButtonVariant.ghost,
+              onPressed: () => _closeAndGo(const QuizStatsRoute()),
             ),
           ],
         ),

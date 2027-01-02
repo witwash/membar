@@ -1,6 +1,7 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:membar/starter_catalog/starter_catalog.dart';
@@ -51,13 +52,13 @@ void main() {
     }) async {
       await tester.pumpApp(
         Builder(
-          builder: (context) => FButton(
-            onPress: () => Navigator.of(context).push(
+          builder: (context) => LuiButton(
+            label: 'Open',
+            onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => StarterCatalogPage(libraryId: libraryId),
               ),
             ),
-            child: const Text('Open'),
           ),
         ),
         recipesBloc: recipesBloc,

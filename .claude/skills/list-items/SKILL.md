@@ -17,6 +17,7 @@ Inside an `FTileGroup` or `FItemGroup`, forui routes a press to the deepest `FTa
 
 ## Do
 
+- For an action button in a tile's suffix, use `TileIconButton` from `package:membar/ui/ui.dart`. A bare `LuiIconButton` is not an `FTappable`, so holding it presses the tile.
 - For checkbox rows, use `SelectableTile` from `package:membar/ui/ui.dart`.
 - For any other display-only control, wrap it as `FTappableGroup.isolate(child: ExcludeFocus(child: IgnorePointer(child: ExcludeSemantics(child: ...))))`.
 - If the hidden control carries state, expose it on the tile (`FTile(selected: …)` or `Semantics` with `checked`/`toggled`), as `SelectableTile` does.

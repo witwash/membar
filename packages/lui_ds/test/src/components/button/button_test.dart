@@ -16,6 +16,7 @@ void main() {
       bool block = false,
       IconData? icon,
       String? busyLabel,
+      FocusNode? focusNode,
       WidgetStatesController? statesController,
     }) => LuiButton(
       label: 'Save',
@@ -24,6 +25,7 @@ void main() {
       block: block,
       icon: icon,
       busyLabel: busyLabel,
+      focusNode: focusNode,
       statesController: statesController,
     );
 
@@ -61,6 +63,20 @@ void main() {
         expect(presses, equals(1));
       });
     }
+
+    testWidgets('takes the focus through its focusNode', (tester) async {
+      final node = FocusNode();
+      addTearDown(node.dispose);
+      await tester.pumpLui(buildSubject(focusNode: node));
+
+      node.requestFocus();
+      await tester.pump();
+
+      expect(
+        tester.getSemantics(subject),
+        isSemantics(label: 'Save', isFocused: true),
+      );
+    });
 
     testWidgets('shows the focus ring only in keyboard highlight mode', (
       tester,

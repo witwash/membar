@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:leak_tracker_flutter_testing/leak_tracker_flutter_testing.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:mocktail/mocktail.dart';
@@ -102,8 +103,9 @@ void main() {
     }) async {
       await tester.pumpApp(
         Builder(
-          builder: (context) => FButton(
-            onPress: () => Navigator.of(context).push(
+          builder: (context) => LuiButton(
+            label: 'Open',
+            onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => BlocProvider(
                   create: (context) => RecipeCoverCubit(
@@ -117,7 +119,6 @@ void main() {
                 ),
               ),
             ),
-            child: const Text('Open'),
           ),
         ),
         recipesBloc: recipesBloc,
@@ -1002,8 +1003,9 @@ void main() {
         whenListen(coverCubit, coverStates.stream, initialState: cover);
         await tester.pumpApp(
           Builder(
-            builder: (context) => FButton(
-              onPress: () => Navigator.of(context).push(
+            builder: (context) => LuiButton(
+              label: 'Open',
+              onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => BlocProvider<RecipeCoverCubit>.value(
                     value: coverCubit,
@@ -1014,7 +1016,6 @@ void main() {
                   ),
                 ),
               ),
-              child: const Text('Open'),
             ),
           ),
           recipesBloc: recipesBloc,

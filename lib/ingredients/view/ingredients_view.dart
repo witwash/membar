@@ -42,7 +42,11 @@ class _IngredientsViewState extends State<IngredientsView> {
         header: FHeader.nested(
           title: Text(l10n.ingredientsTitle),
           prefixes: [
-            FHeaderAction.back(onPress: () => Navigator.of(context).pop()),
+            LuiIconButton(
+              icon: LuiIcons.arrowLeft,
+              semanticLabel: l10n.backLabel,
+              onPressed: () => Navigator.of(context).pop(),
+            ),
           ],
         ),
         child: Column(
@@ -66,13 +70,12 @@ class _IngredientsViewState extends State<IngredientsView> {
                           details: Text(
                             l10n.ingredientsUsageCount(recipeCount),
                           ),
-                          suffix: FButton.icon(
-                            variant: FButtonVariant.ghost,
-                            semanticsLabel: l10n.ingredientsDeleteLabel(
+                          suffix: TileIconButton(
+                            icon: LuiIcons.trash,
+                            semanticLabel: l10n.ingredientsDeleteLabel(
                               entry.name,
                             ),
-                            onPress: () => unawaited(_delete(entry)),
-                            child: const Icon(LuiIcons.trash),
+                            onPressed: () => unawaited(_delete(entry)),
                           ),
                           onPress: () => _edit(entry),
                         );

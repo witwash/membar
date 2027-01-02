@@ -136,10 +136,10 @@ class IngredientRowField extends StatelessWidget {
                 ),
               ),
             ),
-            FButton.icon(
-              onPress: onRemove,
-              semanticsLabel: l10n.recipeEditorRemoveIngredientLabel,
-              child: const Icon(LuiIcons.x),
+            LuiIconButton(
+              icon: LuiIcons.x,
+              semanticLabel: l10n.recipeEditorRemoveIngredientLabel,
+              onPressed: onRemove,
             ),
           ],
         ),

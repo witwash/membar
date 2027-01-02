@@ -35,21 +35,22 @@ class RecipesView extends StatelessWidget {
               ),
         suffixes: [
           if (library != null) ...[
-            FHeaderAction(
-              icon: const Icon(LuiIcons.carrot),
-              semanticsLabel: l10n.ingredientsOpenLabel,
-              onPress: () => const IngredientsRoute().go(context),
+            LuiIconButton(
+              icon: LuiIcons.carrot,
+              semanticLabel: l10n.ingredientsOpenLabel,
+              onPressed: () => const IngredientsRoute().go(context),
             ),
             if (library.template != null)
-              FHeaderAction(
-                icon: const Icon(LuiIcons.bookOpen),
-                semanticsLabel: l10n.starterCatalogOpenLabel,
-                onPress: () => _openStarterCatalog(context, library.id),
+              LuiIconButton(
+                icon: LuiIcons.bookOpen,
+                semanticLabel: l10n.starterCatalogOpenLabel,
+                onPressed: () => _openStarterCatalog(context, library.id),
               ),
-            FHeaderAction(
-              icon: const Icon(LuiIcons.plus),
-              semanticsLabel: l10n.recipeAddLabel,
-              onPress: () => RecipeNewRoute(libraryId: library.id).go(context),
+            LuiIconButton(
+              icon: LuiIcons.plus,
+              semanticLabel: l10n.recipeAddLabel,
+              onPressed: () =>
+                  RecipeNewRoute(libraryId: library.id).go(context),
             ),
           ],
         ],
@@ -191,12 +192,19 @@ class _QuizButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FButton(
-      mainAxisSize: MainAxisSize.min,
-      prefix: const Icon(LuiIcons.stack),
-      onPress: () =>
-          showQuizDeckSheet(context, bloc: context.read<RecipesBloc>()),
-      child: Text(context.l10n.quizStartLabel),
+    // The button is only an outline, and it floats over the list, so it needs
+    // something opaque behind it to stay readable.
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: context.luiTheme.colors.surface,
+        borderRadius: BorderRadius.circular(LuiRadii.radius100),
+      ),
+      child: LuiButton(
+        label: context.l10n.quizStartLabel,
+        icon: LuiIcons.stack,
+        onPressed: () =>
+            showQuizDeckSheet(context, bloc: context.read<RecipesBloc>()),
+      ),
     );
   }
 }
@@ -280,21 +288,19 @@ class _EmptyState extends StatelessWidget {
           ),
           if (onAdd case final onAdd?) ...[
             const SizedBox(height: LuiSpacing.spacing200),
-            FButton(
-              mainAxisSize: MainAxisSize.min,
-              prefix: const Icon(LuiIcons.plus),
-              onPress: onAdd,
-              child: Text(context.l10n.recipeAddLabel),
+            LuiButton(
+              label: context.l10n.recipeAddLabel,
+              icon: LuiIcons.plus,
+              onPressed: onAdd,
             ),
           ],
           if (onBrowse case final onBrowse?) ...[
             const SizedBox(height: LuiSpacing.spacing100),
-            FButton(
-              variant: FButtonVariant.outline,
-              mainAxisSize: MainAxisSize.min,
-              prefix: const Icon(LuiIcons.bookOpen),
-              onPress: onBrowse,
-              child: Text(context.l10n.recipesBrowseStarterLabel),
+            LuiButton(
+              label: context.l10n.recipesBrowseStarterLabel,
+              variant: LuiButtonVariant.secondary,
+              icon: LuiIcons.bookOpen,
+              onPressed: onBrowse,
             ),
           ],
         ],

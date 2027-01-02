@@ -2,6 +2,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/quiz/quiz.dart';
 import 'package:mocktail/mocktail.dart';
@@ -66,10 +67,8 @@ void main() {
       );
     }
 
-    FButton buttonLabelled(WidgetTester tester, String label) =>
-        tester.widget<FButton>(
-          find.ancestor(of: find.text(label), matching: find.byType(FButton)),
-        );
+    LuiButton buttonLabelled(WidgetTester tester, String label) =>
+        tester.widget<LuiButton>(find.widgetWithText(LuiButton, label));
 
     testWidgets('announces the score as a live region', (tester) async {
       await pumpSummary(tester, withMisses);
@@ -96,7 +95,10 @@ void main() {
     testWidgets('retries the missed recipes', (tester) async {
       await pumpSummary(tester, withMisses);
 
-      expect(buttonLabelled(tester, 'Done').variant, FButtonVariant.outline);
+      expect(
+        buttonLabelled(tester, 'Done').variant,
+        LuiButtonVariant.secondary,
+      );
       await tester.tap(find.text('Retry missed'));
       await tester.pumpAndSettle();
 
@@ -107,8 +109,9 @@ void main() {
       when(() => quizBloc.state).thenReturn(withMisses);
       await tester.pumpApp(
         Builder(
-          builder: (context) => FButton(
-            onPress: () => Navigator.of(context).push(
+          builder: (context) => LuiButton(
+            label: 'Open',
+            onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => BlocProvider.value(
                   value: quizBloc,
@@ -116,7 +119,6 @@ void main() {
                 ),
               ),
             ),
-            child: const Text('Open'),
           ),
         ),
       );
@@ -147,7 +149,10 @@ void main() {
         expect(find.text('You remembered all 3!'), findsOneWidget);
         expect(sectionTitle(tester.l10n.quizSummaryMissedTitle), findsNothing);
         expect(find.text('Retry missed'), findsNothing);
-        expect(buttonLabelled(tester, 'Done').variant, FButtonVariant.primary);
+        expect(
+          buttonLabelled(tester, 'Done').variant,
+          LuiButtonVariant.primary,
+        );
       });
     });
   });
