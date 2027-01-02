@@ -1,3 +1,5 @@
+import 'package:flutter/widgets.dart';
+
 /// The spacing scale every `lui_ds` component measures its gaps and insets
 /// against.
 ///
@@ -40,4 +42,16 @@ abstract final class LuiSpacing {
 
   /// 32dp.
   static const double spacing400 = 4 * base;
+}
+
+/// Insets named for the surface they pad, built from [LuiSpacing].
+///
+/// A surface gets its padding from here rather than from a literal at the call
+/// site, so two dialogs cannot end up padded differently.
+abstract final class LuiInsets {
+  /// The padding between a dialog's border and its content.
+  static const dialogContent = EdgeInsets.all(LuiSpacing.spacing300);
+
+  /// The padding between a modal sheet's edge and its content.
+  static const sheetContent = EdgeInsets.all(LuiSpacing.spacing300);
 }

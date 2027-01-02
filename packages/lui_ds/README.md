@@ -35,7 +35,8 @@ which `WidgetsApp` does not provide.
   role from the context.
 - **Elevation** (`LuiShadows`): a 1px ring plus an ambient shadow.
 - **Spacing and radii** (`LuiSpacing`, `LuiRadii`): constants named against
-  an 8dp base (`spacing150` = 12), the same scheme as the app's spacing.
+  an 8dp base (`spacing150` = 12). `LuiInsets` names the padding of a whole
+  surface, such as a sheet or a dialog.
 
 Components never read `Brightness`: a theme is a mapping of roles, and dark and
 light are two such mappings. `tool/verify.sh` and CI enforce this, along with

@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:membar/ui/ui.dart';
@@ -46,7 +47,7 @@ class _QuizCardBackState extends State<QuizCardBack> {
   Widget build(BuildContext context) {
     final recipe = widget.recipe;
     final l10n = context.l10n;
-    final theme = context.theme;
+    final theme = context.luiTheme;
     final state = context.watch<RecipesBloc>().state;
     // Decided from the rows that resolve, so a recipe whose catalog entries
     // were all deleted never shows a heading over nothing.
@@ -57,10 +58,10 @@ class _QuizCardBackState extends State<QuizCardBack> {
     return FCard(
       child: SizedBox.expand(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(AppSpacing.spacing200),
+          padding: const EdgeInsets.all(LuiSpacing.spacing200),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: AppSpacing.spacing300,
+            spacing: LuiSpacing.spacing300,
             children: [
               Focus(
                 focusNode: _titleFocus,
@@ -69,8 +70,8 @@ class _QuizCardBackState extends State<QuizCardBack> {
                   liveRegion: true,
                   child: Text(
                     recipe.name,
-                    style: theme.typography.display.xl2.copyWith(
-                      fontWeight: FontWeight.w600,
+                    style: theme.typography.title2.copyWith(
+                      color: theme.colors.text,
                     ),
                   ),
                 ),
@@ -109,18 +110,18 @@ class _Section extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = context.theme;
+    final theme = context.luiTheme;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: AppSpacing.spacing100,
+      spacing: LuiSpacing.spacing100,
       children: [
         SectionTitle(title),
         if (lines.isEmpty)
           Text(
             empty,
-            style: theme.typography.body.md.copyWith(
-              color: theme.colors.mutedForeground,
+            style: theme.typography.bodyLarge.copyWith(
+              color: theme.colors.textMuted,
             ),
           )
         else

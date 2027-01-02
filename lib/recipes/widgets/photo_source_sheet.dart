@@ -3,7 +3,6 @@ import 'package:forui/forui.dart';
 import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/l10n/l10n.dart';
-import 'package:membar/ui/ui.dart';
 
 /// Asks where a cover photo comes from: the camera or the photo library.
 ///
@@ -23,7 +22,7 @@ class _PhotoSourceSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = context.theme;
+    final theme = context.luiTheme;
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -31,17 +30,19 @@ class _PhotoSourceSheet extends StatelessWidget {
         border: Border(top: BorderSide(color: theme.colors.border)),
       ),
       child: SingleChildScrollView(
-        padding: AppInsets.sheetContent,
+        padding: LuiInsets.sheetContent,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: AppSpacing.spacing200,
+          spacing: LuiSpacing.spacing200,
           children: [
             Semantics(
               header: true,
               child: Text(
                 l10n.recipePhotoSourceTitle,
-                style: theme.typography.display.xs,
+                style: theme.typography.title3.copyWith(
+                  color: theme.colors.text,
+                ),
               ),
             ),
             FItemGroup(

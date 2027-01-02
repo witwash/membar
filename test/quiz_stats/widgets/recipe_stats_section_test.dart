@@ -39,7 +39,7 @@ void main() {
     ) async {
       await pumpSection(tester, null);
 
-      expect(find.text('Quiz stats'), findsOneWidget);
+      expect(sectionTitle('Quiz stats'), findsOneWidget);
       expect(find.text('Not quizzed yet'), findsOneWidget);
       expect(find.byType(Icon), findsNothing);
     });

@@ -5,7 +5,7 @@ import 'dart:io';
 import 'package:alchemist/alchemist.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/recipes/recipes.dart';
 
@@ -230,8 +230,8 @@ void main() {
           return Localizations(
             locale: const Locale('en'),
             delegates: AppLocalizations.localizationsDelegates,
-            child: FTheme(
-              data: FTheme.neutral.light.touch,
+            child: LuiTheme(
+              data: const LuiThemeData.light(),
               child: GoldenTestGroup(
                 children: [
                   GoldenTestScenario(

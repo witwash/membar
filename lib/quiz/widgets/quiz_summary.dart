@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/quiz/quiz.dart';
 import 'package:membar/ui/ui.dart';
@@ -14,14 +15,14 @@ class QuizSummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = context.theme;
+    final theme = context.luiTheme;
     final state = context.watch<QuizBloc>().state;
     final total = state.deck.length;
     final missed = state.missedRecipes;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppSpacing.spacing100,
+      spacing: LuiSpacing.spacing100,
       children: [
         Expanded(
           child: ListView(
@@ -30,22 +31,22 @@ class QuizSummary extends StatelessWidget {
                 liveRegion: true,
                 child: Text(
                   l10n.quizSummaryScore(state.rememberedCount, total),
-                  style: theme.typography.display.xl2.copyWith(
-                    fontWeight: FontWeight.w600,
+                  style: theme.typography.title2.copyWith(
+                    color: theme.colors.text,
                   ),
                 ),
               ),
-              const SizedBox(height: AppSpacing.spacing300),
+              const SizedBox(height: LuiSpacing.spacing300),
               if (missed.isEmpty)
                 Text(l10n.quizSummaryAllRemembered(total))
               else ...[
                 SectionTitle(l10n.quizSummaryMissedTitle),
-                const SizedBox(height: AppSpacing.spacing100),
+                const SizedBox(height: LuiSpacing.spacing100),
                 for (final recipe in missed)
                   Padding(
                     key: ValueKey(recipe.id),
                     padding: const EdgeInsets.only(
-                      bottom: AppSpacing.spacing50,
+                      bottom: LuiSpacing.spacing50,
                     ),
                     child: Text(recipe.name),
                   ),

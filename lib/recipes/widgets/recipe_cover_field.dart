@@ -63,7 +63,7 @@ class _RecipeCoverFieldState extends State<RecipeCoverField> {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: AppSpacing.spacing150,
+        spacing: LuiSpacing.spacing150,
         children: [
           Center(
             child: picking
@@ -90,8 +90,8 @@ class _RecipeCoverFieldState extends State<RecipeCoverField> {
           // overflowing the screen.
           Wrap(
             alignment: WrapAlignment.center,
-            spacing: AppSpacing.spacing100,
-            runSpacing: AppSpacing.spacing100,
+            spacing: LuiSpacing.spacing100,
+            runSpacing: LuiSpacing.spacing100,
             children: [
               FButton(
                 variant: FButtonVariant.outline,

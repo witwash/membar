@@ -1,13 +1,13 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/app/router/routes.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/quiz/quiz.dart';
 import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/recipes/recipes.dart';
-import 'package:membar/ui/ui.dart';
 
 /// Opens the [QuizDeckSheet], completing once it closes.
 ///
@@ -48,7 +48,7 @@ class _QuizDeckSheetState extends State<QuizDeckSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = context.theme;
+    final theme = context.luiTheme;
     final recipesState = context.watch<RecipesBloc>().state;
     final stats = context.watch<QuizStatsBloc>().state.stats;
     final libraryRecipes = recipesState.libraryRecipes;
@@ -70,13 +70,16 @@ class _QuizDeckSheetState extends State<QuizDeckSheet> {
         border: Border(top: BorderSide(color: theme.colors.border)),
       ),
       child: SingleChildScrollView(
-        padding: AppInsets.sheetContent,
+        padding: LuiInsets.sheetContent,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: AppSpacing.spacing200,
+          spacing: LuiSpacing.spacing200,
           children: [
-            Text(l10n.quizDeckTitle, style: theme.typography.display.xs),
+            Text(
+              l10n.quizDeckTitle,
+              style: theme.typography.title3.copyWith(color: theme.colors.text),
+            ),
             FSelectTileGroup<QuizDeckMode>(
               control: FMultiValueControl.managedRadio(
                 initial: _mode,

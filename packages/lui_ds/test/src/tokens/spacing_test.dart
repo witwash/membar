@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lui_ds/lui_ds.dart';
 
@@ -17,6 +18,13 @@ void main() {
         LuiSpacing.spacing300,
         LuiSpacing.spacing400,
       ], equals([2, 4, 6, 8, 12, 14, 16, 18, 24, 32]));
+    });
+  });
+
+  group(LuiInsets, () {
+    test('pads dialogs and sheets alike', () {
+      expect(LuiInsets.dialogContent, equals(const EdgeInsets.all(24)));
+      expect(LuiInsets.sheetContent, equals(LuiInsets.dialogContent));
     });
   });
 }

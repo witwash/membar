@@ -120,11 +120,11 @@ class IngredientRowField extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 8,
+      spacing: LuiSpacing.spacing100,
       children: [
         Row(
           crossAxisAlignment: CrossAxisAlignment.end,
-          spacing: 8,
+          spacing: LuiSpacing.spacing100,
           children: [
             Expanded(
               child: KeyedSubtree(
@@ -144,7 +144,7 @@ class IngredientRowField extends StatelessWidget {
           ],
         ),
         Row(
-          spacing: 8,
+          spacing: LuiSpacing.spacing100,
           children: [
             Expanded(
               child: FTextFormField(

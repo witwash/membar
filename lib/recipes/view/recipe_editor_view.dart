@@ -169,7 +169,7 @@ class _RecipeEditorViewState extends State<RecipeEditorView> {
               key: _formKey,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 16,
+                spacing: LuiSpacing.spacing200,
                 children: [
                   if (_saveFailed) FailureBanner(l10n.recipeEditorSaveFailure),
                   const RecipeCoverField(),
@@ -219,7 +219,7 @@ class _RecipeEditorViewState extends State<RecipeEditorView> {
                     minLines: 3,
                     maxLines: 5,
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: LuiSpacing.spacing100),
                 ],
               ),
             ),
@@ -433,7 +433,7 @@ class _IngredientsSection extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 12,
+      spacing: LuiSpacing.spacing150,
       children: [
         SectionTitle(l10n.recipeIngredientsSectionTitle),
         for (final (index, row) in rows.indexed)
@@ -471,7 +471,7 @@ class _StepsSection extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 12,
+      spacing: LuiSpacing.spacing150,
       children: [
         SectionTitle(l10n.recipeStepsSectionTitle),
         for (final (index, row) in rows.indexed)
@@ -511,7 +511,7 @@ class _TagsSection extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 12,
+      spacing: LuiSpacing.spacing150,
       children: [
         SectionTitle(l10n.recipeTagsSectionTitle),
         FMultiSelect<String>(
@@ -522,7 +522,7 @@ class _TagsSection extends StatelessWidget {
         ),
         Row(
           crossAxisAlignment: CrossAxisAlignment.end,
-          spacing: 8,
+          spacing: LuiSpacing.spacing100,
           children: [
             Expanded(
               child: FTextFormField(

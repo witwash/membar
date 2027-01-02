@@ -16,6 +16,11 @@ const _steps = <(String, double)>[
   ('spacing400', LuiSpacing.spacing400),
 ];
 
+const _insets = <(String, EdgeInsets)>[
+  ('dialogContent', LuiInsets.dialogContent),
+  ('sheetContent', LuiInsets.sheetContent),
+];
+
 /// Every spacing step, drawn to scale.
 @widgetbook.UseCase(name: 'steps', type: LuiSpacing, path: '[Foundations]')
 Widget spacingSteps(BuildContext context) {
@@ -33,6 +38,34 @@ Widget spacingSteps(BuildContext context) {
               width: value,
               height: LuiSpacing.spacing200,
               color: theme.colors.accentMark,
+            ),
+          ],
+        ),
+    ],
+  );
+}
+
+/// Every surface inset, drawn as the gap between a surface and its content.
+@widgetbook.UseCase(name: 'insets', type: LuiInsets, path: '[Foundations]')
+Widget spacingInsets(BuildContext context) {
+  final theme = context.luiTheme;
+  return FoundationPage(
+    title: 'Insets',
+    children: [
+      for (final (name, value) in _insets)
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: LuiSpacing.spacing100,
+          children: [
+            TokenLabel(name: name, value: '${formatNumber(value.top)}dp'),
+            Container(
+              color: theme.colors.accentTint,
+              padding: value,
+              child: Container(
+                width: LuiSpacing.spacing400,
+                height: LuiSpacing.spacing400,
+                color: theme.colors.accentMark,
+              ),
             ),
           ],
         ),

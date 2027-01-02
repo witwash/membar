@@ -55,7 +55,7 @@ class StepRowField extends StatelessWidget {
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
-      spacing: 8,
+      spacing: LuiSpacing.spacing100,
       children: [
         Expanded(
           child: FTextFormField(

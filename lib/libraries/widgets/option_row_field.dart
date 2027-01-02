@@ -2,7 +2,6 @@ import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
 import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/l10n/l10n.dart';
-import 'package:membar/ui/ui.dart';
 
 /// The controller behind one editable option, with the id that keys its row
 /// and the text the option was stored under.
@@ -78,7 +77,7 @@ class OptionRowField extends StatelessWidget {
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
-      spacing: AppSpacing.spacing100,
+      spacing: LuiSpacing.spacing100,
       children: [
         Expanded(
           child: FTextFormField(

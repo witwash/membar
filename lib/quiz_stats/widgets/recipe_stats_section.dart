@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:forui/forui.dart';
 import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/quiz_stats/quiz_stats.dart';
@@ -22,23 +21,23 @@ class RecipeStatsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = context.theme;
+    final theme = context.luiTheme;
     final stats = context.select<QuizStatsBloc, RecipeStats?>(
       (bloc) => bloc.state.statsFor(recipeId),
     );
 
     return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.spacing300),
+      padding: const EdgeInsets.only(top: LuiSpacing.spacing300),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: AppSpacing.spacing100,
+        spacing: LuiSpacing.spacing100,
         children: [
           SectionTitle(l10n.recipeStatsSectionTitle),
           if (stats == null)
             Text(
               l10n.recipeStatsNeverQuizzed,
-              style: theme.typography.body.sm.copyWith(
-                color: theme.colors.mutedForeground,
+              style: theme.typography.body.copyWith(
+                color: theme.colors.textMuted,
               ),
             )
           else ...[
@@ -53,13 +52,13 @@ class RecipeStatsSection extends StatelessWidget {
                 ].join(l10n.recipeStatsAnswerSeparator),
               ),
               child: Row(
-                spacing: AppSpacing.spacing50,
+                spacing: LuiSpacing.spacing50,
                 children: [
                   for (final answer in stats.recent)
                     if (answer.remembered)
                       const Icon(LuiIcons.check)
                     else
-                      Icon(LuiIcons.x, color: theme.colors.destructive),
+                      Icon(LuiIcons.x, color: theme.colors.textMuted),
                 ],
               ),
             ),

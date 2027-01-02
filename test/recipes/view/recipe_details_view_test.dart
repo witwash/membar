@@ -144,7 +144,7 @@ void main() {
     testWidgets('renders schema fields in schema order', (tester) async {
       await pumpDetails(tester, recipe: negroni, library: cocktailsLibrary);
 
-      expect(find.text('Details'), findsOneWidget);
+      expect(sectionTitle('Details'), findsOneWidget);
       expect(
         tester.getTopLeft(find.text('Glassware')).dy,
         lessThan(tester.getTopLeft(find.text('Garnish')).dy),
@@ -169,14 +169,14 @@ void main() {
 
       await pumpDetails(tester, recipe: negroni, library: cocktailsLibrary);
 
-      expect(find.text('Ingredients'), findsOneWidget);
+      expect(sectionTitle('Ingredients'), findsOneWidget);
       expect(find.text('1 oz Gin'), findsOneWidget);
       expect(find.text('Ice'), findsOneWidget);
-      expect(find.text('Steps'), findsOneWidget);
+      expect(sectionTitle('Steps'), findsOneWidget);
       expect(find.text('1. Stir with ice.'), findsOneWidget);
       expect(find.text('2. Strain over a big cube.'), findsOneWidget);
-      expect(find.text('Tags'), findsOneWidget);
-      expect(find.text('Notes'), findsOneWidget);
+      expect(sectionTitle('Tags'), findsOneWidget);
+      expect(sectionTitle('Notes'), findsOneWidget);
       expect(find.text('Equal parts.'), findsOneWidget);
     });
 
@@ -219,7 +219,7 @@ void main() {
       testWidgets('skips a row whose entry is gone', (tester) async {
         await pumpDetails(tester, recipe: sour, library: cocktailsLibrary);
 
-        expect(find.text('Ingredients'), findsOneWidget);
+        expect(sectionTitle('Ingredients'), findsOneWidget);
         expect(find.text('2 oz London Dry Gin'), findsOneWidget);
         expect(find.textContaining('1'), findsNothing);
       });
@@ -232,11 +232,11 @@ void main() {
         library: cocktailsLibrary,
       );
 
-      expect(find.text('Details'), findsNothing);
-      expect(find.text('Ingredients'), findsNothing);
-      expect(find.text('Steps'), findsNothing);
-      expect(find.text('Tags'), findsNothing);
-      expect(find.text('Notes'), findsNothing);
+      expect(sectionTitle('Details'), findsNothing);
+      expect(sectionTitle('Ingredients'), findsNothing);
+      expect(sectionTitle('Steps'), findsNothing);
+      expect(sectionTitle('Tags'), findsNothing);
+      expect(sectionTitle('Notes'), findsNothing);
     });
 
     testWidgets('omits a schema field with no value', (tester) async {
@@ -439,7 +439,7 @@ void main() {
 
       expect(find.byType(RecipeStatsSection), findsOneWidget);
       expect(
-        tester.getTopLeft(find.text('Quiz stats')).dy,
+        tester.getTopLeft(sectionTitle('Quiz stats')).dy,
         greaterThan(tester.getTopLeft(find.text('Equal parts.')).dy),
       );
     });

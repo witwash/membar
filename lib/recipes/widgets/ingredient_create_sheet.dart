@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -72,7 +73,7 @@ class _IngredientCreateSheetState extends State<IngredientCreateSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = context.theme;
+    final theme = context.luiTheme;
     final saving = context.select<RecipesBloc, bool>(
       (bloc) =>
           bloc.state.mutation == RecipesMutation.ingredientSaved &&
@@ -91,17 +92,19 @@ class _IngredientCreateSheetState extends State<IngredientCreateSheet> {
           border: Border(top: BorderSide(color: theme.colors.border)),
         ),
         child: SingleChildScrollView(
-          padding: AppInsets.sheetContent,
+          padding: LuiInsets.sheetContent,
           child: Form(
             key: _formKey,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: AppSpacing.spacing200,
+              spacing: LuiSpacing.spacing200,
               children: [
                 Text(
                   l10n.ingredientCreateTitle,
-                  style: theme.typography.display.xs,
+                  style: theme.typography.title3.copyWith(
+                    color: theme.colors.text,
+                  ),
                 ),
                 if (_saveFailed)
                   FailureBanner(l10n.ingredientCreateSaveFailure),
@@ -138,7 +141,7 @@ class _IngredientCreateSheetState extends State<IngredientCreateSheet> {
                     // reuse will give them before saving.
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: AppSpacing.spacing100,
+                      spacing: LuiSpacing.spacing100,
                       children: [
                         if (existing != null)
                           Text(
@@ -146,7 +149,9 @@ class _IngredientCreateSheetState extends State<IngredientCreateSheet> {
                               existing.name,
                               ingredientLibraryName,
                             ),
-                            style: theme.typography.body.sm,
+                            style: theme.typography.body.copyWith(
+                              color: theme.colors.text,
+                            ),
                           ),
                         DefaultUnitField(
                           controller: _unitController,

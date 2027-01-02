@@ -33,7 +33,7 @@ class LibrarySwitcher extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = context.theme;
+    final theme = context.luiTheme;
 
     return FPopoverMenu(
       semanticsLabel: l10n.recipesLibrarySwitcherLabel,
@@ -76,13 +76,14 @@ class LibrarySwitcher extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(activeLibrary.name, style: theme.typography.body.lg),
-            const SizedBox(width: 4),
-            Icon(
-              LuiIcons.caretUpDown,
-              size: 16,
-              color: theme.colors.mutedForeground,
+            Text(
+              activeLibrary.name,
+              style: theme.typography.headline.copyWith(
+                color: theme.colors.text,
+              ),
             ),
+            const SizedBox(width: LuiSpacing.spacing50),
+            Icon(LuiIcons.caretUpDown, size: 16, color: theme.colors.textMuted),
           ],
         ),
       ),

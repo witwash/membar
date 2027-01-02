@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
-import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/recipes/recipes.dart';
 
 /// A recipe's cover photo, center-filled and clipped to the placeholder's
@@ -39,7 +39,7 @@ class RecipeImage extends StatelessWidget {
     if (path == null) return RecipePlaceholderImage(size: size);
 
     return ClipRRect(
-      borderRadius: context.theme.style.borderRadius.md,
+      borderRadius: BorderRadius.circular(LuiRadii.radius100),
       child: Image(
         image: _CoverSizedImage(
           FileImage(File(path)),

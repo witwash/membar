@@ -106,7 +106,7 @@ class _FieldEditorSheetState extends State<FieldEditorSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = context.theme;
+    final theme = context.luiTheme;
     final editing = widget.field != null;
     final saving = context.select<RecipesBloc, bool>(
       (bloc) =>
@@ -127,19 +127,21 @@ class _FieldEditorSheetState extends State<FieldEditorSheet> {
           border: Border(top: BorderSide(color: theme.colors.border)),
         ),
         child: SingleChildScrollView(
-          padding: AppInsets.sheetContent,
+          padding: LuiInsets.sheetContent,
           child: Form(
             key: _formKey,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: AppSpacing.spacing200,
+              spacing: LuiSpacing.spacing200,
               children: [
                 Text(
                   editing
                       ? l10n.fieldEditorEditTitle
                       : l10n.fieldEditorAddTitle,
-                  style: theme.typography.display.xs,
+                  style: theme.typography.title3.copyWith(
+                    color: theme.colors.text,
+                  ),
                 ),
                 if (_saveFailed) FailureBanner(l10n.fieldEditorSaveFailure),
                 FTextFormField(
@@ -342,17 +344,15 @@ class _OptionList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = context.theme;
+    final theme = context.luiTheme;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppSpacing.spacing100,
+      spacing: LuiSpacing.spacing100,
       children: [
         Text(
           l10n.fieldEditorOptionsLabel,
-          style: theme.typography.body.sm.copyWith(
-            color: theme.colors.mutedForeground,
-          ),
+          style: theme.typography.body.copyWith(color: theme.colors.textMuted),
         ),
         for (final (index, row) in rows.indexed)
           OptionRowField(
@@ -366,8 +366,8 @@ class _OptionList extends StatelessWidget {
             liveRegion: true,
             child: Text(
               error,
-              style: theme.typography.body.sm.copyWith(
-                color: theme.colors.error,
+              style: theme.typography.body.copyWith(
+                color: theme.colors.dangerText,
               ),
             ),
           ),
