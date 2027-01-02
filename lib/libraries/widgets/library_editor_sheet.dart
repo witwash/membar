@@ -96,12 +96,15 @@ class _LibraryEditorSheetState extends State<LibraryEditorSheet> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: LuiSpacing.spacing200,
               children: [
-                Text(
-                  creating
-                      ? l10n.libraryEditorCreateTitle
-                      : l10n.libraryEditorRenameTitle,
-                  style: theme.typography.title3.copyWith(
-                    color: theme.colors.text,
+                Semantics(
+                  header: true,
+                  child: Text(
+                    creating
+                        ? l10n.libraryEditorCreateTitle
+                        : l10n.libraryEditorRenameTitle,
+                    style: theme.typography.title3.copyWith(
+                      color: theme.colors.text,
+                    ),
                   ),
                 ),
                 if (_saveFailed) FailureBanner(l10n.libraryEditorSaveFailure),

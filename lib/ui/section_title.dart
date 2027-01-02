@@ -17,11 +17,16 @@ class SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = context.luiTheme;
 
-    return Text(
-      title.toUpperCase(),
-      // A screen reader may spell an all-caps word out letter by letter.
-      semanticsLabel: title,
-      style: theme.typography.overline.copyWith(color: theme.colors.textMuted),
+    return Semantics(
+      header: true,
+      child: Text(
+        title.toUpperCase(),
+        // A screen reader may spell an all-caps word out letter by letter.
+        semanticsLabel: title,
+        style: theme.typography.overline.copyWith(
+          color: theme.colors.textMuted,
+        ),
+      ),
     );
   }
 }

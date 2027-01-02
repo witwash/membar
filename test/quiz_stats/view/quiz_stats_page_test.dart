@@ -83,7 +83,10 @@ void main() {
       expect(find.text('Quiz stats'), findsOneWidget);
       expect(find.text('No quiz answers yet'), findsOneWidget);
       expect(find.text('5 recipes never quizzed'), findsOneWidget);
-      expect(sectionTitle('Needs practice'), findsOneWidget);
+      expect(
+        sectionTitle(tester.l10n.quizStatsProblematicTitle),
+        findsOneWidget,
+      );
       expect(find.text('No recipe was missed recently.'), findsOneWidget);
       expect(find.byType(FTile), findsNothing);
     });

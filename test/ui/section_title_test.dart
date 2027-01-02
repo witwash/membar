@@ -11,12 +11,12 @@ void main() {
       expect(find.text('QUIZ STATS'), findsOneWidget);
     });
 
-    testWidgets('is announced in its usual case', (tester) async {
+    testWidgets('is announced as a heading, in its usual case', (tester) async {
       await tester.pumpApp(const SectionTitle('Quiz stats'));
 
       expect(
         tester.getSemantics(find.byType(SectionTitle)),
-        isSemantics(label: 'Quiz stats'),
+        isSemantics(label: 'Quiz stats', isHeader: true),
       );
     });
   });

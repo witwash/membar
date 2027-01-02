@@ -95,6 +95,15 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    testWidgets('marks its title as a heading', (tester) async {
+      await openSheet(tester);
+
+      expect(
+        tester.getSemantics(find.text(tester.l10n.ingredientCreateTitle)),
+        isSemantics(isHeader: true),
+      );
+    });
+
     testWidgets('prefills the name with what was typed into the row', (
       tester,
     ) async {

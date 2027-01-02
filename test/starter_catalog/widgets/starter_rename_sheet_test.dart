@@ -95,6 +95,15 @@ void main() {
       find.ancestor(of: find.text('Import'), matching: find.byType(FButton)),
     );
 
+    testWidgets('marks its title as a heading', (tester) async {
+      await openSheet(tester);
+
+      expect(
+        tester.getSemantics(find.text(tester.l10n.starterRenameTitle)),
+        isSemantics(isHeader: true),
+      );
+    });
+
     testWidgets('prefills each row with its name and focuses the first', (
       tester,
     ) async {

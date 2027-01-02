@@ -1,4 +1,5 @@
 import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:go_router/go_router.dart';
@@ -6,6 +7,7 @@ import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/app/app.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:recipes_repository/recipes_repository.dart';
 
 import '../../helpers/helpers.dart';
 
@@ -27,20 +29,47 @@ void main() {
       );
     });
 
-    Future<void> pumpSwitcher(WidgetTester tester) => tester.pumpApp(
-      LibrarySwitcher(
-        libraries: [cocktailsLibrary, coffeeLibrary],
-        activeLibrary: cocktailsLibrary,
-      ),
-      recipesBloc: recipesBloc,
-      goRouter: goRouter,
-    );
+    // In the root header, whose height and width limit the switcher in the app.
+    Future<void> pumpSwitcher(WidgetTester tester, {Library? activeLibrary}) =>
+        tester.pumpApp(
+          FScaffold(
+            header: FHeader(
+              title: LibrarySwitcher(
+                libraries: [cocktailsLibrary, coffeeLibrary],
+                activeLibrary: activeLibrary ?? cocktailsLibrary,
+              ),
+            ),
+            child: const SizedBox(),
+          ),
+          recipesBloc: recipesBloc,
+          goRouter: goRouter,
+        );
 
     testWidgets('renders the active library name', (tester) async {
       await pumpSwitcher(tester);
 
       expect(find.text('Cocktails'), findsOneWidget);
       expect(find.text('Coffee'), findsNothing);
+    });
+
+    testWidgets('meets the minimum tap target', (tester) async {
+      await pumpSwitcher(tester);
+
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    });
+
+    testWidgets('keeps a long name inside the header', (tester) async {
+      await pumpSwitcher(
+        tester,
+        activeLibrary: Library(
+          id: 'library-long',
+          name: 'Summer terrace cocktails ' * 5,
+          ingredientLibraryId: cocktailsPantry.id,
+        ),
+      );
+
+      expect(tester.takeException(), isNull);
+      expect(find.byIcon(LuiIcons.caretUpDown).hitTestable(), findsOneWidget);
     });
 
     testWidgets('lists every library and marks the active one', (tester) async {

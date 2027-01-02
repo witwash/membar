@@ -100,6 +100,15 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    testWidgets('marks its title as a heading', (tester) async {
+      await openSheet(tester);
+
+      expect(
+        tester.getSemantics(find.text(tester.l10n.ingredientEditTitle)),
+        isSemantics(isHeader: true),
+      );
+    });
+
     testWidgets('starts from the entry as it is', (tester) async {
       await openSheet(tester);
 

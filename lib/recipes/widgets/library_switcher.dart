@@ -9,6 +9,8 @@ import 'package:membar/l10n/l10n.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 
+const _minTapTarget = 48.0;
+
 /// The recipe list's header title: the active library's name, tappable to
 /// switch to another library or to open the screen that manages them.
 ///
@@ -73,18 +75,27 @@ class LibrarySwitcher extends StatelessWidget {
       builder: (context, controller, _) => FTappable(
         semanticsLabel: l10n.recipesLibrarySwitcherLabel,
         onPress: () => unawaited(controller.toggle()),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              activeLibrary.name,
-              style: theme.typography.headline.copyWith(
-                color: theme.colors.text,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: _minTapTarget),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: Text(
+                  activeLibrary.name,
+                  style: theme.typography.headline.copyWith(
+                    color: theme.colors.text,
+                  ),
+                ),
               ),
-            ),
-            const SizedBox(width: LuiSpacing.spacing50),
-            Icon(LuiIcons.caretUpDown, size: 16, color: theme.colors.textMuted),
-          ],
+              const SizedBox(width: LuiSpacing.spacing50),
+              Icon(
+                LuiIcons.caretUpDown,
+                size: 16,
+                color: theme.colors.textMuted,
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -135,12 +135,15 @@ class _FieldEditorSheetState extends State<FieldEditorSheet> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: LuiSpacing.spacing200,
               children: [
-                Text(
-                  editing
-                      ? l10n.fieldEditorEditTitle
-                      : l10n.fieldEditorAddTitle,
-                  style: theme.typography.title3.copyWith(
-                    color: theme.colors.text,
+                Semantics(
+                  header: true,
+                  child: Text(
+                    editing
+                        ? l10n.fieldEditorEditTitle
+                        : l10n.fieldEditorAddTitle,
+                    style: theme.typography.title3.copyWith(
+                      color: theme.colors.text,
+                    ),
                   ),
                 ),
                 if (_saveFailed) FailureBanner(l10n.fieldEditorSaveFailure),

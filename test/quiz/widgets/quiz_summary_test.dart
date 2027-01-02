@@ -83,7 +83,7 @@ void main() {
     testWidgets('lists the missed recipes in answer order', (tester) async {
       await pumpSummary(tester, withMisses);
 
-      expect(sectionTitle('Missed'), findsOneWidget);
+      expect(sectionTitle(tester.l10n.quizSummaryMissedTitle), findsOneWidget);
       expect(find.text('Negroni'), findsNothing);
       expect(
         tester.getTopLeft(find.text('Martini')).dy,
@@ -145,7 +145,7 @@ void main() {
         );
 
         expect(find.text('You remembered all 3!'), findsOneWidget);
-        expect(sectionTitle('Missed'), findsNothing);
+        expect(sectionTitle(tester.l10n.quizSummaryMissedTitle), findsNothing);
         expect(find.text('Retry missed'), findsNothing);
         expect(buttonLabelled(tester, 'Done').variant, FButtonVariant.primary);
       });

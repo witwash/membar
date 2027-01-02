@@ -87,10 +87,13 @@ class _IngredientEditorSheetState extends State<IngredientEditorSheet> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: LuiSpacing.spacing200,
               children: [
-                Text(
-                  l10n.ingredientEditTitle,
-                  style: theme.typography.title3.copyWith(
-                    color: theme.colors.text,
+                Semantics(
+                  header: true,
+                  child: Text(
+                    l10n.ingredientEditTitle,
+                    style: theme.typography.title3.copyWith(
+                      color: theme.colors.text,
+                    ),
                   ),
                 ),
                 if (_saveFailed) FailureBanner(l10n.ingredientEditSaveFailure),

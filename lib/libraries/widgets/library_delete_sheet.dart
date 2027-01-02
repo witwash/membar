@@ -88,10 +88,13 @@ class _LibraryDeleteSheetState extends State<LibraryDeleteSheet> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: LuiSpacing.spacing200,
             children: [
-              Text(
-                l10n.libraryDeleteTitle(widget.library.name),
-                style: theme.typography.title3.copyWith(
-                  color: theme.colors.text,
+              Semantics(
+                header: true,
+                child: Text(
+                  l10n.libraryDeleteTitle(widget.library.name),
+                  style: theme.typography.title3.copyWith(
+                    color: theme.colors.text,
+                  ),
                 ),
               ),
               if (_deleteFailed) FailureBanner(l10n.libraryDeleteFailure),

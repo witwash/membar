@@ -100,10 +100,13 @@ class _IngredientCreateSheetState extends State<IngredientCreateSheet> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: LuiSpacing.spacing200,
               children: [
-                Text(
-                  l10n.ingredientCreateTitle,
-                  style: theme.typography.title3.copyWith(
-                    color: theme.colors.text,
+                Semantics(
+                  header: true,
+                  child: Text(
+                    l10n.ingredientCreateTitle,
+                    style: theme.typography.title3.copyWith(
+                      color: theme.colors.text,
+                    ),
                   ),
                 ),
                 if (_saveFailed)

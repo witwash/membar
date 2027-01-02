@@ -76,9 +76,14 @@ class _QuizDeckSheetState extends State<QuizDeckSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: LuiSpacing.spacing200,
           children: [
-            Text(
-              l10n.quizDeckTitle,
-              style: theme.typography.title3.copyWith(color: theme.colors.text),
+            Semantics(
+              header: true,
+              child: Text(
+                l10n.quizDeckTitle,
+                style: theme.typography.title3.copyWith(
+                  color: theme.colors.text,
+                ),
+              ),
             ),
             FSelectTileGroup<QuizDeckMode>(
               control: FMultiValueControl.managedRadio(

@@ -101,10 +101,13 @@ class _StarterRenameSheetState extends State<StarterRenameSheet> {
             Row(
               children: [
                 Expanded(
-                  child: Text(
-                    l10n.starterRenameTitle,
-                    style: theme.typography.title3.copyWith(
-                      color: theme.colors.text,
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      l10n.starterRenameTitle,
+                      style: theme.typography.title3.copyWith(
+                        color: theme.colors.text,
+                      ),
                     ),
                   ),
                 ),
