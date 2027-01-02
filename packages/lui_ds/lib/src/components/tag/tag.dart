@@ -61,7 +61,7 @@ class LuiTag extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: theme.typography.micro.copyWith(color: foreground),
+        style: theme.typography.caption.copyWith(color: foreground),
       ),
     );
   }
