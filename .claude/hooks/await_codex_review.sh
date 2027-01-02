@@ -37,9 +37,9 @@ else
   # `gh pr ready` names the pull request as owner/repo#number.
   url="$(sed -E 's|.*Pull request ([^/[:space:]]+/[^#[:space:]]+)#([0-9]+) is marked.*|https://github.com/\1/pull/\2|' <<<"$output" |
     grep -Eo 'https://github\.com/[^/[:space:]]+/[^/[:space:]]+/pull/[0-9]+' | tail -1)"
-  [[ -n "$url" ]] ||
-    wake "Could not tell which pull request that command was for, so nothing is waiting for its Codex review. If it opened one, run $0 <pr-url> in the background."
 fi
+# No pull request in the output means the match above was only text, such as a
+# line of a commit message.
 [[ "$url" =~ ^https://github\.com/([^/]+/[^/]+)/pull/([0-9]+)$ ]] || exit 0
 repo="${BASH_REMATCH[1]}"
 number="${BASH_REMATCH[2]}"
@@ -73,11 +73,19 @@ review_state() {
       | if .has_any_findings then "findings" else "clean" end' 2>/dev/null
 }
 
+# One JSON object per line.
 findings() {
   gh api --paginate "repos/$repo/pulls/$number/comments" 2>/dev/null |
-    jq -r --arg bot "$BOT" --arg sha "$sha" --arg since "$requested_at" '.[]
-      | select(.user.login == $bot and .original_commit_id == $sha and .created_at >= $since)
-      | "--- \(.path):\(.line // .original_line) (\(.html_url))\n\(.body)\n"'
+    jq -c --arg bot "$BOT" --arg sha "$sha" --arg since "$requested_at" '.[]
+      | select(.user.login == $bot and .original_commit_id == $sha and .created_at >= $since)'
+}
+
+# Shows on the pull request which findings Claude has been handed.
+mark_picked_up() {
+  local id
+  for id in $(jq -r .id <<<"$1"); do
+    gh api "repos/$repo/pulls/comments/$id/reactions" -f content=eyes >/dev/null 2>&1
+  done
 }
 
 # Returns on the next review or comment, or after a minute: a clean review may
@@ -100,9 +108,13 @@ while ((SECONDS < deadline)); do
     findings)
       found="$(findings)"
       if [[ -n "$found" ]]; then
+        mark_picked_up "$found"
         wake "Codex reviewed $url at ${sha:0:7} and left the findings below. Check each one against the code, reproduce it with a failing test where possible, and fix the ones that hold. Then tell the user what you fixed and what you rejected, and why. Ask before you commit, push or post on the pull request, unless the user already allowed it.
 
-$found"
+Each finding already has an 👀 reaction from this hook. Record the outcome on it as well, with +1 once its fix is pushed or -1 if you rejected it:
+gh api repos/$repo/pulls/comments/<id>/reactions -f content=+1
+
+$(jq -r '"--- \(.path):\(.line // .original_line) (id \(.id), \(.html_url))\n\(.body)\n"' <<<"$found")"
       fi
       ;;
   esac
