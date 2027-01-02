@@ -88,7 +88,7 @@ void main() {
       await openFields(tester, libraryId: coffeeLibrary.id, settle: false);
 
       expect(find.byType(LibraryFieldsPage), findsOneWidget);
-      expect(findLoading(), findsOneWidget);
+      expect(tester.findLoading(), findsOneWidget);
       expect(find.byType(LibraryFieldsView), findsNothing);
       expect(inToast('That item no longer exists.'), findsNothing);
     });

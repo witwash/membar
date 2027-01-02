@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lui_ds/lui_ds.dart';
 
 import '../../../helpers/contrast.dart';
+import '../../../helpers/nonlinear_text_scaler.dart';
 import '../../../helpers/pump_lui.dart';
 
 void main() {
@@ -25,6 +26,25 @@ void main() {
       );
 
       await tester.pumpLui(subject, textScale: 2);
+      expect(
+        tester.getSize(find.byType(LuiAvatar)),
+        equals(const Size.square(92)),
+      );
+    });
+
+    testWidgets('grows as much as small text when scaling is not linear', (
+      tester,
+    ) async {
+      await tester.pumpLui(
+        Builder(
+          builder: (context) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const NonlinearTextScaler()),
+            child: subject,
+          ),
+        ),
+      );
+
       expect(
         tester.getSize(find.byType(LuiAvatar)),
         equals(const Size.square(92)),

@@ -105,7 +105,7 @@ void main() {
       await openDetails(tester, recipeId: negroni.id, settle: false);
 
       expect(find.byType(RecipeDetailsPage), findsOneWidget);
-      expect(findLoading(), findsOneWidget);
+      expect(tester.findLoading(), findsOneWidget);
       expect(find.byType(RecipeDetailsView), findsNothing);
       expect(inToast('That item no longer exists.'), findsNothing);
     });

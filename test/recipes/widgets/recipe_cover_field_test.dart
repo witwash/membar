@@ -206,7 +206,7 @@ void main() {
         ),
       );
 
-      expect(findLoading(), findsOneWidget);
+      expect(tester.findLoading(), findsOneWidget);
       expect(find.byType(RecipeImage), findsNothing);
       expect(
         tester.isButtonEnabled(tester.l10n.recipeEditorPhotoChange),

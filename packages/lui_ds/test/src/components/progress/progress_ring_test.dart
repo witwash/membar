@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lui_ds/lui_ds.dart';
 
+import '../../../helpers/nonlinear_text_scaler.dart';
 import '../../../helpers/pump_lui.dart';
 
 void main() {
@@ -76,6 +77,22 @@ void main() {
       expect(tester.getSize(ring), equals(const Size.square(104)));
 
       await tester.pumpLui(buildSubject(), textScale: 2);
+      expect(tester.getSize(ring), equals(const Size.square(208)));
+    });
+
+    testWidgets('grows as much as small text when scaling is not linear', (
+      tester,
+    ) async {
+      await tester.pumpLui(
+        Builder(
+          builder: (context) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const NonlinearTextScaler()),
+            child: buildSubject(),
+          ),
+        ),
+      );
+
       expect(tester.getSize(ring), equals(const Size.square(208)));
     });
 

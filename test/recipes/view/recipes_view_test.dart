@@ -70,7 +70,7 @@ void main() {
       mockState(const RecipesState());
       await pumpView(tester);
 
-      expect(findLoading(), findsOneWidget);
+      expect(tester.findLoading(), findsOneWidget);
       expect(find.text('Recipes'), findsOneWidget);
     });
 
@@ -86,7 +86,7 @@ void main() {
       );
       await pumpView(tester);
 
-      expect(findLoading(), findsOneWidget);
+      expect(tester.findLoading(), findsOneWidget);
     });
 
     testWidgets('renders a failure message when the subscription fails', (
@@ -280,6 +280,24 @@ void main() {
       },
       tags: TestTag.a11y,
     );
+
+    testWidgets('outlines the tags that filter the list', (tester) async {
+      mockState(
+        RecipesState(
+          status: RecipesStatus.success,
+          libraries: [cocktailsLibrary],
+          recipes: [negroni],
+          activeLibraryId: cocktailsLibrary.id,
+          activeTags: const {'Stirred'},
+        ),
+      );
+      await pumpView(tester);
+
+      LuiTagVariant variant(String tag) =>
+          tester.widget<LuiTag>(find.widgetWithText(LuiTag, tag)).variant;
+      expect(variant('Stirred'), equals(LuiTagVariant.outline));
+      expect(variant('Bitter'), equals(LuiTagVariant.neutral));
+    });
 
     testWidgets('dispatches the search term as it is typed', (tester) async {
       mockState(

@@ -80,10 +80,18 @@ void main() {
         ) async {
           await tester.pumpLui(buildSubject(tone: tone), theme: theme);
 
-          expect(
-            contrast(fillColor(tester), theme.colors.track),
-            greaterThanOrEqualTo(3),
+          final container = tester.widget<Container>(
+            find.descendant(of: bar, matching: find.byType(Container)),
           );
+          final track = (container.decoration! as BoxDecoration).color!;
+          expect(
+            fillColor(tester),
+            equals(switch (tone) {
+              LuiProgressTone.accent => theme.colors.accentMark,
+              LuiProgressTone.success => theme.colors.success,
+            }),
+          );
+          expect(contrast(fillColor(tester), track), greaterThanOrEqualTo(3));
         });
       }
     }

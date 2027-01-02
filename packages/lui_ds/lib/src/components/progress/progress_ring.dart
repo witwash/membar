@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 import 'package:lui_ds/src/components/progress/progress_semantics.dart';
+import 'package:lui_ds/src/foundation/text_scale.dart';
 import 'package:lui_ds/src/theme/theme.dart';
 
 /// A ring filled clockwise from the top up to [value], around a [child] such
@@ -33,7 +34,8 @@ class LuiProgressRing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.luiTheme.colors;
+    final theme = context.luiTheme;
+    final colors = theme.colors;
 
     return ProgressSemantics(
       label: semanticLabel,
@@ -45,7 +47,13 @@ class LuiProgressRing extends StatelessWidget {
           fill: colors.accentMark,
         ),
         child: SizedBox.square(
-          dimension: MediaQuery.textScalerOf(context).scale(_dimension),
+          // The smallest text grows the most, so whatever the child is set in
+          // grows no faster than the ring.
+          dimension: scaleWithText(
+            context,
+            _dimension,
+            style: theme.typography.micro,
+          ),
           child: Padding(
             padding: const EdgeInsets.all(_strokeWidth),
             child: Center(child: child),

@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lui_ds/lui_ds.dart';
-import 'package:lui_ds/src/components/progress/spinner_arc.dart';
+import 'package:lui_ds/src/foundation/spinner_arc.dart';
 
 import '../../../helpers/contrast.dart';
 import '../../../helpers/pump_lui.dart';

@@ -89,6 +89,29 @@ void main() {
       const Duration(seconds: 1),
     );
 
+    testWidgets('is sunken until its answer shows', (tester) async {
+      await pumpCard(tester);
+      expect(tester.widget<LuiCard>(card).sunken, isTrue);
+
+      await pumpCard(tester, flipped: true);
+      await tester.pumpAndSettle();
+      expect(tester.widget<LuiCard>(card).sunken, isFalse);
+    });
+
+    testWidgets('scrolls its answer right up to the edge', (tester) async {
+      await pumpCard(tester, flipped: true);
+
+      expect(
+        tester.getRect(
+          find.descendant(
+            of: card,
+            matching: find.byType(SingleChildScrollView),
+          ),
+        ),
+        equals(tester.getRect(card)),
+      );
+    });
+
     group('front', () {
       testWidgets('shows the name and the reveal hint', (tester) async {
         await pumpCard(tester);

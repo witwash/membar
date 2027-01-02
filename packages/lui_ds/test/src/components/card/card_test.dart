@@ -35,19 +35,21 @@ void main() {
     });
 
     for (final MapEntry(key: themeName, value: theme) in luiThemes.entries) {
-      testWidgets('is an opaque surface with a hairline in $themeName', (
-        tester,
-      ) async {
-        await tester.pumpLui(const LuiCard(child: child), theme: theme);
-        expect(decoration(tester).color, equals(theme.colors.surface));
-        expect(decoration(tester).boxShadow, equals(theme.shadows.sm));
+      for (final (name, sunken, fill) in [
+        ('default', false, theme.colors.surface),
+        ('sunken', true, theme.colors.surfaceSunken),
+      ]) {
+        testWidgets('$name is an opaque surface with a hairline in '
+            '$themeName', (tester) async {
+          await tester.pumpLui(
+            LuiCard(sunken: sunken, child: child),
+            theme: theme,
+          );
 
-        await tester.pumpLui(
-          const LuiCard(sunken: true, child: child),
-          theme: theme,
-        );
-        expect(decoration(tester).color, equals(theme.colors.surfaceSunken));
-      });
+          expect(decoration(tester).color, equals(fill));
+          expect(decoration(tester).boxShadow, equals(theme.shadows.sm));
+        });
+      }
     }
   });
 }

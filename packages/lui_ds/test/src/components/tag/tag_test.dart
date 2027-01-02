@@ -38,15 +38,65 @@ void main() {
     });
 
     testWidgets('wraps a label too long for the screen', (tester) async {
-      await tester.pumpLui(
-        SizedBox(width: 120, child: LuiTag(label: 'Stone fruit ' * 5)),
-        textScale: 2,
-      );
+      Future<double> heightOf(String label) async {
+        await tester.pumpLui(
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 200),
+              child: LuiTag(label: label),
+            ),
+          ),
+          textScale: 2,
+        );
+        return tester.getSize(find.byType(LuiTag)).height;
+      }
 
-      expect(tester.takeException(), isNull);
+      final oneLine = await heightOf('Gin');
+
+      expect(await heightOf('Stone fruit ' * 5), greaterThan(oneLine));
     });
 
     for (final MapEntry(key: themeName, value: theme) in luiThemes.entries) {
+      final colors = theme.colors;
+      for (final (variant, :foreground, :fill, :outlined) in [
+        (
+          LuiTagVariant.neutral,
+          foreground: colors.textSecondary,
+          fill: colors.track,
+          outlined: false,
+        ),
+        (
+          LuiTagVariant.accent,
+          foreground: colors.accentText,
+          fill: colors.accentTint,
+          outlined: false,
+        ),
+        (
+          LuiTagVariant.outline,
+          foreground: colors.accentText,
+          fill: null,
+          outlined: true,
+        ),
+      ]) {
+        testWidgets('${variant.name} is drawn in its own colors in '
+            '$themeName', (tester) async {
+          await tester.pumpLui(
+            LuiTag(label: 'Rocks', variant: variant),
+            theme: theme,
+          );
+
+          expect(
+            tester.widget<Text>(find.text('Rocks')).style!.color,
+            equals(foreground),
+          );
+          expect(decoration(tester).color, equals(fill));
+          expect(
+            (decoration(tester).border as Border?)?.top.color,
+            equals(outlined ? colors.accentBorder : null),
+          );
+        });
+      }
+
       for (final variant in LuiTagVariant.values) {
         testWidgets('${variant.name} is readable on every surface in '
             '$themeName', (tester) async {

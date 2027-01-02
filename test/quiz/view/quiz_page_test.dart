@@ -107,7 +107,7 @@ void main() {
       await openQuiz(tester, settle: false);
 
       expect(find.byType(QuizPage), findsOneWidget);
-      expect(findLoading(), findsOneWidget);
+      expect(tester.findLoading(), findsOneWidget);
       expect(find.byType(QuizView), findsNothing);
       expect(inToast('That item no longer exists.'), findsNothing);
     });

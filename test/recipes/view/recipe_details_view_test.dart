@@ -179,6 +179,10 @@ void main() {
       expect(find.text('1. Stir with ice.'), findsOneWidget);
       expect(find.text('2. Strain over a big cube.'), findsOneWidget);
       expect(sectionTitle(tester.l10n.recipeTagsSectionTitle), findsOneWidget);
+      expect(
+        tester.widget<LuiTag>(find.widgetWithText(LuiTag, 'Bitter')).variant,
+        equals(LuiTagVariant.accent),
+      );
       expect(sectionTitle(tester.l10n.recipeNotesSectionTitle), findsOneWidget);
       expect(find.text('Equal parts.'), findsOneWidget);
     });

@@ -28,6 +28,49 @@ void main() {
       );
     });
 
+    for (final MapEntry(key: themeName, value: theme) in luiThemes.entries) {
+      final colors = theme.colors;
+      for (final (name, :foreground, :fill, :border) in [
+        (
+          'neutral',
+          foreground: colors.text,
+          fill: colors.text.withValues(alpha: 0.06),
+          border: colors.borderStrong,
+        ),
+        (
+          'success',
+          foreground: colors.successText,
+          fill: colors.successTint,
+          border: colors.successStrong,
+        ),
+        (
+          'danger',
+          foreground: colors.dangerText,
+          fill: colors.dangerTint,
+          border: colors.danger,
+        ),
+      ]) {
+        testWidgets('$name is drawn in its own colors in $themeName', (
+          tester,
+        ) async {
+          await tester.pumpLui(banners[name]!, theme: theme);
+
+          final container = tester.widget<Container>(find.byType(Container));
+          final decoration = container.decoration! as BoxDecoration;
+          expect(decoration.color, equals(fill));
+          expect(decoration.border, equals(Border.all(color: border)));
+          expect(
+            tester.widget<Text>(find.text('Title')).style!.color,
+            equals(foreground),
+          );
+          expect(
+            tester.widget<Icon>(find.byType(Icon)).color,
+            equals(foreground),
+          );
+        });
+      }
+    }
+
     testWidgets('leaves out a message it was not given', (tester) async {
       await tester.pumpLui(const LuiBanner.danger(title: 'Title'));
 

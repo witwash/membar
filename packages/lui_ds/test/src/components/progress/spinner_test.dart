@@ -12,7 +12,11 @@ void main() {
 
       expect(
         tester.getSemantics(find.bySemanticsLabel('Loading')),
-        isSemantics(label: 'Loading', role: SemanticsRole.loadingSpinner),
+        isSemantics(
+          label: 'Loading',
+          role: SemanticsRole.loadingSpinner,
+          isLiveRegion: true,
+        ),
       );
     });
 

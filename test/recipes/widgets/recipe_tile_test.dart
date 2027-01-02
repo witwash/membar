@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 
@@ -153,9 +154,14 @@ void main() {
         ),
       );
 
+      final label = tester.l10n.recipeProblematicBadge;
       expect(
-        find.bySemanticsLabel(RegExp('Daiquiri.*Needs practice', dotAll: true)),
+        find.bySemanticsLabel(RegExp('Daiquiri.*$label', dotAll: true)),
         findsOneWidget,
+      );
+      expect(
+        tester.widget<LuiTag>(find.widgetWithText(LuiTag, label)).variant,
+        equals(LuiTagVariant.accent),
       );
     });
 

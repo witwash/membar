@@ -109,7 +109,7 @@ void main() {
       await openCatalog(tester, libraryId: coffeeLibrary.id, settle: false);
 
       expect(find.byType(StarterCatalogPage), findsOneWidget);
-      expect(findLoading(), findsOneWidget);
+      expect(tester.findLoading(), findsOneWidget);
       expect(find.byType(StarterCatalogView), findsNothing);
       expect(inToast('That item no longer exists.'), findsNothing);
     });

@@ -76,23 +76,24 @@ void main() {
     testWidgets('say that something is loading', (tester) async {
       await tester.pumpApp(buildSubject());
 
-      expect(findLoading(), findsOneWidget);
+      expect(tester.findLoading(), findsOneWidget);
     }, tags: TestTag.a11y);
 
     testWidgets('are read as part of the list item that holds them', (
       tester,
     ) async {
       await tester.pumpApp(buildSubject());
+      final practice = tester.l10n.recipeProblematicBadge;
 
       expect(
         find.bySemanticsLabel('Negroni, Gin, Campari, In library'),
         findsOneWidget,
       );
       expect(
-        find.bySemanticsLabel(RegExp('Daiquiri.*Needs practice', dotAll: true)),
+        find.bySemanticsLabel(RegExp('Daiquiri.*$practice', dotAll: true)),
         findsOneWidget,
       );
-      for (final badge in ['In library', 'Needs practice']) {
+      for (final badge in ['In library', practice]) {
         expect(find.bySemanticsLabel(badge), findsNothing, reason: badge);
       }
     }, tags: TestTag.a11y);

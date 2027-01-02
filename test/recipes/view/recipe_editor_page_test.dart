@@ -138,7 +138,7 @@ void main() {
       );
 
       expect(find.byType(RecipeEditorPage), findsOneWidget);
-      expect(findLoading(), findsOneWidget);
+      expect(tester.findLoading(), findsOneWidget);
       expect(find.byType(RecipeEditorView), findsNothing);
       expect(inToast('That item no longer exists.'), findsNothing);
     });

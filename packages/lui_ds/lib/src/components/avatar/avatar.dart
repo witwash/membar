@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:lui_ds/src/foundation/text_scale.dart';
 import 'package:lui_ds/src/theme/theme.dart';
 
 /// A person's [initials] in a circle.
@@ -24,13 +25,15 @@ class LuiAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.luiTheme;
+    final style = theme.typography.bodyStrong;
+    final dimension = scaleWithText(context, _dimension, style: style);
     return Semantics(
       container: true,
       label: semanticLabel,
       child: ExcludeSemantics(
         child: Container(
-          width: MediaQuery.textScalerOf(context).scale(_dimension),
-          height: MediaQuery.textScalerOf(context).scale(_dimension),
+          width: dimension,
+          height: dimension,
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: theme.colors.track,
@@ -39,9 +42,7 @@ class LuiAvatar extends StatelessWidget {
           ),
           child: Text(
             initials,
-            style: theme.typography.bodyStrong.copyWith(
-              color: theme.colors.textSecondary,
-            ),
+            style: style.copyWith(color: theme.colors.textSecondary),
           ),
         ),
       ),

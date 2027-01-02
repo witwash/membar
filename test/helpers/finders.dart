@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:membar/ui/ui.dart';
 
+import 'l10n.dart';
+
 /// Finds [text] rendered inside a toast.
 Finder inToast(String text) =>
     find.descendant(of: find.byType(FToast), matching: find.text(text));
@@ -21,10 +23,6 @@ Finder findButton([String? label]) => find.byElementPredicate((element) {
       node.flagsCollection.isButton &&
       (label == null || node.label == label);
 }, description: label == null ? 'button' : 'button labelled "$label"');
-
-/// Finds what a screen reader announces while something loads, whatever widget
-/// draws the progress.
-Finder findLoading() => find.bySemanticsLabel('Loading');
 
 extension ButtonSemantics on WidgetTester {
   /// Whether the button announced as [label] is announced as enabled.
@@ -44,3 +42,9 @@ Finder sectionTitle(String title) => find.byWidgetPredicate(
   (widget) => widget is SectionTitle && widget.title == title,
   description: 'section title "$title"',
 );
+
+extension LoadingSemantics on WidgetTester {
+  /// Finds what a screen reader announces while something loads, whatever
+  /// widget draws the progress.
+  Finder findLoading() => find.bySemanticsLabel(l10n.loadingLabel);
+}

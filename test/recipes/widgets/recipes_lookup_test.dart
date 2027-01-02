@@ -73,7 +73,7 @@ void main() {
       ) async {
         await open(tester, initial: RecipesState(status: status));
 
-        expect(findLoading(), findsOneWidget);
+        expect(tester.findLoading(), findsOneWidget);
         expect(find.byType(RecipesLookup<Library>), findsOneWidget);
       });
     }
