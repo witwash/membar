@@ -169,7 +169,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
 
-      expect(find.byType(FProgress), findsOneWidget);
+      expect(findLoading(), findsOneWidget);
     });
 
     testWidgets('renders a failure message when the set fails to load', (

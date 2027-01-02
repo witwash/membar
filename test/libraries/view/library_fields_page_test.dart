@@ -1,6 +1,5 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:forui/forui.dart';
 import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/libraries/libraries.dart';
@@ -89,7 +88,7 @@ void main() {
       await openFields(tester, libraryId: coffeeLibrary.id, settle: false);
 
       expect(find.byType(LibraryFieldsPage), findsOneWidget);
-      expect(find.byType(FProgress), findsOneWidget);
+      expect(findLoading(), findsOneWidget);
       expect(find.byType(LibraryFieldsView), findsNothing);
       expect(inToast('That item no longer exists.'), findsNothing);
     });

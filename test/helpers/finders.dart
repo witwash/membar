@@ -22,6 +22,10 @@ Finder findButton([String? label]) => find.byElementPredicate((element) {
       (label == null || node.label == label);
 }, description: label == null ? 'button' : 'button labelled "$label"');
 
+/// Finds what a screen reader announces while something loads, whatever widget
+/// draws the progress.
+Finder findLoading() => find.bySemanticsLabel('Loading');
+
 extension ButtonSemantics on WidgetTester {
   /// Whether the button announced as [label] is announced as enabled.
   bool isButtonEnabled(String label) {

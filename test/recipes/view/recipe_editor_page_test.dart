@@ -2,7 +2,6 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:cover_photo_picker/cover_photo_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:forui/forui.dart';
 import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -139,7 +138,7 @@ void main() {
       );
 
       expect(find.byType(RecipeEditorPage), findsOneWidget);
-      expect(find.byType(FProgress), findsOneWidget);
+      expect(findLoading(), findsOneWidget);
       expect(find.byType(RecipeEditorView), findsNothing);
       expect(inToast('That item no longer exists.'), findsNothing);
     });

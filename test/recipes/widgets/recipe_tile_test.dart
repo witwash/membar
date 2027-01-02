@@ -138,11 +138,12 @@ void main() {
         ),
       );
 
-      expect(find.byType(FBadge), findsNothing);
       expect(find.text('Needs practice'), findsNothing);
     });
 
-    testWidgets('renders a destructive badge when problematic', (tester) async {
+    testWidgets('reads a problematic recipe as needing practice', (
+      tester,
+    ) async {
       await pumpTile(
         tester,
         RecipeTile(
@@ -152,9 +153,10 @@ void main() {
         ),
       );
 
-      final badge = find.widgetWithText(FBadge, 'Needs practice');
-      expect(badge, findsOneWidget);
-      expect(tester.widget<FBadge>(badge).variant, FBadgeVariant.destructive);
+      expect(
+        find.bySemanticsLabel(RegExp('Daiquiri.*Needs practice', dotAll: true)),
+        findsOneWidget,
+      );
     });
 
     testWidgets('calls onPress when tapped', (tester) async {

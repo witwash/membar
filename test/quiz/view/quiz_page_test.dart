@@ -1,7 +1,6 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:forui/forui.dart';
 import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/quiz/quiz.dart';
@@ -108,7 +107,7 @@ void main() {
       await openQuiz(tester, settle: false);
 
       expect(find.byType(QuizPage), findsOneWidget);
-      expect(find.byType(FProgress), findsOneWidget);
+      expect(findLoading(), findsOneWidget);
       expect(find.byType(QuizView), findsNothing);
       expect(inToast('That item no longer exists.'), findsNothing);
     });
