@@ -30,7 +30,11 @@ class QuizView extends StatelessWidget {
         header: FHeader.nested(
           title: Text(l10n.quizTitle),
           prefixes: [
-            FHeaderAction.back(onPress: () => Navigator.of(context).maybePop()),
+            LuiIconButton(
+              icon: LuiIcons.arrowLeft,
+              semanticLabel: l10n.backLabel,
+              onPressed: () => Navigator.of(context).maybePop(),
+            ),
           ],
         ),
         // The scaffold pads the sides but not the bottom, so without this
@@ -116,25 +120,29 @@ class _PassState extends State<_Pass> {
         Expanded(
           child: QuizCard(key: _card, recipe: widget.recipe, flipped: flipped),
         ),
-        Row(
-          spacing: LuiSpacing.spacing100,
-          children: [
-            Expanded(
-              child: FButton(
-                variant: FButtonVariant.outline,
-                prefix: const Icon(LuiIcons.x),
-                onPress: flipped ? () => _grade(remembered: false) : null,
-                child: Text(l10n.quizForgotLabel),
+        // Keeps the two buttons level when a narrow phone wraps one label.
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: LuiSpacing.spacing100,
+            children: [
+              Expanded(
+                child: LuiButton(
+                  label: l10n.quizForgotLabel,
+                  variant: LuiButtonVariant.secondary,
+                  icon: LuiIcons.x,
+                  onPressed: flipped ? () => _grade(remembered: false) : null,
+                ),
               ),
-            ),
-            Expanded(
-              child: FButton(
-                prefix: const Icon(LuiIcons.check),
-                onPress: flipped ? () => _grade(remembered: true) : null,
-                child: Text(l10n.quizRememberedLabel),
+              Expanded(
+                child: LuiButton(
+                  label: l10n.quizRememberedLabel,
+                  icon: LuiIcons.check,
+                  onPressed: flipped ? () => _grade(remembered: true) : null,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ],
     );

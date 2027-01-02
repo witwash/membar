@@ -145,14 +145,12 @@ class DefaultUnitField extends StatelessWidget {
                   onChange: (unit) => controller.standardUnit = unit,
                 ),
               ),
-            FButton(
-              variant: FButtonVariant.ghost,
-              onPress: locked ? null : controller.toggleCustom,
-              child: Text(
-                showCustom
-                    ? l10n.defaultUnitStandardLabel
-                    : l10n.defaultUnitCustomLabel,
-              ),
+            LuiButton(
+              label: showCustom
+                  ? l10n.defaultUnitStandardLabel
+                  : l10n.defaultUnitCustomLabel,
+              variant: LuiButtonVariant.ghost,
+              onPressed: locked ? null : controller.toggleCustom,
             ),
           ],
         );

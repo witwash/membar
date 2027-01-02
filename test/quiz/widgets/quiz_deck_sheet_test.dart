@@ -2,6 +2,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/app/app.dart';
 import 'package:membar/quiz/quiz.dart';
@@ -74,9 +75,9 @@ void main() {
     Future<void> openSheet(WidgetTester tester) async {
       await tester.pumpApp(
         Builder(
-          builder: (context) => FButton(
-            onPress: () => showQuizDeckSheet(context, bloc: recipesBloc),
-            child: const Text('Open'),
+          builder: (context) => LuiButton(
+            label: 'Open',
+            onPressed: () => showQuizDeckSheet(context, bloc: recipesBloc),
           ),
         ),
         recipesBloc: recipesBloc,
@@ -90,7 +91,6 @@ void main() {
     final tagSelect = find.byWidgetPredicate(
       (widget) => widget is FSelect<String?>,
     );
-    final startButton = find.widgetWithText(FButton, 'Start');
 
     /// The ids of the deck the sheet sent the router to a quiz of.
     List<String> quizzedIds() {
@@ -161,7 +161,7 @@ void main() {
       expect(countIn(tester, 'All'), '12 recipes');
       expect(find.text('Any tag'), findsOneWidget);
 
-      await tester.tap(startButton);
+      await tester.tap(findButton('Start'));
       await tester.pumpAndSettle();
 
       expect(quizzedIds(), unorderedEquals(idsOf(recipes)));
@@ -215,7 +215,7 @@ void main() {
         tester.widget<FSelectTile<QuizDeckMode>>(modeRow('All')).value,
         QuizDeckMode.all,
       );
-      expect(tester.widget<FButton>(startButton).onPress, isNotNull);
+      expect(tester.isButtonEnabled('Start'), isTrue);
     });
 
     testWidgets('disables Start when the chosen deck is empty', (tester) async {
@@ -225,7 +225,7 @@ void main() {
       await pickTag(tester, 'Rum');
       await pickMode(tester, 'Problematic');
 
-      expect(tester.widget<FButton>(startButton).onPress, isNull);
+      expect(tester.isButtonEnabled('Start'), isFalse);
       expect(find.text('Start'), findsOneWidget);
     });
 
@@ -280,7 +280,7 @@ void main() {
         await openSheet(tester);
 
         await pickMode(tester, label);
-        await tester.tap(startButton);
+        await tester.tap(findButton('Start'));
         await tester.pumpAndSettle();
 
         expect(quizzedIds(), unorderedEquals(idsOf(deck)));
@@ -295,7 +295,7 @@ void main() {
 
       await pickTag(tester, 'Gin');
       await pickMode(tester, 'Never quizzed');
-      await tester.tap(startButton);
+      await tester.tap(findButton('Start'));
       await tester.pumpAndSettle();
 
       expect(find.byType(QuizDeckSheet), findsNothing);

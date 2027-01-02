@@ -106,14 +106,14 @@ class _IngredientEditorSheetState extends State<IngredientEditorSheet> {
                   validator: _validateName,
                 ),
                 DefaultUnitField(controller: _unitController),
-                FButton(
-                  onPress: saving ? null : _save,
-                  child: Text(l10n.ingredientEditSaveLabel),
+                LuiButton(
+                  label: l10n.ingredientEditSaveLabel,
+                  onPressed: saving ? null : _save,
                 ),
-                FButton(
-                  variant: FButtonVariant.outline,
-                  onPress: () => Navigator.of(context).pop(),
-                  child: Text(l10n.ingredientEditCancelLabel),
+                LuiButton(
+                  label: l10n.ingredientEditCancelLabel,
+                  variant: LuiButtonVariant.secondary,
+                  onPressed: () => Navigator.of(context).pop(),
                 ),
               ],
             ),

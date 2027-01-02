@@ -85,10 +85,10 @@ class OptionRowField extends StatelessWidget {
             control: FTextFieldControl.managed(controller: controllers.text),
           ),
         ),
-        FButton.icon(
-          onPress: onRemove,
-          semanticsLabel: l10n.fieldEditorRemoveOptionLabel(number),
-          child: const Icon(LuiIcons.x),
+        LuiIconButton(
+          icon: LuiIcons.x,
+          semanticLabel: l10n.fieldEditorRemoveOptionLabel(number),
+          onPressed: onRemove,
         ),
       ],
     );

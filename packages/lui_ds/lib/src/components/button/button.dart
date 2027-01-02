@@ -37,6 +37,7 @@ class LuiButton extends StatelessWidget {
     this.icon,
     this.block = false,
     this.busyLabel,
+    this.focusNode,
     this.statesController,
     super.key,
   });
@@ -67,6 +68,9 @@ class LuiButton extends StatelessWidget {
   /// ```
   final String? busyLabel;
 
+  /// See [LuiInteractive.focusNode].
+  final FocusNode? focusNode;
+
   /// See [LuiInteractive.statesController].
   final WidgetStatesController? statesController;
 
@@ -84,6 +88,7 @@ class LuiButton extends StatelessWidget {
     return LuiInteractive(
       onPressed: onPressed,
       busy: busyLabel != null,
+      focusNode: focusNode,
       statesController: statesController,
       builder: (context, states) => Opacity(
         opacity: states.contains(WidgetState.disabled)

@@ -103,8 +103,9 @@ void main() {
     }) async {
       await tester.pumpApp(
         Builder(
-          builder: (context) => FButton(
-            onPress: () => Navigator.of(context).push(
+          builder: (context) => LuiButton(
+            label: 'Open',
+            onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => BlocProvider(
                   create: (context) => RecipeCoverCubit(
@@ -118,7 +119,6 @@ void main() {
                 ),
               ),
             ),
-            child: const Text('Open'),
           ),
         ),
         recipesBloc: recipesBloc,
@@ -663,7 +663,7 @@ void main() {
         testWidgets('does not open the editor dirty', (tester) async {
           await pushEditor(tester, recipe: martini);
 
-          await tester.tap(find.byType(FHeaderAction).first);
+          await tester.tap(findButton(tester.l10n.backLabel));
           await tester.pumpAndSettle();
 
           expect(find.text('Discard changes?'), findsNothing);
@@ -692,7 +692,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(IngredientCreateSheet), findsNothing);
-        await tester.tap(find.byType(FHeaderAction).first);
+        await tester.tap(findButton(tester.l10n.backLabel));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Discard'));
         await tester.pumpAndSettle();
@@ -923,7 +923,7 @@ void main() {
 
     group('leaving the editor', () {
       Future<void> tapBack(WidgetTester tester) async {
-        await tester.tap(find.byType(FHeaderAction).first);
+        await tester.tap(findButton(tester.l10n.backLabel));
         await tester.pumpAndSettle();
       }
 
@@ -1003,8 +1003,9 @@ void main() {
         whenListen(coverCubit, coverStates.stream, initialState: cover);
         await tester.pumpApp(
           Builder(
-            builder: (context) => FButton(
-              onPress: () => Navigator.of(context).push(
+            builder: (context) => LuiButton(
+              label: 'Open',
+              onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => BlocProvider<RecipeCoverCubit>.value(
                     value: coverCubit,
@@ -1015,7 +1016,6 @@ void main() {
                   ),
                 ),
               ),
-              child: const Text('Open'),
             ),
           ),
           recipesBloc: recipesBloc,
@@ -1034,18 +1034,10 @@ void main() {
           .path;
 
       bool saveEnabled(WidgetTester tester) =>
-          tester
-              .widget<FHeaderAction>(
-                find.ancestor(
-                  of: find.byIcon(LuiIcons.check),
-                  matching: find.byType(FHeaderAction),
-                ),
-              )
-              .onPress !=
-          null;
+          tester.isButtonEnabled(tester.l10n.recipeEditorSaveLabel);
 
       Future<void> tapBack(WidgetTester tester) async {
-        await tester.tap(find.byType(FHeaderAction).first);
+        await tester.tap(findButton(tester.l10n.backLabel));
         await tester.pumpAndSettle();
       }
 

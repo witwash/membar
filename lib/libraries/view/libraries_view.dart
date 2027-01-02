@@ -36,13 +36,17 @@ class _LibrariesViewState extends State<LibrariesView> {
       header: FHeader.nested(
         title: Text(l10n.librariesTitle),
         prefixes: [
-          FHeaderAction.back(onPress: () => Navigator.of(context).pop()),
+          LuiIconButton(
+            icon: LuiIcons.arrowLeft,
+            semanticLabel: l10n.backLabel,
+            onPressed: () => Navigator.of(context).pop(),
+          ),
         ],
         suffixes: [
-          FHeaderAction(
-            icon: const Icon(LuiIcons.plus),
-            semanticsLabel: l10n.librariesAddLabel,
-            onPress: _edit,
+          LuiIconButton(
+            icon: LuiIcons.plus,
+            semanticLabel: l10n.librariesAddLabel,
+            onPressed: _edit,
           ),
         ],
       ),
@@ -61,17 +65,15 @@ class _LibrariesViewState extends State<LibrariesView> {
             suffix: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                FButton.icon(
-                  variant: FButtonVariant.ghost,
-                  semanticsLabel: l10n.librariesRenameLabel(library.name),
-                  onPress: () => _edit(library),
-                  child: const Icon(LuiIcons.pencilSimple),
+                TileIconButton(
+                  icon: LuiIcons.pencilSimple,
+                  semanticLabel: l10n.librariesRenameLabel(library.name),
+                  onPressed: () => _edit(library),
                 ),
-                FButton.icon(
-                  variant: FButtonVariant.ghost,
-                  semanticsLabel: l10n.librariesDeleteLabel(library.name),
-                  onPress: () => _delete(library),
-                  child: const Icon(LuiIcons.trash),
+                TileIconButton(
+                  icon: LuiIcons.trash,
+                  semanticLabel: l10n.librariesDeleteLabel(library.name),
+                  onPressed: () => _delete(library),
                 ),
               ],
             ),

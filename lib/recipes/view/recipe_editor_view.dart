@@ -148,15 +148,17 @@ class _RecipeEditorViewState extends State<RecipeEditorView> {
               adding ? l10n.recipeEditorNewTitle : l10n.recipeEditorEditTitle,
             ),
             prefixes: [
-              FHeaderAction.back(
-                onPress: () => Navigator.of(context).maybePop(),
+              LuiIconButton(
+                icon: LuiIcons.arrowLeft,
+                semanticLabel: l10n.backLabel,
+                onPressed: () => Navigator.of(context).maybePop(),
               ),
             ],
             suffixes: [
-              FHeaderAction(
-                icon: const Icon(LuiIcons.check),
-                semanticsLabel: l10n.recipeEditorSaveLabel,
-                onPress: saving || picking ? null : _save,
+              LuiIconButton(
+                icon: LuiIcons.check,
+                semanticLabel: l10n.recipeEditorSaveLabel,
+                onPressed: saving || picking ? null : _save,
               ),
             ],
           ),
@@ -443,11 +445,11 @@ class _IngredientsSection extends StatelessWidget {
             ingredientLibraryId: ingredientLibraryId,
             onRemove: () => onRemove(index),
           ),
-        FButton(
-          variant: FButtonVariant.outline,
-          prefix: const Icon(LuiIcons.plus),
-          onPress: onAdd,
-          child: Text(l10n.recipeEditorAddIngredientLabel),
+        LuiButton(
+          label: l10n.recipeEditorAddIngredientLabel,
+          variant: LuiButtonVariant.secondary,
+          icon: LuiIcons.plus,
+          onPressed: onAdd,
         ),
       ],
     );
@@ -481,11 +483,11 @@ class _StepsSection extends StatelessWidget {
             controllers: row,
             onRemove: () => onRemove(index),
           ),
-        FButton(
-          variant: FButtonVariant.outline,
-          prefix: const Icon(LuiIcons.plus),
-          onPress: onAdd,
-          child: Text(l10n.recipeEditorAddStepLabel),
+        LuiButton(
+          label: l10n.recipeEditorAddStepLabel,
+          variant: LuiButtonVariant.secondary,
+          icon: LuiIcons.plus,
+          onPressed: onAdd,
         ),
       ],
     );
@@ -533,10 +535,10 @@ class _TagsSection extends StatelessWidget {
                 onSubmit: (_) => onAdd(),
               ),
             ),
-            FButton(
-              variant: FButtonVariant.outline,
-              onPress: onAdd,
-              child: Text(l10n.recipeEditorAddTagLabel),
+            LuiButton(
+              label: l10n.recipeEditorAddTagLabel,
+              variant: LuiButtonVariant.secondary,
+              onPressed: onAdd,
             ),
           ],
         ),

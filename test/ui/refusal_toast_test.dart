@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/ui/ui.dart';
 
 import '../helpers/helpers.dart';
@@ -12,13 +13,13 @@ void main() {
     Future<void> raise(WidgetTester tester) async {
       await tester.pumpApp(
         Builder(
-          builder: (context) => FButton(
-            onPress: () => entry = showRefusalToast(
+          builder: (context) => LuiButton(
+            label: 'Raise',
+            onPressed: () => entry = showRefusalToast(
               context,
               title: 'Nope',
               description: 'Here is why.',
             ),
-            child: const Text('Raise'),
           ),
         ),
       );
@@ -38,9 +39,9 @@ void main() {
     ) async {
       await tester.pumpApp(
         Builder(
-          builder: (context) => FButton(
-            onPress: () => showRefusalToast(context, title: 'Nope'),
-            child: const Text('Raise'),
+          builder: (context) => LuiButton(
+            label: 'Raise',
+            onPressed: () => showRefusalToast(context, title: 'Nope'),
           ),
         ),
       );

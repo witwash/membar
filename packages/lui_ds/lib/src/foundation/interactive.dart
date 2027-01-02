@@ -31,6 +31,7 @@ class LuiInteractive extends StatefulWidget {
     required this.builder,
     this.busy = false,
     this.semanticLabel,
+    this.focusNode,
     this.statesController,
     super.key,
   });
@@ -51,6 +52,10 @@ class LuiInteractive extends StatefulWidget {
   /// visual.
   final String? semanticLabel;
 
+  /// Holds the keyboard focus, for a caller that needs to move it here. The
+  /// caller disposes it.
+  final FocusNode? focusNode;
+
   /// Holds the states, for a caller that needs to read or set them, such as
   /// the gallery.
   final WidgetStatesController? statesController;
@@ -60,12 +65,15 @@ class LuiInteractive extends StatefulWidget {
 }
 
 class _LuiInteractiveState extends State<LuiInteractive> {
-  final _focusNode = FocusNode();
+  FocusNode? _ownFocusNode;
   WidgetStatesController? _ownController;
   bool _takingFocusFromClick = false;
 
   WidgetStatesController get _states =>
       widget.statesController ?? (_ownController ??= WidgetStatesController());
+
+  FocusNode get _focusNode =>
+      widget.focusNode ?? (_ownFocusNode ??= FocusNode());
 
   bool get _enabled => widget.onPressed != null && !widget.busy;
 
@@ -94,7 +102,7 @@ class _LuiInteractiveState extends State<LuiInteractive> {
 
   @override
   void dispose() {
-    _focusNode.dispose();
+    _ownFocusNode?.dispose();
     _ownController?.dispose();
     super.dispose();
   }

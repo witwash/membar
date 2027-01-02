@@ -132,18 +132,16 @@ class _LibraryEditorSheetState extends State<LibraryEditorSheet> {
                       ),
                     ),
                   ),
-                FButton(
-                  onPress: saving ? null : _save,
-                  child: Text(
-                    creating
-                        ? l10n.libraryEditorCreateLabel
-                        : l10n.libraryEditorSaveLabel,
-                  ),
+                LuiButton(
+                  label: creating
+                      ? l10n.libraryEditorCreateLabel
+                      : l10n.libraryEditorSaveLabel,
+                  onPressed: saving ? null : _save,
                 ),
-                FButton(
-                  variant: FButtonVariant.outline,
-                  onPress: () => Navigator.of(context).pop(),
-                  child: Text(l10n.libraryEditorCancelLabel),
+                LuiButton(
+                  label: l10n.libraryEditorCancelLabel,
+                  variant: LuiButtonVariant.secondary,
+                  onPressed: () => Navigator.of(context).pop(),
                 ),
               ],
             ),

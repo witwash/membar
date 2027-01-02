@@ -119,13 +119,7 @@ void main() {
           tester.widget<FSelect<StandardUnit>>(standardUnitSelect).enabled,
           isFalse,
         );
-        final toggle = tester.widget<FButton>(
-          find.ancestor(
-            of: find.text('Custom…'),
-            matching: find.byType(FButton),
-          ),
-        );
-        expect(toggle.onPress, isNull);
+        expect(tester.isButtonEnabled('Custom…'), isFalse);
       });
 
       testWidgets('shows a locked custom unit in a disabled field', (

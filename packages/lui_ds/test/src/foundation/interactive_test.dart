@@ -22,11 +22,13 @@ void main() {
       bool enabled = true,
       bool busy = false,
       String? semanticLabel,
+      FocusNode? focusNode,
       WidgetStatesController? statesController,
     }) => LuiInteractive(
       onPressed: enabled ? press : null,
       busy: busy,
       semanticLabel: semanticLabel,
+      focusNode: focusNode,
       statesController: statesController,
       builder: (context, current) {
         states = {...current};
@@ -263,6 +265,29 @@ void main() {
 
       expect(presses, equals(1));
       expect(field.hasPrimaryFocus, isTrue);
+    });
+
+    testWidgets('takes the focus through its focusNode', (tester) async {
+      final node = FocusNode();
+      addTearDown(node.dispose);
+      await tester.pumpLui(buildSubject(focusNode: node));
+
+      node.requestFocus();
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+
+      expect(presses, equals(1));
+    });
+
+    testWidgets('leaves its focusNode usable once it is gone', (tester) async {
+      final node = FocusNode();
+      addTearDown(node.dispose);
+      await tester.pumpLui(buildSubject(focusNode: node));
+
+      await tester.pumpLui(const SizedBox());
+
+      // A disposed node throws here.
+      expect(() => node.addListener(() {}), returnsNormally);
     });
 
     group('disabled', () {

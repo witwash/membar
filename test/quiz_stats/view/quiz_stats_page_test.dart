@@ -1,6 +1,7 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -155,11 +156,11 @@ void main() {
       when(() => quizStatsBloc.state).thenReturn(const QuizStatsState());
       await tester.pumpApp(
         Builder(
-          builder: (context) => FButton(
-            onPress: () => Navigator.of(context).push(
+          builder: (context) => LuiButton(
+            label: 'Open',
+            onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(builder: (_) => const QuizStatsPage()),
             ),
-            child: const Text('Open'),
           ),
         ),
         recipesBloc: recipesBloc,
@@ -170,7 +171,7 @@ void main() {
 
       expect(find.byType(QuizStatsPage), findsOneWidget);
 
-      await tester.tap(find.byType(FHeaderAction));
+      await tester.tap(findButton(tester.l10n.backLabel));
       await tester.pumpAndSettle();
 
       expect(find.byType(QuizStatsPage), findsNothing);

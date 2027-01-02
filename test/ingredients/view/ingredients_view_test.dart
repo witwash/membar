@@ -4,6 +4,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/ingredients/ingredients.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -210,8 +211,9 @@ void main() {
       whenListen(recipesBloc, states.stream, initialState: loaded);
       await tester.pumpApp(
         Builder(
-          builder: (context) => FButton(
-            onPress: () => Navigator.of(context).push(
+          builder: (context) => LuiButton(
+            label: 'Open',
+            onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => BlocProvider.value(
                   value: recipesBloc,
@@ -219,7 +221,6 @@ void main() {
                 ),
               ),
             ),
-            child: const Text('Open'),
           ),
         ),
         recipesBloc: recipesBloc,
@@ -227,7 +228,7 @@ void main() {
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byType(FHeaderAction));
+      await tester.tap(findButton(tester.l10n.backLabel));
       await tester.pumpAndSettle();
 
       expect(find.byType(IngredientsView), findsNothing);

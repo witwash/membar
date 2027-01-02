@@ -40,15 +40,15 @@ Future<bool> showConfirmDialog({
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: LuiSpacing.spacing100,
               children: [
-                FButton(
-                  variant: FButtonVariant.destructive,
-                  onPress: () => Navigator.of(dialogContext).pop(true),
-                  child: Text(confirmLabel),
+                LuiButton(
+                  label: confirmLabel,
+                  variant: LuiButtonVariant.destructive,
+                  onPressed: () => Navigator.of(dialogContext).pop(true),
                 ),
-                FButton(
-                  variant: FButtonVariant.outline,
-                  onPress: () => Navigator.of(dialogContext).pop(false),
-                  child: Text(cancelLabel),
+                LuiButton(
+                  label: cancelLabel,
+                  variant: LuiButtonVariant.secondary,
+                  onPressed: () => Navigator.of(dialogContext).pop(false),
                 ),
               ],
             ),

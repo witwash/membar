@@ -61,18 +61,22 @@ class _RecipeDetailsViewState extends State<RecipeDetailsView> {
         header: FHeader.nested(
           title: Text(recipe.name),
           prefixes: [
-            FHeaderAction.back(onPress: () => Navigator.of(context).pop()),
+            LuiIconButton(
+              icon: LuiIcons.arrowLeft,
+              semanticLabel: l10n.backLabel,
+              onPressed: () => Navigator.of(context).pop(),
+            ),
           ],
           suffixes: [
-            FHeaderAction(
-              icon: const Icon(LuiIcons.pencilSimple),
-              semanticsLabel: l10n.recipeEditLabel,
-              onPress: () => RecipeEditRoute(recipeId: recipe.id).go(context),
+            LuiIconButton(
+              icon: LuiIcons.pencilSimple,
+              semanticLabel: l10n.recipeEditLabel,
+              onPressed: () => RecipeEditRoute(recipeId: recipe.id).go(context),
             ),
-            FHeaderAction(
-              icon: const Icon(LuiIcons.trash),
-              semanticsLabel: l10n.recipeDeleteLabel,
-              onPress: () => unawaited(_delete(recipe)),
+            LuiIconButton(
+              icon: LuiIcons.trash,
+              semanticLabel: l10n.recipeDeleteLabel,
+              onPressed: () => unawaited(_delete(recipe)),
             ),
           ],
         ),

@@ -4,7 +4,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/quiz/quiz.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -107,8 +107,9 @@ void main() {
       mockState(state);
       await tester.pumpApp(
         Builder(
-          builder: (context) => FButton(
-            onPress: () => Navigator.of(context).push(
+          builder: (context) => LuiButton(
+            label: 'Open',
+            onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => BlocProvider.value(
                   value: quizBloc,
@@ -116,7 +117,6 @@ void main() {
                 ),
               ),
             ),
-            child: const Text('Open'),
           ),
         ),
         recipesBloc: recipesBloc,
@@ -126,14 +126,9 @@ void main() {
     }
 
     Future<void> pressBack(WidgetTester tester) async {
-      await tester.tap(find.byType(FHeaderAction).first);
+      await tester.tap(findButton(tester.l10n.backLabel));
       await tester.pumpAndSettle();
     }
-
-    FButton buttonLabelled(WidgetTester tester, String label) =>
-        tester.widget<FButton>(
-          find.ancestor(of: find.text(label), matching: find.byType(FButton)),
-        );
 
     testWidgets('shows the title and the card on top of the deck', (
       tester,
@@ -159,8 +154,8 @@ void main() {
       testWidgets('are disabled before the flip', (tester) async {
         await pumpView(tester, fresh);
 
-        expect(buttonLabelled(tester, "Didn't remember").onPress, isNull);
-        expect(buttonLabelled(tester, 'Remembered').onPress, isNull);
+        expect(tester.isButtonEnabled("Didn't remember"), isFalse);
+        expect(tester.isButtonEnabled('Remembered'), isFalse);
       });
 
       testWidgets('grade the flipped card as not remembered', (tester) async {
@@ -191,6 +186,16 @@ void main() {
             .called(1);
       });
 
+      testWidgets('stay the same height when one label wraps', (tester) async {
+        tester.view.physicalSize = const Size(360, 720) * 3;
+        addTearDown(tester.view.reset);
+        await pumpView(tester, flipped);
+
+        final height = tester.getSize(findButton("Didn't remember")).height;
+        expect(height, greaterThan(LuiTapTarget.minDimension));
+        expect(tester.getSize(findButton('Remembered')).height, equals(height));
+      });
+
       testWidgets('keep clear of the bottom safe area', (tester) async {
         tester.view.padding = const FakeViewPadding(bottom: 102);
         addTearDown(tester.view.resetPadding);
@@ -200,7 +205,7 @@ void main() {
             tester.view.physicalSize.height / tester.view.devicePixelRatio;
         final bottomInset = 102 / tester.view.devicePixelRatio;
         expect(
-          tester.getBottomLeft(find.byType(FButton).last).dy,
+          tester.getBottomLeft(findButton('Remembered')).dy,
           lessThanOrEqualTo(screenBottom - bottomInset),
         );
       });

@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/app/app.dart';
 import 'package:membar/quiz/quiz.dart';
 import 'package:membar/quiz_stats/quiz_stats.dart';
@@ -356,7 +358,7 @@ void main() {
       );
       await pumpView(tester);
 
-      await tester.tap(find.widgetWithText(FButton, 'Add recipe'));
+      await tester.tap(find.text('Add recipe'));
       await tester.pumpAndSettle();
 
       verify(
@@ -380,7 +382,7 @@ void main() {
       );
       await pumpView(tester);
 
-      expect(find.widgetWithText(FButton, 'Add recipe'), findsNothing);
+      expect(find.text('Add recipe'), findsNothing);
     });
 
     testWidgets('shows a newly saved recipe without a restart', (tester) async {
@@ -431,7 +433,7 @@ void main() {
     });
 
     group('quiz', () {
-      final quizButton = find.widgetWithText(FButton, 'Quiz');
+      final quizButton = findButton('Quiz');
 
       testWidgets('offers no Quiz button on an empty library', (tester) async {
         mockState(
@@ -444,6 +446,30 @@ void main() {
         await pumpView(tester);
 
         expect(quizButton, findsNothing);
+      });
+
+      testWidgets('puts something opaque behind the floating Quiz button', (
+        tester,
+      ) async {
+        mockState(
+          RecipesState(
+            status: RecipesStatus.success,
+            libraries: [cocktailsLibrary],
+            recipes: [negroni],
+            activeLibraryId: cocktailsLibrary.id,
+          ),
+        );
+        await pumpView(tester);
+
+        final backing = tester.widget<DecoratedBox>(
+          find
+              .ancestor(
+                of: find.widgetWithText(LuiButton, 'Quiz'),
+                matching: find.byType(DecoratedBox),
+              )
+              .first,
+        );
+        expect((backing.decoration as BoxDecoration).color?.a, equals(1));
       });
 
       testWidgets('offers the Quiz button once the library has recipes', (
@@ -545,9 +571,7 @@ void main() {
         );
         await pumpView(tester);
 
-        await tester.tap(
-          find.widgetWithText(FButton, 'Browse starter recipes'),
-        );
+        await tester.tap(find.text('Browse starter recipes'));
         await tester.pumpAndSettle();
 
         expectCatalogPushed(cocktailsLibrary);
@@ -592,10 +616,7 @@ void main() {
         );
         await pumpView(tester);
 
-        expect(
-          find.widgetWithText(FButton, 'Browse starter recipes'),
-          findsNothing,
-        );
+        expect(find.text('Browse starter recipes'), findsNothing);
       });
 
       testWidgets('offers no catalog in a library without a template', (
@@ -612,7 +633,7 @@ void main() {
 
         expect(find.bySemanticsLabel('Browse starter recipes'), findsNothing);
         expect(find.text('Browse starter recipes'), findsNothing);
-        expect(find.widgetWithText(FButton, 'Add recipe'), findsOneWidget);
+        expect(find.widgetWithText(LuiButton, 'Add recipe'), findsOneWidget);
       });
     });
   });

@@ -165,14 +165,14 @@ class _IngredientCreateSheetState extends State<IngredientCreateSheet> {
                     );
                   },
                 ),
-                FButton(
-                  onPress: saving ? null : _save,
-                  child: Text(l10n.ingredientCreateSaveLabel),
+                LuiButton(
+                  label: l10n.ingredientCreateSaveLabel,
+                  onPressed: saving ? null : _save,
                 ),
-                FButton(
-                  variant: FButtonVariant.outline,
-                  onPress: () => Navigator.of(context).pop(),
-                  child: Text(l10n.ingredientCreateCancelLabel),
+                LuiButton(
+                  label: l10n.ingredientCreateCancelLabel,
+                  variant: LuiButtonVariant.secondary,
+                  onPressed: () => Navigator.of(context).pop(),
                 ),
               ],
             ),

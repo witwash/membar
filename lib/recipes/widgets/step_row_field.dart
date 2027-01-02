@@ -65,10 +65,10 @@ class StepRowField extends StatelessWidget {
             maxLines: 3,
           ),
         ),
-        FButton.icon(
-          onPress: onRemove,
-          semanticsLabel: l10n.recipeEditorRemoveStepLabel,
-          child: const Icon(LuiIcons.x),
+        LuiIconButton(
+          icon: LuiIcons.x,
+          semanticLabel: l10n.recipeEditorRemoveStepLabel,
+          onPressed: onRemove,
         ),
       ],
     );

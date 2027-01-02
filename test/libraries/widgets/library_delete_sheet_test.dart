@@ -4,6 +4,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/libraries/libraries.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -55,9 +56,9 @@ void main() {
     Future<void> openSheet(WidgetTester tester, Library library) async {
       await tester.pumpApp(
         Builder(
-          builder: (context) => FButton(
-            onPress: () => LibraryDeleteSheet.show(context, library: library),
-            child: const Text('Open'),
+          builder: (context) => LuiButton(
+            label: 'Open',
+            onPressed: () => LibraryDeleteSheet.show(context, library: library),
           ),
         ),
         recipesBloc: recipesBloc,
@@ -74,10 +75,6 @@ void main() {
 
     void expectNothingDeleted() => verifyNever(
       () => recipesBloc.add(any(that: isA<RecipesLibraryDeleted>())),
-    );
-
-    FButton deleteButton(WidgetTester tester) => tester.widget<FButton>(
-      find.ancestor(of: find.text('Delete'), matching: find.byType(FButton)),
     );
 
     Future<void> emit(WidgetTester tester, RecipesMutationStatus status) async {
@@ -244,7 +241,7 @@ void main() {
         await tap(tester, 'Delete');
         await emit(tester, RecipesMutationStatus.loading);
 
-        expect(deleteButton(tester).onPress, isNull);
+        expect(tester.isButtonEnabled('Delete'), isFalse);
       });
 
       testWidgets('ignores a success it did not start', (tester) async {
@@ -265,7 +262,7 @@ void main() {
 
         expect(find.byType(LibraryDeleteSheet), findsOneWidget);
         expect(find.text('Your library could not be deleted.'), findsOneWidget);
-        expect(deleteButton(tester).onPress, isNotNull);
+        expect(tester.isButtonEnabled('Delete'), isTrue);
       });
 
       testWidgets('clears the banner when the delete is retried', (

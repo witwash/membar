@@ -33,7 +33,11 @@ class QuizStatsPage extends StatelessWidget {
       header: FHeader.nested(
         title: Text(l10n.quizStatsTitle),
         prefixes: [
-          FHeaderAction.back(onPress: () => Navigator.of(context).pop()),
+          LuiIconButton(
+            icon: LuiIcons.arrowLeft,
+            semanticLabel: l10n.backLabel,
+            onPressed: () => Navigator.of(context).pop(),
+          ),
         ],
       ),
       child: ListView(

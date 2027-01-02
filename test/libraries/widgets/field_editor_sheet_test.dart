@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:leak_tracker_flutter_testing/leak_tracker_flutter_testing.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/libraries/libraries.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -56,13 +57,13 @@ void main() {
       );
       await tester.pumpApp(
         Builder(
-          builder: (context) => FButton(
-            onPress: () => FieldEditorSheet.show(
+          builder: (context) => LuiButton(
+            label: 'Open',
+            onPressed: () => FieldEditorSheet.show(
               context,
               library: library ?? cocktailsLibrary,
               field: field,
             ),
-            child: const Text('Open'),
           ),
         ),
         recipesBloc: recipesBloc,
@@ -689,13 +690,7 @@ void main() {
         await tap(tester, 'Save field');
         await emit(tester, RecipesMutationStatus.loading);
 
-        final save = tester.widget<FButton>(
-          find.ancestor(
-            of: find.text('Save field'),
-            matching: find.byType(FButton),
-          ),
-        );
-        expect(save.onPress, isNull);
+        expect(tester.isButtonEnabled('Save field'), isFalse);
       });
 
       testWidgets('ignores a success it did not start', (tester) async {

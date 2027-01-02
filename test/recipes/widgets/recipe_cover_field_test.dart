@@ -54,12 +54,6 @@ void main() {
       );
     }
 
-    Finder button(String label) =>
-        find.ancestor(of: find.text(label), matching: find.byType(FButton));
-
-    bool isEnabled(WidgetTester tester, String label) =>
-        tester.widget<FButton>(button(label)).onPress != null;
-
     String? previewPath(WidgetTester tester) =>
         tester.widget<RecipeImage>(find.byType(RecipeImage)).path;
 
@@ -148,10 +142,10 @@ void main() {
       coverStates.add(const RecipeCoverState());
       await tester.pumpAndSettle();
 
-      final addPhoto = tester.widget<FButton>(
-        button(tester.l10n.recipeEditorPhotoAdd),
+      expect(
+        tester.getSemantics(findButton(tester.l10n.recipeEditorPhotoAdd)),
+        isSemantics(isFocused: true),
       );
-      expect(addPhoto.focusNode!.hasFocus, isTrue);
     });
 
     testWidgets('announces a newly picked photo', (tester) async {
@@ -195,9 +189,9 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(
-        tester.getTopLeft(button(tester.l10n.recipeEditorPhotoRemove)).dy,
+        tester.getTopLeft(findButton(tester.l10n.recipeEditorPhotoRemove)).dy,
         greaterThan(
-          tester.getTopLeft(button(tester.l10n.recipeEditorPhotoChange)).dy,
+          tester.getTopLeft(findButton(tester.l10n.recipeEditorPhotoChange)).dy,
         ),
       );
     });
@@ -215,8 +209,14 @@ void main() {
 
       expect(find.byType(FProgress), findsOneWidget);
       expect(find.byType(RecipeImage), findsNothing);
-      expect(isEnabled(tester, tester.l10n.recipeEditorPhotoChange), isFalse);
-      expect(isEnabled(tester, tester.l10n.recipeEditorPhotoRemove), isFalse);
+      expect(
+        tester.isButtonEnabled(tester.l10n.recipeEditorPhotoChange),
+        isFalse,
+      );
+      expect(
+        tester.isButtonEnabled(tester.l10n.recipeEditorPhotoRemove),
+        isFalse,
+      );
     });
 
     testWidgets('disables the buttons while the recipe saves', (tester) async {
@@ -229,8 +229,14 @@ void main() {
         ),
       );
 
-      expect(isEnabled(tester, tester.l10n.recipeEditorPhotoChange), isFalse);
-      expect(isEnabled(tester, tester.l10n.recipeEditorPhotoRemove), isFalse);
+      expect(
+        tester.isButtonEnabled(tester.l10n.recipeEditorPhotoChange),
+        isFalse,
+      );
+      expect(
+        tester.isButtonEnabled(tester.l10n.recipeEditorPhotoRemove),
+        isFalse,
+      );
     });
 
     testWidgets('keeps the buttons enabled while another mutation runs', (
@@ -245,8 +251,14 @@ void main() {
         ),
       );
 
-      expect(isEnabled(tester, tester.l10n.recipeEditorPhotoChange), isTrue);
-      expect(isEnabled(tester, tester.l10n.recipeEditorPhotoRemove), isTrue);
+      expect(
+        tester.isButtonEnabled(tester.l10n.recipeEditorPhotoChange),
+        isTrue,
+      );
+      expect(
+        tester.isButtonEnabled(tester.l10n.recipeEditorPhotoRemove),
+        isTrue,
+      );
     });
 
     testWidgets('explains refused access', (tester) async {
@@ -259,7 +271,7 @@ void main() {
         find.text(tester.l10n.recipeEditorPhotoAccessDenied),
         findsOneWidget,
       );
-      expect(isEnabled(tester, tester.l10n.recipeEditorPhotoAdd), isTrue);
+      expect(tester.isButtonEnabled(tester.l10n.recipeEditorPhotoAdd), isTrue);
     });
 
     testWidgets('reports any other failure', (tester) async {

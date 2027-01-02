@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:membar/starter_catalog/starter_catalog.dart';
@@ -119,13 +120,13 @@ void main() {
       final target = library ?? cocktailsLibrary;
       await tester.pumpApp(
         Builder(
-          builder: (context) => FButton(
-            onPress: () => Navigator.of(context).push(
+          builder: (context) => LuiButton(
+            label: 'Open',
+            onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => StarterCatalogPage(libraryId: target.id),
               ),
             ),
-            child: const Text('Open'),
           ),
         ),
         recipesBloc: recipesBloc,
@@ -140,11 +141,6 @@ void main() {
       await tester.tap(find.text(label).last);
       await tester.pumpAndSettle();
     }
-
-    FButton buttonLabelled(WidgetTester tester, String label) =>
-        tester.widget<FButton>(
-          find.ancestor(of: find.text(label), matching: find.byType(FButton)),
-        );
 
     final measureSelect = find.byWidgetPredicate(
       (widget) => widget is FSelect<MeasureSystem>,
@@ -266,7 +262,7 @@ void main() {
     testWidgets('counts selections the search hides', (tester) async {
       mockState(baseState);
       await openCatalog(tester);
-      expect(buttonLabelled(tester, 'Import').onPress, isNull);
+      expect(tester.isButtonEnabled('Import'), isFalse);
 
       await tap(tester, 'Negroni');
       await tester.enterText(searchField, 'daiq');
@@ -519,14 +515,27 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(buttonLabelled(tester, 'Import 1').onPress, isNull);
+      expect(tester.isButtonEnabled('Import 1'), isFalse);
+    });
+
+    testWidgets('fills the footer with the Import button', (tester) async {
+      mockState(baseState);
+      await openCatalog(tester);
+
+      expect(
+        tester.getSize(findButton('Import')).width,
+        equals(
+          tester.getSize(find.byType(FScaffold)).width -
+              2 * LuiSpacing.spacing200,
+        ),
+      );
     });
 
     testWidgets('pops from the back action', (tester) async {
       mockState(baseState);
       await openCatalog(tester);
 
-      await tester.tap(find.byType(FHeaderAction));
+      await tester.tap(findButton(tester.l10n.backLabel));
       await tester.pumpAndSettle();
 
       expect(find.byType(StarterCatalogPage), findsNothing);

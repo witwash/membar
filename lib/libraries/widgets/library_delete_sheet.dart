@@ -101,15 +101,15 @@ class _LibraryDeleteSheetState extends State<LibraryDeleteSheet> {
               Text(l10n.libraryDeleteRecipeCount(_recipeCount)),
               if (_ingredientLibraryName case final name?)
                 Text(l10n.libraryDeleteIngredientLibraryKept(name)),
-              FButton(
-                variant: FButtonVariant.destructive,
-                onPress: deleting ? null : _delete,
-                child: Text(l10n.libraryDeleteConfirmLabel),
+              LuiButton(
+                label: l10n.libraryDeleteConfirmLabel,
+                variant: LuiButtonVariant.destructive,
+                onPressed: deleting ? null : _delete,
               ),
-              FButton(
-                variant: FButtonVariant.outline,
-                onPress: () => Navigator.of(context).pop(),
-                child: Text(l10n.libraryDeleteCancelLabel),
+              LuiButton(
+                label: l10n.libraryDeleteCancelLabel,
+                variant: LuiButtonVariant.secondary,
+                onPressed: () => Navigator.of(context).pop(),
               ),
             ],
           ),

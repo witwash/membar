@@ -17,6 +17,13 @@ abstract final class LuiIcons {
     fontPackage: _package,
   );
 
+  /// `arrow-left`.
+  static const arrowLeft = IconData(
+    0xe058,
+    fontFamily: _family,
+    fontPackage: _package,
+  );
+
   /// `arrow-up`.
   static const arrowUp = IconData(
     0xe08e,
@@ -107,6 +114,7 @@ abstract final class LuiIcons {
   /// Every icon above, by its constant's name.
   static const Map<String, IconData> byName = {
     'arrowDown': arrowDown,
+    'arrowLeft': arrowLeft,
     'arrowUp': arrowUp,
     'arrowsDownUp': arrowsDownUp,
     'bookOpen': bookOpen,
