@@ -156,6 +156,115 @@ void main() {
       });
     });
 
+    group('clicked with a mouse', () {
+      testWidgets('takes the focus from another control, so Enter repeats the '
+          'click', (tester) async {
+        var otherPresses = 0;
+        await tester.pumpLui(
+          Column(
+            children: [
+              LuiInteractive(
+                onPressed: () => otherPresses++,
+                builder: (context, _) => const Text('Shake'),
+              ),
+              buildSubject(),
+            ],
+          ),
+        );
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+
+        await tester.tap(find.text('Stir'), kind: PointerDeviceKind.mouse);
+        await tester.pump();
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+
+        expect(presses, equals(2));
+        expect(otherPresses, equals(0));
+      });
+
+      testWidgets('shows no focus until the keyboard moves it there', (
+        tester,
+      ) async {
+        tester.useKeyboardHighlight();
+        await tester.pumpLui(buildSubject());
+
+        await tester.tap(subject, kind: PointerDeviceKind.mouse);
+        await tester.pump();
+        expect(
+          Focus.of(tester.element(find.text('Stir'))).hasPrimaryFocus,
+          isTrue,
+        );
+        expect(states, isNot(contains(WidgetState.focused)));
+
+        FocusManager.instance.primaryFocus!.unfocus();
+        await tester.pump();
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+        expect(states, contains(WidgetState.focused));
+      });
+
+      testWidgets('leaves the focus where onPressed moves it', (tester) async {
+        tester.useKeyboardHighlight();
+        final next = FocusNode();
+        addTearDown(next.dispose);
+        await tester.pumpLui(
+          Column(
+            children: [
+              LuiInteractive(
+                onPressed: next.requestFocus,
+                builder: (context, current) {
+                  states = {...current};
+                  return const Text('Stir');
+                },
+              ),
+              Focus(focusNode: next, child: const Text('Notes')),
+            ],
+          ),
+        );
+
+        await tester.tap(subject, kind: PointerDeviceKind.mouse);
+        await tester.pump();
+        expect(next.hasPrimaryFocus, isTrue);
+
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+        expect(states, contains(WidgetState.focused));
+      });
+
+      testWidgets('keeps showing the focus the keyboard gave it', (
+        tester,
+      ) async {
+        tester.useKeyboardHighlight();
+        await tester.pumpLui(buildSubject());
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+
+        await tester.tap(subject, kind: PointerDeviceKind.mouse);
+        await tester.pump();
+
+        expect(states, contains(WidgetState.focused));
+      });
+    });
+
+    testWidgets('leaves the focus where it is when touched', (tester) async {
+      final field = FocusNode();
+      addTearDown(field.dispose);
+      await tester.pumpLui(
+        Column(
+          children: [
+            Focus(focusNode: field, child: const Text('Notes')),
+            buildSubject(),
+          ],
+        ),
+      );
+      field.requestFocus();
+      await tester.pump();
+
+      await tester.tap(find.text('Stir'));
+      await tester.pump();
+
+      expect(presses, equals(1));
+      expect(field.hasPrimaryFocus, isTrue);
+    });
+
     group('disabled', () {
       testWidgets('ignores taps and the keyboard, and takes no focus', (
         tester,

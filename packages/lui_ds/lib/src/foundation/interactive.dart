@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:lui_ds/src/foundation/tap_target.dart';
 
@@ -17,6 +20,10 @@ typedef LuiInteractiveBuilder = Widget Function(
 /// - [WidgetState.focused] while it has focus in keyboard highlight mode, so
 ///   a tap never shows a focus ring
 /// - [WidgetState.disabled] while [onPressed] is null and it is not [busy]
+///
+/// A mouse click moves the focus here, so Enter then repeats the click rather
+/// than activating whatever had the focus before. A touch leaves the focus
+/// alone, since taking it from a text field would close the on-screen keyboard.
 class LuiInteractive extends StatefulWidget {
   /// Creates an interactive area around what [builder] returns.
   const LuiInteractive({
@@ -53,7 +60,9 @@ class LuiInteractive extends StatefulWidget {
 }
 
 class _LuiInteractiveState extends State<LuiInteractive> {
+  final _focusNode = FocusNode();
   WidgetStatesController? _ownController;
+  bool _takingFocusFromClick = false;
 
   WidgetStatesController get _states =>
       widget.statesController ?? (_ownController ??= WidgetStatesController());
@@ -85,6 +94,7 @@ class _LuiInteractiveState extends State<LuiInteractive> {
 
   @override
   void dispose() {
+    _focusNode.dispose();
     _ownController?.dispose();
     super.dispose();
   }
@@ -103,6 +113,19 @@ class _LuiInteractiveState extends State<LuiInteractive> {
     if (_enabled) widget.onPressed!();
   }
 
+  void _handleTapUp(TapUpDetails details) {
+    _setPressed(false);
+    if (details.kind != PointerDeviceKind.mouse) return;
+
+    // A mouse leaves the app in keyboard highlight mode, so the focus change
+    // would show a ring on every click. The focus manager applies the request
+    // in a microtask queued before this one, or drops it if onPressed moves
+    // the focus elsewhere.
+    _takingFocusFromClick = true;
+    _focusNode.requestFocus();
+    scheduleMicrotask(() => _takingFocusFromClick = false);
+  }
+
   void _setPressed(bool pressed) =>
       _states.update(WidgetState.pressed, pressed);
 
@@ -116,18 +139,19 @@ class _LuiInteractiveState extends State<LuiInteractive> {
       label: widget.semanticLabel,
       onTap: _enabled ? _activate : null,
       child: FocusableActionDetector(
+        focusNode: _focusNode,
         enabled: _enabled || widget.busy,
         actions: _actions,
         mouseCursor: _enabled ? SystemMouseCursors.click : MouseCursor.defer,
         onShowHoverHighlight: (show) =>
             _states.update(WidgetState.hovered, show),
         onShowFocusHighlight: (show) =>
-            _states.update(WidgetState.focused, show),
+            _states.update(WidgetState.focused, show && !_takingFocusFromClick),
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           excludeFromSemantics: true,
           onTapDown: _enabled ? (_) => _setPressed(true) : null,
-          onTapUp: _enabled ? (_) => _setPressed(false) : null,
+          onTapUp: _enabled ? _handleTapUp : null,
           onTapCancel: _enabled ? () => _setPressed(false) : null,
           onTap: _enabled ? _activate : null,
           child: LuiTapTarget(
