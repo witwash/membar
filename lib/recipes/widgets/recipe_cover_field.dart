@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -96,7 +97,7 @@ class _RecipeCoverFieldState extends State<RecipeCoverField> {
                 variant: FButtonVariant.outline,
                 mainAxisSize: MainAxisSize.min,
                 focusNode: _pickFocus,
-                prefix: const Icon(FLucideIcons.camera),
+                prefix: const Icon(LuiIcons.camera),
                 onPress: enabled ? _pick : null,
                 child: Text(
                   cover.hasPhoto
@@ -108,7 +109,7 @@ class _RecipeCoverFieldState extends State<RecipeCoverField> {
                 FButton(
                   variant: FButtonVariant.outline,
                   mainAxisSize: MainAxisSize.min,
-                  prefix: const Icon(FLucideIcons.trash2),
+                  prefix: const Icon(LuiIcons.trash),
                   onPress: enabled ? _remove : null,
                   child: Text(l10n.recipeEditorPhotoRemove),
                 ),

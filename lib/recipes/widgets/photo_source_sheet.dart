@@ -1,5 +1,6 @@
 import 'package:cover_photo_picker/cover_photo_picker.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/ui/ui.dart';
@@ -46,13 +47,13 @@ class _PhotoSourceSheet extends StatelessWidget {
             FItemGroup(
               children: [
                 FItem(
-                  prefix: const Icon(FLucideIcons.camera),
+                  prefix: const Icon(LuiIcons.camera),
                   title: Text(l10n.recipePhotoSourceCamera),
                   onPress: () =>
                       Navigator.of(context).pop(CoverPhotoSource.camera),
                 ),
                 FItem(
-                  prefix: const Icon(FLucideIcons.image),
+                  prefix: const Icon(LuiIcons.image),
                   title: Text(l10n.recipePhotoSourceGallery),
                   onPress: () =>
                       Navigator.of(context).pop(CoverPhotoSource.gallery),

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/ingredients/ingredients.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -71,7 +72,7 @@ class _IngredientsViewState extends State<IngredientsView> {
                               entry.name,
                             ),
                             onPress: () => unawaited(_delete(entry)),
-                            child: const Icon(FLucideIcons.trash2),
+                            child: const Icon(LuiIcons.trash),
                           ),
                           onPress: () => _edit(entry),
                         );

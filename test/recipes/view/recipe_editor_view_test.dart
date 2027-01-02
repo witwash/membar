@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:leak_tracker_flutter_testing/leak_tracker_flutter_testing.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:mocktail/mocktail.dart';
@@ -1036,7 +1037,7 @@ void main() {
           tester
               .widget<FHeaderAction>(
                 find.ancestor(
-                  of: find.byIcon(FLucideIcons.check),
+                  of: find.byIcon(LuiIcons.check),
                   matching: find.byType(FHeaderAction),
                 ),
               )

@@ -2,6 +2,7 @@
 /// widgets layer.
 library;
 
+export 'src/icons/icons.dart';
 export 'src/theme/theme.dart';
 export 'src/theme/theme_data.dart';
 export 'src/tokens/colors.dart';

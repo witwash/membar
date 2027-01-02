@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/l10n/l10n.dart';
 
 /// The image slot of a recipe with no photo, or with one that cannot be read.
@@ -25,7 +26,7 @@ class RecipePlaceholderImage extends StatelessWidget {
           borderRadius: theme.style.borderRadius.md,
         ),
         child: Icon(
-          FLucideIcons.image,
+          LuiIcons.image,
           size: size / 2,
           color: theme.colors.mutedForeground,
         ),

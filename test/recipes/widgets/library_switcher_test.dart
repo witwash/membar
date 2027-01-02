@@ -2,6 +2,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/app/app.dart';
 import 'package:membar/recipes/recipes.dart';
 import 'package:mocktail/mocktail.dart';
@@ -51,7 +52,7 @@ void main() {
       expect(find.text('Coffee'), findsOneWidget);
 
       final activeItem = find.ancestor(
-        of: find.byIcon(FLucideIcons.check),
+        of: find.byIcon(LuiIcons.check),
         matching: find.byType(FItem),
       );
       expect(activeItem, findsOneWidget);
