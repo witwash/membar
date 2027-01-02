@@ -32,6 +32,12 @@ void main() {
             tester.view.physicalSize = const Size(1400, 900);
             tester.view.devicePixelRatio = 1;
             addTearDown(tester.view.reset);
+            // A loading button's spinner would otherwise never settle.
+            tester.platformDispatcher.accessibilityFeaturesTestValue =
+                const FakeAccessibilityFeatures(disableAnimations: true);
+            addTearDown(
+              tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+            );
 
             await tester.pumpWidget(
               WidgetbookApp(

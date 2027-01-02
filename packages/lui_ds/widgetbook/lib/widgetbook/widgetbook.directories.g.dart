@@ -11,10 +11,16 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
+import 'package:lui_ds_widgetbook/widgetbook/use_cases/components/button.dart'
+    as _lui_ds_widgetbook_widgetbook_use_cases_components_button;
+import 'package:lui_ds_widgetbook/widgetbook/use_cases/components/icon_button.dart'
+    as _lui_ds_widgetbook_widgetbook_use_cases_components_icon_button;
 import 'package:lui_ds_widgetbook/widgetbook/use_cases/foundations/color_roles.dart'
     as _lui_ds_widgetbook_widgetbook_use_cases_foundations_color_roles;
 import 'package:lui_ds_widgetbook/widgetbook/use_cases/foundations/icons.dart'
     as _lui_ds_widgetbook_widgetbook_use_cases_foundations_icons;
+import 'package:lui_ds_widgetbook/widgetbook/use_cases/foundations/interaction.dart'
+    as _lui_ds_widgetbook_widgetbook_use_cases_foundations_interaction;
 import 'package:lui_ds_widgetbook/widgetbook/use_cases/foundations/radii.dart'
     as _lui_ds_widgetbook_widgetbook_use_cases_foundations_radii;
 import 'package:lui_ds_widgetbook/widgetbook/use_cases/foundations/shadows.dart'
@@ -27,6 +33,37 @@ import 'package:widgetbook/widgetbook.dart' as _widgetbook;
 
 final directories = <_widgetbook.WidgetbookNode>[
   _widgetbook.WidgetbookCategory(
+    name: 'Components',
+    children: [
+      _widgetbook.WidgetbookComponent(
+        name: 'LuiButton',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'options',
+            builder: _lui_ds_widgetbook_widgetbook_use_cases_components_button
+                .buttonOptions,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'states',
+            builder: _lui_ds_widgetbook_widgetbook_use_cases_components_button
+                .buttonStates,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'LuiIconButton',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'states',
+            builder:
+                _lui_ds_widgetbook_widgetbook_use_cases_components_icon_button
+                    .iconButtonStates,
+          ),
+        ],
+      ),
+    ],
+  ),
+  _widgetbook.WidgetbookCategory(
     name: 'Foundations',
     children: [
       _widgetbook.WidgetbookComponent(
@@ -37,6 +74,17 @@ final directories = <_widgetbook.WidgetbookNode>[
             builder:
                 _lui_ds_widgetbook_widgetbook_use_cases_foundations_color_roles
                     .colorRoles,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'LuiFocusRing',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'visibility',
+            builder:
+                _lui_ds_widgetbook_widgetbook_use_cases_foundations_interaction
+                    .focusRing,
           ),
         ],
       ),
@@ -57,6 +105,17 @@ final directories = <_widgetbook.WidgetbookNode>[
             name: 'insets',
             builder: _lui_ds_widgetbook_widgetbook_use_cases_foundations_spacing
                 .spacingInsets,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'LuiInteractive',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'live states',
+            builder:
+                _lui_ds_widgetbook_widgetbook_use_cases_foundations_interaction
+                    .interactiveStates,
           ),
         ],
       ),
@@ -87,6 +146,17 @@ final directories = <_widgetbook.WidgetbookNode>[
             name: 'steps',
             builder: _lui_ds_widgetbook_widgetbook_use_cases_foundations_spacing
                 .spacingSteps,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'LuiTapTarget',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'hit area',
+            builder:
+                _lui_ds_widgetbook_widgetbook_use_cases_foundations_interaction
+                    .tapTarget,
           ),
         ],
       ),

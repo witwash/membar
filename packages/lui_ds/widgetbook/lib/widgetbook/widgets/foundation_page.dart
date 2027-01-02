@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:lui_ds/lui_ds.dart';
 
-/// A scrolling page of labelled token samples.
+/// A scrolling page of labelled token or component samples.
 class FoundationPage extends StatelessWidget {
   /// Creates a page that lists [children] under [title].
   const FoundationPage({
@@ -13,7 +13,7 @@ class FoundationPage extends StatelessWidget {
   /// The page's overline.
   final String title;
 
-  /// The samples, one per token.
+  /// The samples.
   final List<Widget> children;
 
   @override
