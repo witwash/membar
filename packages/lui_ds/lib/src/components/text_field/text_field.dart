@@ -340,6 +340,8 @@ class _LuiTextFieldState extends State<LuiTextField>
     final textAlign = variant == LuiTextFieldVariant.number
         ? TextAlign.center
         : TextAlign.start;
+    final isIOS = defaultTargetPlatform == TargetPlatform.iOS;
+    final highlight = colors.accent.withValues(alpha: 0.3);
 
     return Stack(
       children: [
@@ -386,15 +388,16 @@ class _LuiTextFieldState extends State<LuiTextField>
               autofillHints: widget.autofillHints,
               onChanged: widget.onChanged,
               onSubmitted: widget.onSubmitted,
-              cursorColor: colors.accentBorder,
+              cursorColor: colors.accentMark,
               cursorRadius: const Radius.circular(1),
-              cursorOpacityAnimates:
-                  defaultTargetPlatform == TargetPlatform.iOS,
+              cursorOpacityAnimates: isIOS,
               // Where the caret was, while iOS floats it over the text.
               backgroundCursorColor: colors.textSubtle,
               selectionColor: _states.value.contains(WidgetState.focused)
-                  ? colors.accent.withValues(alpha: 0.3)
+                  ? highlight
                   : null,
+              // The word iOS is about to autocorrect.
+              autocorrectionTextRectColor: isIOS ? highlight : null,
               selectionControls: _selectionHandles,
               showSelectionHandles: _showSelectionHandles,
               onSelectionChanged: _handleSelectionChanged,
@@ -417,10 +420,11 @@ class _LuiTextFieldState extends State<LuiTextField>
         ? colors.danger
         : focused
         ? colors.accentBorder
-        : states.contains(WidgetState.hovered)
-        ? colors.borderStrong
+        : states.contains(WidgetState.hovered) &&
+              !states.contains(WidgetState.disabled)
+        ? colors.inputBorderStrong
         : boxed
-        ? colors.border
+        ? colors.inputBorder
         : null;
     if (color == null) return const Border();
 

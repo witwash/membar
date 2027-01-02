@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lui_ds/lui_ds.dart';
@@ -132,6 +134,62 @@ void main() {
       await tester.pump(settle);
       expect(find.text('Paste'), findsNothing);
     });
+
+    testWidgets('a long press offers Paste in an empty field, which a tap '
+        'leaves without a handle', (tester) async {
+      FakeClipboard(tester, text: 'Campari');
+      controller.clear();
+      await tester.pumpLui(buildSubject());
+
+      await tester.tapAt(firstWord(tester));
+      await tester.pump(settle);
+      expect(handles, findsNothing);
+
+      await longPressFirstWord(tester);
+      expect(handles, findsOneWidget);
+      await tester.tap(find.text('Paste'));
+      await tester.pump(settle);
+
+      expect(controller.text, equals('Campari'));
+    });
+
+    testWidgets('selecting with the keyboard drops the handles', (
+      tester,
+    ) async {
+      FakeClipboard(tester);
+      await tester.pumpLui(buildSubject());
+      // A hidden handle stays in the tree, faded out.
+      Iterable<double> opacities() => tester
+          .widgetList<FadeTransition>(
+            find.ancestor(of: handles, matching: find.byType(FadeTransition)),
+          )
+          .map((fade) => fade.opacity.value);
+      await longPressFirstWord(tester);
+      expect(opacities(), equals([1, 1]));
+
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shift);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shift);
+      await tester.pump();
+      await tester.pump(settle);
+
+      expect(
+        controller.selection.textInside(controller.text),
+        equals('Negroni '),
+      );
+      expect(opacities(), equals([0, 0]));
+    });
+
+    testWidgets('marks the word iOS is about to autocorrect', (tester) async {
+      await tester.pumpLui(buildSubject());
+
+      expect(
+        tester
+            .widget<EditableText>(find.byType(EditableText))
+            .autocorrectionTextRectColor,
+        defaultTargetPlatform == TargetPlatform.iOS ? isNotNull : isNull,
+      );
+    }, variant: touchPlatforms);
 
     testWidgets('iOS shows no handle under the caret', (tester) async {
       FakeClipboard(tester);

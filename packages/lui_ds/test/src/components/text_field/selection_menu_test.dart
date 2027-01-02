@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lui_ds/lui_ds.dart';
+import 'package:lui_ds/src/components/text_field/selection_handles.dart';
 import 'package:lui_ds/src/components/text_field/selection_menu.dart';
 
 import '../../../helpers/contrast.dart';
@@ -113,7 +114,10 @@ void main() {
         ),
       );
 
-      expect(tester.getRect(surface).top, greaterThan(40));
+      expect(
+        tester.getRect(surface).top,
+        greaterThanOrEqualTo(40 + SelectionHandles.dimension),
+      );
     });
 
     testWidgets('falls back to its one anchor when there is no room above', (

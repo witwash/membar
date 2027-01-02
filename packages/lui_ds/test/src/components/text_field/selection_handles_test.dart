@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lui_ds/src/components/text_field/selection_handles.dart';
 
+import '../../../helpers/contrast.dart';
 import '../../../helpers/pump_lui.dart';
 
 void main() {
@@ -72,9 +73,7 @@ void main() {
     });
 
     for (final MapEntry(key: name, value: theme) in luiThemes.entries) {
-      testWidgets('uses the accent border role in the $name theme', (
-        tester,
-      ) async {
+      testWidgets('stands out from a field in the $name theme', (tester) async {
         await tester.pumpLui(
           buildSubject(TextSelectionHandleType.right),
           theme: theme,
@@ -87,8 +86,11 @@ void main() {
           ),
         );
         expect(
-          (box.decoration as BoxDecoration).color,
-          equals(theme.colors.accentBorder),
+          contrast(
+            (box.decoration as BoxDecoration).color!,
+            theme.colors.surface,
+          ),
+          greaterThanOrEqualTo(3),
         );
       });
     }

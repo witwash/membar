@@ -87,6 +87,43 @@ void main() {
       expect(fieldKey.currentState!.value, equals('Negroni'));
     });
 
+    testWidgets('hands the field its options', (tester) async {
+      await tester.pumpLui(
+        LuiTextFormField(
+          label: 'Name *',
+          semanticLabel: 'Name, required',
+          variant: LuiTextFieldVariant.number,
+          autofocus: true,
+          keyboardType: TextInputType.phone,
+          autofillHints: const [AutofillHints.telephoneNumber],
+          minLines: 2,
+          maxLines: 3,
+        ),
+      );
+
+      final field = tester.widget<LuiTextField>(find.byType(LuiTextField));
+      expect(field.label, equals('Name *'));
+      expect(field.semanticLabel, equals('Name, required'));
+      expect(field.variant, equals(LuiTextFieldVariant.number));
+      expect(field.autofocus, isTrue);
+      expect(field.keyboardType, equals(TextInputType.phone));
+      expect(field.autofillHints, equals([AutofillHints.telephoneNumber]));
+      expect(field.minLines, equals(2));
+      expect(field.maxLines, equals(3));
+    });
+
+    testWidgets('stops listening to a given controller once removed', (
+      tester,
+    ) async {
+      final controller = controllerWith('Negroni');
+      await pumpSubject(tester, controller: controller);
+      await tester.pumpLui(const SizedBox());
+
+      controller.text = 'Martini';
+
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('shows the error when the form validates, in the next frame', (
       tester,
     ) async {
@@ -204,13 +241,14 @@ void main() {
       tester,
     ) async {
       await pumpSubject(tester, initialValue: 'Negroni');
+      await tester.enterText(editable, 'Boulevardier');
       await pumpSubject(tester, controller: controllerWith('Martini'));
       expect(text(tester), equals('Martini'));
 
       await pumpSubject(tester, initialValue: 'Negroni');
 
-      expect(text(tester), equals('Negroni'));
-      expect(fieldKey.currentState!.value, equals('Negroni'));
+      expect(text(tester), equals('Boulevardier'));
+      expect(fieldKey.currentState!.value, equals('Boulevardier'));
     });
 
     testWidgets('resets to the initial value and drops the error', (
@@ -226,6 +264,20 @@ void main() {
 
       expect(text(tester), equals('Negroni'));
       expect(find.text(error), findsNothing);
+    });
+
+    testWidgets('resets a given controller to the text it started with, though '
+        'the field was rebuilt since', (tester) async {
+      final controller = controllerWith('Negroni');
+      await pumpSubject(tester, controller: controller);
+      await tester.enterText(editable, 'Martini');
+      await pumpSubject(tester, controller: controller);
+
+      formKey.currentState!.reset();
+      await tester.pump();
+
+      expect(controller.text, equals('Negroni'));
+      expect(fieldKey.currentState!.value, equals('Negroni'));
     });
 
     testWidgets('shows a value set through the field state', (tester) async {

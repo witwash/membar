@@ -15,6 +15,8 @@ class LuiColors extends Equatable {
     required this.track,
     required this.border,
     required this.borderStrong,
+    required this.inputBorder,
+    required this.inputBorderStrong,
     required this.divider,
     required this.text,
     required this.textSecondary,
@@ -37,6 +39,9 @@ class LuiColors extends Equatable {
   });
 
   /// The roles transcribed from `Membar.dc.html`, which is dark throughout.
+  ///
+  /// [inputBorder] and [inputBorderStrong] are not in the design, which
+  /// outlines an input with [border], at 1.5:1.
   static const dark = LuiColors(
     background: Color(0xFF17161B),
     surface: Color(0xFF232228),
@@ -44,6 +49,8 @@ class LuiColors extends Equatable {
     track: LuiRamps.neutral900,
     border: LuiRamps.neutral800,
     borderStrong: LuiRamps.neutral700,
+    inputBorder: LuiRamps.neutral600,
+    inputBorderStrong: LuiRamps.neutral500,
     divider: Color.fromRGBO(0xE9, 0xE7, 0xE4, 0.16),
     text: Color(0xFFE9E7E4),
     textSecondary: Color(0xFFBAB4BD),
@@ -77,6 +84,8 @@ class LuiColors extends Equatable {
     track: LuiRamps.neutral200,
     border: LuiRamps.neutral300,
     borderStrong: LuiRamps.neutral400,
+    inputBorder: LuiRamps.neutral600,
+    inputBorderStrong: LuiRamps.neutral700,
     divider: Color.fromRGBO(0x17, 0x16, 0x1B, 0.14),
     text: Color(0xFF17161B),
     textSecondary: LuiRamps.neutral800,
@@ -117,6 +126,13 @@ class LuiColors extends Equatable {
 
   /// The hairline around a raised or hovered surface.
   final Color borderStrong;
+
+  /// The outline of an input. Unlike [border] it clears 3:1 on every surface,
+  /// because it is all that shows where an empty field is.
+  final Color inputBorder;
+
+  /// The outline of a hovered input.
+  final Color inputBorderStrong;
 
   /// The rule between list rows; it fades out over its ends.
   final Color divider;
@@ -188,6 +204,8 @@ class LuiColors extends Equatable {
     Color? track,
     Color? border,
     Color? borderStrong,
+    Color? inputBorder,
+    Color? inputBorderStrong,
     Color? divider,
     Color? text,
     Color? textSecondary,
@@ -215,6 +233,8 @@ class LuiColors extends Equatable {
       track: track ?? this.track,
       border: border ?? this.border,
       borderStrong: borderStrong ?? this.borderStrong,
+      inputBorder: inputBorder ?? this.inputBorder,
+      inputBorderStrong: inputBorderStrong ?? this.inputBorderStrong,
       divider: divider ?? this.divider,
       text: text ?? this.text,
       textSecondary: textSecondary ?? this.textSecondary,
@@ -250,6 +270,8 @@ class LuiColors extends Equatable {
       track: c(a.track, b.track),
       border: c(a.border, b.border),
       borderStrong: c(a.borderStrong, b.borderStrong),
+      inputBorder: c(a.inputBorder, b.inputBorder),
+      inputBorderStrong: c(a.inputBorderStrong, b.inputBorderStrong),
       divider: c(a.divider, b.divider),
       text: c(a.text, b.text),
       textSecondary: c(a.textSecondary, b.textSecondary),
@@ -280,6 +302,8 @@ class LuiColors extends Equatable {
     track,
     border,
     borderStrong,
+    inputBorder,
+    inputBorderStrong,
     divider,
     text,
     textSecondary,

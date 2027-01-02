@@ -48,7 +48,7 @@ class SelectionHandles extends TextSelectionControls
       onTap: onTap,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: context.luiTheme.colors.accentBorder,
+          color: context.luiTheme.colors.accentMark,
           borderRadius: type == TextSelectionHandleType.left
               ? const BorderRadius.all(_round).copyWith(topRight: Radius.zero)
               : const BorderRadius.all(_round).copyWith(topLeft: Radius.zero),

@@ -32,8 +32,8 @@ which `WidgetsApp` does not provide.
   success and danger steps.
 - **Roles** (`LuiColors`): what a color is for, such as `surface`,
   `textMuted` or `accentBorder`. Components read roles, never ramps.
-  `LuiColors.dark` is transcribed from the design; `LuiColors.light` is
-  derived from it.
+  `LuiColors.dark` is transcribed from the design, except the two input
+  borders; `LuiColors.light` is derived from it.
 - **Type** (`LuiTypography`): Inter 400 and 500, colorless, so the caller sets
   the color role with `copyWith`.
 - **Elevation** (`LuiShadows`): a 1px ring plus an ambient shadow.
@@ -116,6 +116,10 @@ Flutter provides and draws the rest:
 The menu's labels come from Flutter's `WidgetsLocalizations`, so the app
 translates none of them. A field needs an `Overlay` above it, which a
 navigator provides, for the handles, menu and loupe.
+
+A resting field is outlined in `inputBorder`, not the design's `border`: most
+fields are empty boxes under a label, and `border` is 1.5:1 where WCAG 1.4.11
+asks for 3:1.
 
 A field shows its focus as a 2dp border however it was focused, unlike a
 button, whose ring is for the keyboard only. An error is a live region below

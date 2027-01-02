@@ -153,6 +153,20 @@ void main() {
         expect(find.text('Dose (g)'), findsOneWidget);
       });
 
+      testWidgets('asks for a number keyboard', (tester) async {
+        await pumpControl(tester, field);
+
+        await tester.showKeyboard(find.byType(EditableText));
+
+        final inputType =
+            tester.testTextInput.setClientArgs!['inputType']
+                as Map<String, dynamic>;
+        expect(
+          inputType['name'],
+          equals(TextInputType.number.toJson()['name']),
+        );
+      });
+
       testWidgets('renders a label without a unit when it has none', (
         tester,
       ) async {
@@ -429,7 +443,7 @@ void main() {
           await pumpControl(tester, field(required: false));
 
           expect(find.text(label), findsOneWidget);
-          expect(find.byType(RequiredFieldLabel), findsNothing);
+          expect(find.text('$label *'), findsNothing);
           expect(
             tester.getSemantics(find.text(label)).label,
             isNot(contains('required')),

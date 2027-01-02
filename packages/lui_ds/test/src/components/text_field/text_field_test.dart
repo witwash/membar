@@ -58,17 +58,32 @@ void main() {
       expect(controller.text, equals('Martini'));
     });
 
-    testWidgets('takes the focus through a given node or autofocus', (
-      tester,
-    ) async {
+    testWidgets('disposes the controller it made', (tester) async {
+      await tester.pumpLui(const LuiTextField(label: 'Name'));
+      final controller = tester.widget<EditableText>(editable).controller;
+
+      await tester.pumpLui(const SizedBox());
+
+      expect(() => controller.addListener(() {}), throwsFlutterError);
+    });
+
+    testWidgets('takes the focus through a given node', (tester) async {
       final focusNode = FocusNode();
       addTearDown(focusNode.dispose);
-      await tester.pumpLui(
-        LuiTextField(label: 'Name', focusNode: focusNode, autofocus: true),
-      );
+      await tester.pumpLui(LuiTextField(label: 'Name', focusNode: focusNode));
+      expect(node(tester), isSemantics(isFocused: false));
+
+      focusNode.requestFocus();
       await tester.pump();
 
-      expect(focusNode.hasFocus, isTrue);
+      expect(node(tester), isSemantics(isFocused: true));
+    });
+
+    testWidgets('takes the focus as it appears with autofocus', (tester) async {
+      await tester.pumpLui(const LuiTextField(label: 'Name', autofocus: true));
+      await tester.pump();
+
+      expect(node(tester), isSemantics(isFocused: true));
     });
 
     testWidgets('takes the focus from a tap on its padding', (tester) async {
@@ -132,6 +147,36 @@ void main() {
         equals([AutofillHints.email]),
       );
       expect(client['keyboardAppearance'], equals('Brightness.dark'));
+    });
+
+    testWidgets('picks a keyboard that suits its autofill hints', (
+      tester,
+    ) async {
+      await tester.pumpLui(
+        const LuiTextField(
+          label: 'Email',
+          autofillHints: [AutofillHints.email],
+        ),
+      );
+
+      await tester.showKeyboard(editable);
+
+      expect(
+        tester.testTextInput.setClientArgs!['inputType'],
+        equals(TextInputType.emailAddress.toJson()),
+      );
+    });
+
+    testWidgets('asks for a keyboard with a newline key for several lines', (
+      tester,
+    ) async {
+      await tester.pumpLui(const LuiTextField(label: 'Notes', maxLines: 3));
+
+      await tester.showKeyboard(editable);
+
+      final client = tester.testTextInput.setClientArgs!;
+      expect(client['inputType'], equals(TextInputType.multiline.toJson()));
+      expect(client['inputAction'], equals('${TextInputAction.newline}'));
     });
 
     testWidgets("asks for the light theme's keyboard", (tester) async {
@@ -256,6 +301,23 @@ void main() {
         });
       }
 
+      testWidgets("a screen reader's tap keeps a caret the field has", (
+        tester,
+      ) async {
+        const caret = TextSelection.collapsed(offset: 3);
+        final controller = TextEditingController(text: 'Negroni')
+          ..selection = caret;
+        addTearDown(controller.dispose);
+        await tester.pumpLui(
+          LuiTextField(label: 'Name', controller: controller),
+        );
+
+        tester.semantics.tap(find.semantics.byLabel('Name'));
+        await tester.pump();
+
+        expect(controller.selection, equals(caret));
+      });
+
       testWidgets('has a 48dp labelled tap target', (tester) async {
         await tester.pumpLui(const LuiTextField(hint: 'Search'));
 
@@ -265,7 +327,16 @@ void main() {
     });
 
     group('disabled', () {
-      testWidgets('is dimmed, and cannot be focused or edited', (tester) async {
+      testWidgets('is dimmed', (tester) async {
+        await tester.pumpLui(const LuiTextField(label: 'Unit', enabled: false));
+
+        expect(
+          tester.widget<Opacity>(find.byType(Opacity)).opacity,
+          equals(0.45),
+        );
+      });
+
+      testWidgets('cannot be focused by a tap or Tab', (tester) async {
         await tester.pumpLui(const LuiTextField(label: 'Unit', enabled: false));
 
         await tester.tap(editable, warnIfMissed: false);
@@ -286,7 +357,16 @@ void main() {
           ),
         );
         expect(tester.testTextInput.isVisible, isFalse);
-        expect(tester.widget<Opacity>(find.byType(Opacity)).opacity, 0.45);
+      });
+
+      testWidgets('can be focused again once it is enabled', (tester) async {
+        await tester.pumpLui(const LuiTextField(label: 'Unit', enabled: false));
+
+        await tester.pumpLui(const LuiTextField(label: 'Unit'));
+        await tester.tap(editable);
+        await tester.pump();
+
+        expect(node(tester), isSemantics(isEnabled: true, isFocused: true));
       });
 
       testWidgets('drops the focus it had', (tester) async {
@@ -307,7 +387,7 @@ void main() {
       testWidgets('thickens into the accent while focused', (tester) async {
         await tester.pumpLui(const LuiTextField(label: 'Name'));
         final size = tester.getSize(box);
-        expect(bottomBorder(tester).color, equals(colors.border));
+        expect(bottomBorder(tester).color, equals(colors.inputBorder));
 
         await tester.showKeyboard(editable);
         await tester.pump();
@@ -322,16 +402,21 @@ void main() {
         final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
         await mouse.addPointer(location: tester.getCenter(box));
         await tester.pump();
-        expect(bottomBorder(tester).color, equals(colors.borderStrong));
+        expect(bottomBorder(tester).color, equals(colors.inputBorderStrong));
 
+        await tester.pumpLui(const LuiTextField(label: 'Name', enabled: false));
+        expect(bottomBorder(tester).color, equals(colors.inputBorder));
+
+        await tester.pumpLui(const LuiTextField(label: 'Name'));
         await mouse.moveTo(Offset.zero);
         await tester.pump();
-        expect(bottomBorder(tester).color, equals(colors.border));
+        expect(bottomBorder(tester).color, equals(colors.inputBorder));
       });
 
       testWidgets('warns while there is an error, focused or not', (
         tester,
       ) async {
+        await tester.pumpLui(const LuiTextField(label: 'Name'));
         await tester.pumpLui(
           const LuiTextField(label: 'Name', errorText: 'Enter a name.'),
         );
@@ -342,6 +427,9 @@ void main() {
         await tester.pump();
         expect(bottomBorder(tester).color, equals(colors.danger));
         expect(bottomBorder(tester).width, equals(2));
+
+        await tester.pumpLui(const LuiTextField(label: 'Name'));
+        expect(bottomBorder(tester).color, equals(colors.accentBorder));
       });
 
       testWidgets('reads states from a given controller', (tester) async {
@@ -351,7 +439,7 @@ void main() {
           LuiTextField(label: 'Name', statesController: states),
         );
 
-        expect(bottomBorder(tester).color, equals(colors.borderStrong));
+        expect(bottomBorder(tester).color, equals(colors.inputBorderStrong));
       });
     });
 
@@ -427,8 +515,14 @@ void main() {
         ]) {
           expect(contrast(text, colors.background), greaterThanOrEqualTo(4.5));
         }
-        for (final border in [colors.accentBorder, colors.danger]) {
+        for (final border in [
+          colors.inputBorder,
+          colors.inputBorderStrong,
+          colors.accentBorder,
+          colors.danger,
+        ]) {
           expect(contrast(border, colors.surface), greaterThanOrEqualTo(3));
+          expect(contrast(border, colors.background), greaterThanOrEqualTo(3));
         }
       });
 

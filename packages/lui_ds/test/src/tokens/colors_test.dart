@@ -11,6 +11,8 @@ Map<String, Color> _roles(LuiColors c) => {
   'track': c.track,
   'border': c.border,
   'borderStrong': c.borderStrong,
+  'inputBorder': c.inputBorder,
+  'inputBorderStrong': c.inputBorderStrong,
   'divider': c.divider,
   'text': c.text,
   'textSecondary': c.textSecondary,
@@ -39,6 +41,8 @@ LuiColors _fromRoles(Map<String, Color> r) => LuiColors(
   track: r['track']!,
   border: r['border']!,
   borderStrong: r['borderStrong']!,
+  inputBorder: r['inputBorder']!,
+  inputBorderStrong: r['inputBorderStrong']!,
   divider: r['divider']!,
   text: r['text']!,
   textSecondary: r['textSecondary']!,
@@ -65,7 +69,7 @@ Color _hex(int rgb, [double alpha = 1]) =>
 
 void main() {
   group(LuiColors, () {
-    test('dark matches the values in Membar.dc.html', () {
+    test('dark matches the design, but for the input borders', () {
       expect(
         _roles(LuiColors.dark),
         equals({
@@ -75,6 +79,8 @@ void main() {
           'track': _hex(0x2B2930),
           'border': _hex(0x403D46),
           'borderStrong': _hex(0x5A5762),
+          'inputBorder': _hex(0x7D7987),
+          'inputBorderStrong': _hex(0x98948E),
           'divider': _hex(0xE9E7E4, 0.16),
           'text': _hex(0xE9E7E4),
           'textSecondary': _hex(0xBAB4BD),
@@ -108,6 +114,8 @@ void main() {
           'track': _hex(0xE8E5E1),
           'border': _hex(0xD2CEC9),
           'borderStrong': _hex(0xB8B4AE),
+          'inputBorder': _hex(0x7D7987),
+          'inputBorderStrong': _hex(0x5A5762),
           'divider': _hex(0x17161B, 0.14),
           'text': _hex(0x17161B),
           'textSecondary': _hex(0x403D46),
@@ -164,6 +172,8 @@ void main() {
         test('icon, border and mark roles reach 3:1 on every surface', () {
           for (final (role, color) in [
             ('textSubtle', colors.textSubtle),
+            ('inputBorder', colors.inputBorder),
+            ('inputBorderStrong', colors.inputBorderStrong),
             ('accentBorder', colors.accentBorder),
             ('focusRing', colors.focusRing),
             ('accentIcon', colors.accentIcon),
@@ -200,6 +210,8 @@ void main() {
             track: d.track,
             border: d.border,
             borderStrong: d.borderStrong,
+            inputBorder: d.inputBorder,
+            inputBorderStrong: d.inputBorderStrong,
             divider: d.divider,
             text: d.text,
             textSecondary: d.textSecondary,
@@ -240,7 +252,7 @@ void main() {
       test('blends each role with its own counterpart in between', () {
         final distinct = _fromRoles({
           for (final (i, role) in _roles(LuiColors.dark).keys.indexed)
-            role: Color(0xFF000000 + 0x0A0A0A * (i + 1)),
+            role: Color(0xFF000000 + 0x090909 * (i + 1)),
         });
         final dark = _roles(LuiColors.dark);
         final other = _roles(distinct);

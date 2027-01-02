@@ -11,11 +11,9 @@ class LuiTextFormField extends FormField<String> {
   LuiTextFormField({
     String? label,
     String? semanticLabel,
-    String? hint,
     LuiTextFieldVariant variant = LuiTextFieldVariant.standard,
     this.controller,
     String? initialValue,
-    FocusNode? focusNode,
     bool autofocus = false,
     TextInputType? keyboardType,
     Iterable<String>? autofillHints,
@@ -36,11 +34,9 @@ class LuiTextFormField extends FormField<String> {
          builder: (field) => LuiTextField(
            label: label,
            semanticLabel: semanticLabel,
-           hint: hint,
            errorText: field.errorText,
            variant: variant,
            controller: (field as _LuiTextFormFieldState)._controller,
-           focusNode: focusNode,
            enabled: enabled,
            autofocus: autofocus,
            keyboardType: keyboardType,
@@ -64,6 +60,10 @@ class LuiTextFormField extends FormField<String> {
 class _LuiTextFormFieldState extends FormFieldState<String> {
   TextEditingController? _ownController;
 
+  /// What [reset] goes back to. `widget.initialValue` cannot say: every
+  /// rebuild reads it from the controller again, edits included.
+  late String _startingText;
+
   TextEditingController get _controller =>
       widget.controller ??
       (_ownController ??= TextEditingController(text: widget.initialValue));
@@ -74,6 +74,7 @@ class _LuiTextFormFieldState extends FormFieldState<String> {
   @override
   void initState() {
     super.initState();
+    _startingText = _controller.text;
     _controller.addListener(_handleTextChanged);
   }
 
@@ -86,7 +87,8 @@ class _LuiTextFormFieldState extends FormFieldState<String> {
       _handleTextChanged,
     );
     _controller.addListener(_handleTextChanged);
-    setValue(_controller.text);
+    _startingText = _controller.text;
+    setValue(_startingText);
   }
 
   @override
@@ -109,8 +111,9 @@ class _LuiTextFormFieldState extends FormFieldState<String> {
 
   @override
   void reset() {
-    _controller.text = widget.initialValue ?? '';
+    _controller.text = _startingText;
     super.reset();
+    setValue(_startingText);
   }
 
   // LuiTextField marks its own node invalid. A second annotation here would
