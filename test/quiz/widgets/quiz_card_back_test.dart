@@ -61,10 +61,13 @@ void main() {
     ) async {
       await pumpBack(tester, negroni);
 
-      expect(find.text('Ingredients'), findsOneWidget);
+      expect(
+        sectionTitle(tester.l10n.recipeIngredientsSectionTitle),
+        findsOneWidget,
+      );
       expect(find.text('30 ml Gin'), findsOneWidget);
       expect(find.text('sugar'), findsOneWidget);
-      expect(find.text('Steps'), findsOneWidget);
+      expect(sectionTitle(tester.l10n.recipeStepsSectionTitle), findsOneWidget);
       expect(find.text('1. Stir with ice'), findsOneWidget);
       expect(find.text('2. Strain'), findsOneWidget);
     });

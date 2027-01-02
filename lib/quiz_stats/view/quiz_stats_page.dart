@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/quiz_stats/quiz_stats.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -18,14 +19,14 @@ class QuizStatsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = context.theme;
+    final theme = context.luiTheme;
     final recipes = context.watch<RecipesBloc>().state.libraryRecipes;
     final summary = QuizStatsSummary.of(
       libraryRecipes: recipes,
       stats: context.watch<QuizStatsBloc>().state.stats,
     );
-    final mutedStyle = theme.typography.body.sm.copyWith(
-      color: theme.colors.mutedForeground,
+    final mutedStyle = theme.typography.body.copyWith(
+      color: theme.colors.textMuted,
     );
 
     return FScaffold(
@@ -37,22 +38,25 @@ class QuizStatsPage extends StatelessWidget {
       ),
       child: ListView(
         children: [
-          Text(switch (summary.accuracy) {
-            final accuracy? => l10n.quizStatsAccuracy(accuracy),
-            null => l10n.quizStatsNoAttempts,
-          }, style: theme.typography.body.lg),
+          Text(
+            switch (summary.accuracy) {
+              final accuracy? => l10n.quizStatsAccuracy(accuracy),
+              null => l10n.quizStatsNoAttempts,
+            },
+            style: theme.typography.headline.copyWith(color: theme.colors.text),
+          ),
           // With no recipes the count's zero case would read as full
           // coverage, so the line is left out instead.
           if (recipes.isNotEmpty) ...[
-            const SizedBox(height: AppSpacing.spacing100),
+            const SizedBox(height: LuiSpacing.spacing100),
             Text(
               l10n.quizStatsNeverQuizzed(summary.neverQuizzed),
               style: mutedStyle,
             ),
           ],
-          const SizedBox(height: AppSpacing.spacing300),
+          const SizedBox(height: LuiSpacing.spacing300),
           SectionTitle(l10n.quizStatsProblematicTitle),
-          const SizedBox(height: AppSpacing.spacing100),
+          const SizedBox(height: LuiSpacing.spacing100),
           if (summary.problematic.isEmpty)
             Text(l10n.quizStatsNoProblematic, style: mutedStyle)
           else

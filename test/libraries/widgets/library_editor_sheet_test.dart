@@ -103,6 +103,15 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    testWidgets('marks its title as a heading', (tester) async {
+      await openSheet(tester);
+
+      expect(
+        tester.getSemantics(find.text(tester.l10n.libraryEditorCreateTitle)),
+        isSemantics(isHeader: true),
+      );
+    });
+
     group('create', () {
       testWidgets('starts with no name and the blank template', (tester) async {
         await openSheet(tester);

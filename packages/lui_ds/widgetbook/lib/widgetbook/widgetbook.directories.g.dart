@@ -51,6 +51,16 @@ final directories = <_widgetbook.WidgetbookNode>[
         ],
       ),
       _widgetbook.WidgetbookComponent(
+        name: 'LuiInsets',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'insets',
+            builder: _lui_ds_widgetbook_widgetbook_use_cases_foundations_spacing
+                .spacingInsets,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
         name: 'LuiRadii',
         useCases: [
           _widgetbook.WidgetbookUseCase(

@@ -37,7 +37,7 @@ class QuizView extends StatelessWidget {
         // the buttons would sit on the home indicator.
         child: SafeArea(
           top: false,
-          minimum: const EdgeInsets.only(bottom: AppSpacing.spacing200),
+          minimum: const EdgeInsets.only(bottom: LuiSpacing.spacing200),
           child: switch (state.currentRecipe) {
             final recipe? => _Pass(state: state, recipe: recipe),
             null => const QuizSummary(),
@@ -104,7 +104,7 @@ class _PassState extends State<_Pass> {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppSpacing.spacing200,
+      spacing: LuiSpacing.spacing200,
       children: [
         Semantics(
           liveRegion: true,
@@ -117,7 +117,7 @@ class _PassState extends State<_Pass> {
           child: QuizCard(key: _card, recipe: widget.recipe, flipped: flipped),
         ),
         Row(
-          spacing: AppSpacing.spacing100,
+          spacing: LuiSpacing.spacing100,
           children: [
             Expanded(
               child: FButton(

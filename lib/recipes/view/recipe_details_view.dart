@@ -119,8 +119,8 @@ class _RecipeDetailsViewState extends State<RecipeDetailsView> {
                 title: l10n.recipeTagsSectionTitle,
                 children: [
                   Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
+                    spacing: LuiSpacing.spacing100,
+                    runSpacing: LuiSpacing.spacing100,
                     children: [
                       for (final tag in recipe.tags) FBadge(child: Text(tag)),
                     ],
@@ -164,10 +164,10 @@ class _Section extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top: 24),
+      padding: const EdgeInsets.only(top: LuiSpacing.spacing300),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 8,
+        spacing: LuiSpacing.spacing100,
         children: [SectionTitle(title), ...children],
       ),
     );
@@ -182,17 +182,15 @@ class _LabelledValue extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = context.theme;
+    final theme = context.luiTheme;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 2,
+      spacing: LuiSpacing.spacing25,
       children: [
         Text(
           label,
-          style: theme.typography.body.sm.copyWith(
-            color: theme.colors.mutedForeground,
-          ),
+          style: theme.typography.body.copyWith(color: theme.colors.textMuted),
         ),
         child,
       ],

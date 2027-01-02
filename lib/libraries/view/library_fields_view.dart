@@ -246,22 +246,25 @@ class _EmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = context.theme;
+    final theme = context.luiTheme;
 
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        spacing: AppSpacing.spacing100,
+        spacing: LuiSpacing.spacing100,
         children: [
-          Text(l10n.libraryFieldsEmptyTitle, style: theme.typography.body.lg),
+          Text(
+            l10n.libraryFieldsEmptyTitle,
+            style: theme.typography.headline.copyWith(color: theme.colors.text),
+          ),
           Text(
             l10n.libraryFieldsEmptyDescription,
             textAlign: TextAlign.center,
-            style: theme.typography.body.sm.copyWith(
-              color: theme.colors.mutedForeground,
+            style: theme.typography.body.copyWith(
+              color: theme.colors.textMuted,
             ),
           ),
-          const SizedBox(height: AppSpacing.spacing100),
+          const SizedBox(height: LuiSpacing.spacing100),
           FButton(
             mainAxisSize: MainAxisSize.min,
             onPress: onAdd,

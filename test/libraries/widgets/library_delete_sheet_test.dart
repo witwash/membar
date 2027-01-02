@@ -90,6 +90,17 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    testWidgets('marks its title as a heading', (tester) async {
+      await openSheet(tester, cocktailsLibrary);
+
+      expect(
+        tester.getSemantics(
+          find.text(tester.l10n.libraryDeleteTitle(cocktailsLibrary.name)),
+        ),
+        isSemantics(isHeader: true),
+      );
+    });
+
     group('recipe count', () {
       testWidgets('states how many recipes go with the library', (
         tester,

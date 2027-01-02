@@ -1,6 +1,6 @@
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:membar/ui/app_spacing.dart';
 
 /// Asks the user to confirm something destructive, resolving to true when they
 /// confirm and false when they cancel or dismiss the dialog.
@@ -20,16 +20,16 @@ Future<bool> showConfirmDialog({
     builder: (dialogContext, _, animation) => FDialog(
       animation: animation,
       builder: (context, style) => Padding(
-        padding: AppInsets.dialogContent,
+        padding: LuiInsets.dialogContent,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: AppSpacing.spacing200,
+          spacing: LuiSpacing.spacing200,
           children: [
             Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: AppSpacing.spacing100,
+              spacing: LuiSpacing.spacing100,
               children: [
                 Text(title, style: style.titleTextStyle),
                 Text(description, style: style.bodyTextStyle),
@@ -38,7 +38,7 @@ Future<bool> showConfirmDialog({
             Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: AppSpacing.spacing100,
+              spacing: LuiSpacing.spacing100,
               children: [
                 FButton(
                   variant: FButtonVariant.destructive,

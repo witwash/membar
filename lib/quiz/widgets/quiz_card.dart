@@ -4,9 +4,9 @@ import 'dart:math';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/quiz/quiz.dart';
-import 'package:membar/ui/ui.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 
 /// How long the card takes to turn over.
@@ -188,7 +188,7 @@ class _Front extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = context.theme;
+    final theme = context.luiTheme;
 
     return FTappable(
       autofocus: true,
@@ -199,26 +199,26 @@ class _Front extends StatelessWidget {
         child: FCard(
           child: SizedBox.expand(
             child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.spacing200),
+              padding: const EdgeInsets.all(LuiSpacing.spacing200),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                spacing: AppSpacing.spacing200,
+                spacing: LuiSpacing.spacing200,
                 children: [
                   // The tappable's label already reads the name.
                   ExcludeSemantics(
                     child: Text(
                       name,
                       textAlign: TextAlign.center,
-                      style: theme.typography.display.xl3.copyWith(
-                        fontWeight: FontWeight.w600,
+                      style: theme.typography.display.copyWith(
+                        color: theme.colors.text,
                       ),
                     ),
                   ),
                   ExcludeSemantics(
                     child: Text(
                       l10n.quizRevealHint,
-                      style: theme.typography.body.sm.copyWith(
-                        color: theme.colors.mutedForeground,
+                      style: theme.typography.body.copyWith(
+                        color: theme.colors.textMuted,
                       ),
                     ),
                   ),

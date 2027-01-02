@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -59,7 +60,7 @@ class _IngredientEditorSheetState extends State<IngredientEditorSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = context.theme;
+    final theme = context.luiTheme;
     final saving = context.select<RecipesBloc, bool>(
       (bloc) =>
           bloc.state.mutation == RecipesMutation.ingredientSaved &&
@@ -78,17 +79,22 @@ class _IngredientEditorSheetState extends State<IngredientEditorSheet> {
           border: Border(top: BorderSide(color: theme.colors.border)),
         ),
         child: SingleChildScrollView(
-          padding: AppInsets.sheetContent,
+          padding: LuiInsets.sheetContent,
           child: Form(
             key: _formKey,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: AppSpacing.spacing200,
+              spacing: LuiSpacing.spacing200,
               children: [
-                Text(
-                  l10n.ingredientEditTitle,
-                  style: theme.typography.display.xs,
+                Semantics(
+                  header: true,
+                  child: Text(
+                    l10n.ingredientEditTitle,
+                    style: theme.typography.title3.copyWith(
+                      color: theme.colors.text,
+                    ),
+                  ),
                 ),
                 if (_saveFailed) FailureBanner(l10n.ingredientEditSaveFailure),
                 FTextFormField(

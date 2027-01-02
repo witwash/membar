@@ -130,6 +130,16 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    testWidgets('marks its title as a heading', (tester) async {
+      mockRecipes(recipes);
+      await openSheet(tester);
+
+      expect(
+        tester.getSemantics(find.text(tester.l10n.quizDeckTitle)),
+        isSemantics(isHeader: true),
+      );
+    });
+
     testWidgets("counts each mode's deck in the active library", (
       tester,
     ) async {

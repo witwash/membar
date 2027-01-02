@@ -39,7 +39,7 @@ void main() {
     ) async {
       await pumpSection(tester, null);
 
-      expect(find.text('Quiz stats'), findsOneWidget);
+      expect(sectionTitle(tester.l10n.recipeStatsSectionTitle), findsOneWidget);
       expect(find.text('Not quizzed yet'), findsOneWidget);
       expect(find.byType(Icon), findsNothing);
     });
@@ -58,6 +58,16 @@ void main() {
       );
       expect(find.text('1 of last 2 missed'), findsOneWidget);
       expect(find.text('Not quizzed yet'), findsNothing);
+    });
+
+    testWidgets('draws a miss as neutral, not as an error', (tester) async {
+      await pumpSection(tester, statsOf(recipeId, [false]));
+
+      final miss = find.byIcon(LuiIcons.x);
+      expect(
+        tester.widget<Icon>(miss).color,
+        equals(tester.element(miss).luiTheme.colors.textMuted),
+      );
     });
 
     testWidgets('shows a full window oldest first, read as words', (

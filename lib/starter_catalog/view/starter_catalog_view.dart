@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -57,7 +58,7 @@ class _StarterCatalogViewState extends State<StarterCatalogView> {
         footer: set == null
             ? null
             : Padding(
-                padding: const EdgeInsets.all(AppSpacing.spacing200),
+                padding: const EdgeInsets.all(LuiSpacing.spacing200),
                 child: FButton(
                   onPress: count == 0 || importing ? null : () => _import(set),
                   child: Text(l10n.starterCatalogImportLabel(count)),
@@ -155,7 +156,7 @@ class _Catalog extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppSpacing.spacing150,
+      spacing: LuiSpacing.spacing150,
       children: [
         if (importFailed) FailureBanner(l10n.starterCatalogImportFailure),
         // Coffee rows are all counted, so the system changes nothing there.

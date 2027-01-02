@@ -107,7 +107,8 @@ class LuiColors extends Equatable {
   /// Surfaces set below [background]: the tab bar, rows, a flashcard's back.
   final Color surfaceSunken;
 
-  /// The unfilled part of a progress bar or ring, and the avatar fill.
+  /// The unfilled part of a progress bar or ring, the avatar fill, and an
+  /// image slot with no image.
   final Color track;
 
   /// The hairline around a surface.

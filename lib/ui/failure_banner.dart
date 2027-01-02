@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:forui/forui.dart';
-import 'package:membar/ui/app_spacing.dart';
+import 'package:lui_ds/lui_ds.dart';
 
 /// An inline message reporting that a save or a delete did not go through.
 ///
@@ -16,15 +15,15 @@ class FailureBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = context.theme;
+    final theme = context.luiTheme;
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.spacing150),
+      padding: const EdgeInsets.only(bottom: LuiSpacing.spacing150),
       child: Semantics(
         liveRegion: true,
         child: Text(
           message,
-          style: theme.typography.body.sm.copyWith(color: theme.colors.error),
+          style: theme.typography.body.copyWith(color: theme.colors.dangerText),
         ),
       ),
     );

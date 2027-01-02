@@ -1,9 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/recipes/recipes.dart';
-import 'package:membar/ui/ui.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 import 'package:starter_recipes_repository/starter_recipes_repository.dart';
 
@@ -83,7 +83,7 @@ class _StarterRenameSheetState extends State<StarterRenameSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = context.theme;
+    final theme = context.luiTheme;
     final state = context.watch<RecipesBloc>().state;
 
     return DecoratedBox(
@@ -92,18 +92,23 @@ class _StarterRenameSheetState extends State<StarterRenameSheet> {
         border: Border(top: BorderSide(color: theme.colors.border)),
       ),
       child: SingleChildScrollView(
-        padding: AppInsets.sheetContent,
+        padding: LuiInsets.sheetContent,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: AppSpacing.spacing200,
+          spacing: LuiSpacing.spacing200,
           children: [
             Row(
               children: [
                 Expanded(
-                  child: Text(
-                    l10n.starterRenameTitle,
-                    style: theme.typography.display.xs,
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      l10n.starterRenameTitle,
+                      style: theme.typography.title3.copyWith(
+                        color: theme.colors.text,
+                      ),
+                    ),
                   ),
                 ),
                 FButton(
@@ -120,7 +125,7 @@ class _StarterRenameSheetState extends State<StarterRenameSheet> {
             for (final (index, recipe) in widget.clashes.indexed)
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: AppSpacing.spacing100,
+                spacing: LuiSpacing.spacing100,
                 children: [
                   Expanded(
                     child: FTextFormField(

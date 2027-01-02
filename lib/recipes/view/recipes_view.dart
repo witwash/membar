@@ -103,10 +103,10 @@ class _RecipeList extends StatelessWidget {
           ),
         ),
         if (tags.isNotEmpty) ...[
-          const SizedBox(height: 12),
+          const SizedBox(height: LuiSpacing.spacing150),
           _TagFilter(tags: tags, activeTags: state.activeTags),
         ],
-        const SizedBox(height: 12),
+        const SizedBox(height: LuiSpacing.spacing150),
         Expanded(
           child: Stack(
             children: [
@@ -151,7 +151,7 @@ class _RecipeList extends StatelessWidget {
               if (libraryRecipes.isNotEmpty)
                 const PositionedDirectional(
                   end: 0,
-                  bottom: AppSpacing.spacing200,
+                  bottom: LuiSpacing.spacing200,
                   child: _QuizButton(),
                 ),
             ],
@@ -210,21 +210,19 @@ class _TagFilter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = context.theme;
+    final theme = context.luiTheme;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           l10n.recipesTagFilterLabel,
-          style: theme.typography.body.sm.copyWith(
-            color: theme.colors.mutedForeground,
-          ),
+          style: theme.typography.body.copyWith(color: theme.colors.textMuted),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: LuiSpacing.spacing100),
         Wrap(
-          spacing: 8,
-          runSpacing: 8,
+          spacing: LuiSpacing.spacing100,
+          runSpacing: LuiSpacing.spacing100,
           children: [
             for (final tag in tags)
               FTappable(
@@ -262,23 +260,26 @@ class _EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = context.theme;
+    final theme = context.luiTheme;
 
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(title, style: theme.typography.body.lg),
-          const SizedBox(height: 8),
+          Text(
+            title,
+            style: theme.typography.headline.copyWith(color: theme.colors.text),
+          ),
+          const SizedBox(height: LuiSpacing.spacing100),
           Text(
             description,
             textAlign: TextAlign.center,
-            style: theme.typography.body.sm.copyWith(
-              color: theme.colors.mutedForeground,
+            style: theme.typography.body.copyWith(
+              color: theme.colors.textMuted,
             ),
           ),
           if (onAdd case final onAdd?) ...[
-            const SizedBox(height: 16),
+            const SizedBox(height: LuiSpacing.spacing200),
             FButton(
               mainAxisSize: MainAxisSize.min,
               prefix: const Icon(LuiIcons.plus),
@@ -287,7 +288,7 @@ class _EmptyState extends StatelessWidget {
             ),
           ],
           if (onBrowse case final onBrowse?) ...[
-            const SizedBox(height: AppSpacing.spacing100),
+            const SizedBox(height: LuiSpacing.spacing100),
             FButton(
               variant: FButtonVariant.outline,
               mainAxisSize: MainAxisSize.min,

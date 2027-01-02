@@ -135,6 +135,15 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    testWidgets('marks its title as a heading', (tester) async {
+      await openSheet(tester);
+
+      expect(
+        tester.getSemantics(find.text(tester.l10n.fieldEditorAddTitle)),
+        isSemantics(isHeader: true),
+      );
+    });
+
     group('add', () {
       testWidgets('starts blank, as an optional Text field with neither a '
           'unit nor options', (tester) async {

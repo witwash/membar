@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:membar/l10n/l10n.dart';
 import 'package:membar/recipes/recipes.dart';
@@ -62,7 +63,7 @@ class _LibraryDeleteSheetState extends State<LibraryDeleteSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = context.theme;
+    final theme = context.luiTheme;
     final deleting = context.select<RecipesBloc, bool>(
       (bloc) =>
           bloc.state.mutation == RecipesMutation.libraryDeleted &&
@@ -81,15 +82,20 @@ class _LibraryDeleteSheetState extends State<LibraryDeleteSheet> {
           border: Border(top: BorderSide(color: theme.colors.border)),
         ),
         child: SingleChildScrollView(
-          padding: AppInsets.sheetContent,
+          padding: LuiInsets.sheetContent,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: AppSpacing.spacing200,
+            spacing: LuiSpacing.spacing200,
             children: [
-              Text(
-                l10n.libraryDeleteTitle(widget.library.name),
-                style: theme.typography.display.xs,
+              Semantics(
+                header: true,
+                child: Text(
+                  l10n.libraryDeleteTitle(widget.library.name),
+                  style: theme.typography.title3.copyWith(
+                    color: theme.colors.text,
+                  ),
+                ),
               ),
               if (_deleteFailed) FailureBanner(l10n.libraryDeleteFailure),
               Text(l10n.libraryDeleteRecipeCount(_recipeCount)),

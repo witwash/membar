@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
+import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/l10n/l10n.dart';
-import 'package:membar/ui/app_spacing.dart';
 import 'package:recipes_repository/recipes_repository.dart';
 
 /// Holds what a [DefaultUnitField] has chosen: a standard unit, or a custom
@@ -104,7 +104,7 @@ class DefaultUnitField extends StatelessWidget {
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: AppSpacing.spacing100,
+          spacing: LuiSpacing.spacing100,
           children: [
             // Each control is keyed apart from the others, so none of them
             // inherits another's state — or controller — when they swap.

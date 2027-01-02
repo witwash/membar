@@ -1,5 +1,4 @@
 import 'package:flutter/widgets.dart';
-import 'package:forui/forui.dart';
 import 'package:lui_ds/lui_ds.dart';
 import 'package:membar/l10n/l10n.dart';
 
@@ -13,7 +12,7 @@ class RecipePlaceholderImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = context.theme;
+    final theme = context.luiTheme;
 
     return Semantics(
       label: context.l10n.recipeImagePlaceholderLabel,
@@ -22,13 +21,13 @@ class RecipePlaceholderImage extends StatelessWidget {
         width: size,
         height: size,
         decoration: BoxDecoration(
-          color: theme.colors.muted,
-          borderRadius: theme.style.borderRadius.md,
+          color: theme.colors.track,
+          borderRadius: BorderRadius.circular(LuiRadii.radius100),
         ),
         child: Icon(
           LuiIcons.image,
           size: size / 2,
-          color: theme.colors.mutedForeground,
+          color: theme.colors.textMuted,
         ),
       ),
     );
