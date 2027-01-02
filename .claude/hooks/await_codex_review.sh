@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+# Waits for Codex to review a pull request and hands the result to Claude.
+#
+# As a PostToolUse hook (asyncRewake) it runs in the background after every
+# Bash call, and goes on only when that call opened a pull request, marked one
+# ready or asked Codex for another review. Exit code 2 wakes Claude with what
+# is on stderr.
+#
+# By hand: await_codex_review.sh <pr-url> [commit-sha]
+set -uo pipefail
+
+readonly BOT='chatgpt-codex-connector[bot]'
+readonly WAIT_SECONDS="${CODEX_REVIEW_WAIT_SECONDS:-900}"
+
+wake() {
+  printf '%s\n' "$1" >&2
+  exit 2
+}
+
+if [[ $# -gt 0 ]]; then
+  url="$1"
+else
+  input="$(cat)"
+  command="$(jq -r '.tool_input.command // ""' <<<"$input")"
+  # Anchored to the start of a command, so a search or a commit message that
+  # mentions one of these does not count.
+  grep -Eq '(^|[;&|(])[[:space:]]*gh pr (create|ready|comment)' <<<"$command" ||
+    exit 0
+  if ! grep -Eq 'gh pr (create|ready)' <<<"$command"; then
+    grep -q '@codex review' <<<"$command" || exit 0
+  fi
+  url="$(jq -r '.tool_response | if type == "object" then .stdout // "" else tostring end' <<<"$input" |
+    grep -Eo 'https://github\.com/[^/[:space:]]+/[^/[:space:]]+/pull/[0-9]+' | tail -1)"
+  # `gh pr ready` prints no URL.
+  [[ -n "$url" ]] || url="$(gh pr view --json url -q .url 2>/dev/null)"
+fi
+[[ "$url" =~ ^https://github\.com/([^/]+/[^/]+)/pull/([0-9]+)$ ]] || exit 0
+repo="${BASH_REMATCH[1]}"
+number="${BASH_REMATCH[2]}"
+
+pr="$(gh pr view "$url" --json headRefOid,isDraft 2>/dev/null)" ||
+  wake "Could not read $url, so nothing is waiting for its Codex review."
+# Codex skips drafts until they are marked ready.
+[[ "$(jq -r .isDraft <<<"$pr")" == false ]] || exit 0
+sha="${2:-$(jq -r .headRefOid <<<"$pr")}"
+
+# Codex submits a review only when it has findings, but it always records its
+# progress in a marker inside its summary comment.
+review_state() {
+  gh api --paginate "repos/$repo/issues/$number/comments" 2>/dev/null |
+    jq -r --arg bot "$BOT" '.[] | select(.user.login == $bot) | .body' |
+    sed -n 's/.*<!-- codex-review-state:v1 \(.*\) -->.*/\1/p' | tail -1 |
+    jq -r --arg sha "$sha" '.code_review
+      | select(.commit_sha == $sha and .status == "completed")
+      | if .has_any_findings then "findings" else "clean" end' 2>/dev/null
+}
+
+findings() {
+  gh api --paginate "repos/$repo/pulls/$number/comments" 2>/dev/null |
+    jq -r --arg bot "$BOT" --arg sha "$sha" '.[]
+      | select(.user.login == $bot and .original_commit_id == $sha)
+      | "--- \(.path):\(.line // .original_line) (\(.html_url))\n\(.body)\n"'
+}
+
+# Returns on the next review or comment, or after a minute: a clean review may
+# only edit the marker, which sends no event.
+wait_for_activity() {
+  gh event listen --resource "$url" --timeout 1m \
+    --event com.github.pull_request.review.submitted.v1,com.github.pull_request.comment.created.v1 \
+    >/dev/null 2>&1
+  local status=$?
+  # 0 is an event, 8 the timeout. Anything else failed at once.
+  [[ $status -eq 0 || $status -eq 8 ]] || sleep 15
+}
+
+deadline=$((SECONDS + WAIT_SECONDS))
+while ((SECONDS < deadline)); do
+  case "$(review_state)" in
+    clean)
+      wake "Codex reviewed $url at ${sha:0:7} and found nothing. Tell the user in one line."
+      ;;
+    findings)
+      found="$(findings)"
+      if [[ -n "$found" ]]; then
+        wake "Codex reviewed $url at ${sha:0:7} and left the findings below. Check each one against the code, reproduce it with a failing test where possible, and fix the ones that hold. Then tell the user what you fixed and what you rejected, and why. Ask before you commit, push or post on the pull request, unless the user already allowed it.
+
+$found"
+      fi
+      ;;
+  esac
+  wait_for_activity
+done
+
+wake "Codex has not finished reviewing $url at ${sha:0:7} after $((WAIT_SECONDS / 60)) minutes. Tell the user, and do not assume the review is clean."
