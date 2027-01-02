@@ -2,6 +2,11 @@
 /// widgets layer.
 library;
 
+export 'src/components/button/button.dart';
+export 'src/components/button/icon_button.dart';
+export 'src/foundation/focus_ring.dart';
+export 'src/foundation/interactive.dart';
+export 'src/foundation/tap_target.dart';
 export 'src/icons/icons.dart';
 export 'src/theme/theme.dart';
 export 'src/theme/theme_data.dart';

@@ -88,6 +88,16 @@ covered as soon as it is generated.
 The gallery's own code imports only the widgets layer, like `lui_ds` itself,
 and the purity check enforces it.
 
+## Interaction
+
+Every pressable component is built on `LuiInteractive`, which handles taps,
+Enter and Space, hover, focus, button semantics and a 48×48 hit area
+(`LuiTapTarget`). Its builder gets the current `WidgetState`s and draws the
+visual, wrapped in a `LuiFocusRing` that shows while `focused` is among them.
+
+`statesController` puts a component in a state nothing is causing, which is how
+the gallery shows every state at once.
+
 ## Strings
 
 `lui_ds` has no strings of its own. A component that needs a label, such as a

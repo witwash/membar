@@ -19,7 +19,7 @@ const _radii = <(String, double, String?)>[
 @widgetbook.UseCase(name: 'radii', type: LuiRadii, path: '[Foundations]')
 Widget cornerRadii(BuildContext context) {
   final theme = context.luiTheme;
-  return FoundationPage(
+  return GalleryPage(
     title: 'Radii',
     children: [
       Wrap(

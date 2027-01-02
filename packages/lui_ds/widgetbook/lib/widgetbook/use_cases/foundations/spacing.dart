@@ -25,7 +25,7 @@ const _insets = <(String, EdgeInsets)>[
 @widgetbook.UseCase(name: 'steps', type: LuiSpacing, path: '[Foundations]')
 Widget spacingSteps(BuildContext context) {
   final theme = context.luiTheme;
-  return FoundationPage(
+  return GalleryPage(
     title: 'Spacing · base 8',
     children: [
       for (final (name, value) in _steps)
@@ -49,7 +49,7 @@ Widget spacingSteps(BuildContext context) {
 @widgetbook.UseCase(name: 'insets', type: LuiInsets, path: '[Foundations]')
 Widget spacingInsets(BuildContext context) {
   final theme = context.luiTheme;
-  return FoundationPage(
+  return GalleryPage(
     title: 'Insets',
     children: [
       for (final (name, value) in _insets)

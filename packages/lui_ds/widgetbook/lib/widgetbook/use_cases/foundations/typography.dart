@@ -25,7 +25,7 @@ final _styles = <(String, TextStyle Function(LuiTypography), bool)>[
 @widgetbook.UseCase(name: 'scale', type: LuiTypography, path: '[Foundations]')
 Widget typeScale(BuildContext context) {
   final theme = context.luiTheme;
-  return FoundationPage(
+  return GalleryPage(
     title: 'Type scale · Inter',
     children: [
       for (final (name, style, uppercase) in _styles)

@@ -1,8 +1,8 @@
-import 'dart:math' as math;
-
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lui_ds/lui_ds.dart';
+
+import '../../helpers/contrast.dart';
 
 Map<String, Color> _roles(LuiColors c) => {
   'background': c.background,
@@ -62,22 +62,6 @@ LuiColors _fromRoles(Map<String, Color> r) => LuiColors(
 
 Color _hex(int rgb, [double alpha = 1]) =>
     Color(0xFF000000 | rgb).withValues(alpha: alpha);
-
-// WCAG 2 contrast ratio between two opaque colors.
-double _contrast(Color a, Color b) {
-  double luminance(Color c) {
-    double channel(double v) => v <= 0.04045
-        ? v / 12.92
-        : math.pow((v + 0.055) / 1.055, 2.4).toDouble();
-    return 0.2126 * channel(c.r) +
-        0.7152 * channel(c.g) +
-        0.0722 * channel(c.b);
-  }
-
-  final [lighter, darker] = [luminance(a), luminance(b)]
-    ..sort((x, y) => y.compareTo(x));
-  return (lighter + 0.05) / (darker + 0.05);
-}
 
 void main() {
   group(LuiColors, () {
@@ -169,7 +153,7 @@ void main() {
           ]) {
             for (final MapEntry(key: surface, value: bg) in surfaces.entries) {
               expect(
-                _contrast(color, bg),
+                contrast(color, bg),
                 greaterThanOrEqualTo(4.5),
                 reason: '$role on $surface',
               );
@@ -187,7 +171,7 @@ void main() {
           ]) {
             for (final MapEntry(key: surface, value: bg) in surfaces.entries) {
               expect(
-                _contrast(color, bg),
+                contrast(color, bg),
                 greaterThanOrEqualTo(3),
                 reason: '$role on $surface',
               );
