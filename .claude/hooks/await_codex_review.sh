@@ -17,6 +17,7 @@ wake() {
   exit 2
 }
 
+output=''
 if [[ $# -gt 0 ]]; then
   url="$1"
 else
@@ -29,10 +30,15 @@ else
   if ! grep -Eq 'gh pr (create|ready)' <<<"$command"; then
     grep -q '@codex review' <<<"$command" || exit 0
   fi
-  url="$(jq -r '.tool_response | if type == "object" then .stdout // "" else tostring end' <<<"$input" |
+  output="$(jq -r '.tool_response
+    | if type == "object" then "\(.stdout // "")\n\(.stderr // "")" else tostring end' <<<"$input")"
+  # Already ready, or turned back into a draft: Codex will not review.
+  grep -Eq 'Pull request .* is (already|converted to) "' <<<"$output" && exit 0
+  # `gh pr ready` names the pull request as owner/repo#number.
+  url="$(sed -E 's|.*Pull request ([^/[:space:]]+/[^#[:space:]]+)#([0-9]+) is marked.*|https://github.com/\1/pull/\2|' <<<"$output" |
     grep -Eo 'https://github\.com/[^/[:space:]]+/[^/[:space:]]+/pull/[0-9]+' | tail -1)"
-  # `gh pr ready` prints no URL.
-  [[ -n "$url" ]] || url="$(gh pr view --json url -q .url 2>/dev/null)"
+  [[ -n "$url" ]] ||
+    wake "Could not tell which pull request that command was for, so nothing is waiting for its Codex review. If it opened one, run $0 <pr-url> in the background."
 fi
 [[ "$url" =~ ^https://github\.com/([^/]+/[^/]+)/pull/([0-9]+)$ ]] || exit 0
 repo="${BASH_REMATCH[1]}"
@@ -44,11 +50,23 @@ pr="$(gh pr view "$url" --json headRefOid,isDraft 2>/dev/null)" ||
 [[ "$(jq -r .isDraft <<<"$pr")" == false ]] || exit 0
 sha="${2:-$(jq -r .headRefOid <<<"$pr")}"
 
+# When this review was asked for, by GitHub's clock. An earlier review of the
+# same commit must not pass for it. Empty for a new pull request, which has no
+# earlier one.
+requested_at=''
+if [[ "$output" =~ \#issuecomment-([0-9]+) ]]; then
+  requested_at="$(gh api "repos/$repo/issues/comments/${BASH_REMATCH[1]}" -q .created_at 2>/dev/null)"
+elif grep -q 'is marked as "ready for review"' <<<"$output"; then
+  requested_at="$(gh api --paginate "repos/$repo/issues/$number/events" 2>/dev/null |
+    jq -r '.[] | select(.event == "ready_for_review") | .created_at' | tail -1)"
+fi
+
 # Codex submits a review only when it has findings, but it always records its
 # progress in a marker inside its summary comment.
 review_state() {
   gh api --paginate "repos/$repo/issues/$number/comments" 2>/dev/null |
-    jq -r --arg bot "$BOT" '.[] | select(.user.login == $bot) | .body' |
+    jq -r --arg bot "$BOT" --arg since "$requested_at" '.[]
+      | select(.user.login == $bot and .updated_at >= $since) | .body' |
     sed -n 's/.*<!-- codex-review-state:v1 \(.*\) -->.*/\1/p' | tail -1 |
     jq -r --arg sha "$sha" '.code_review
       | select(.commit_sha == $sha and .status == "completed")
@@ -57,8 +75,8 @@ review_state() {
 
 findings() {
   gh api --paginate "repos/$repo/pulls/$number/comments" 2>/dev/null |
-    jq -r --arg bot "$BOT" --arg sha "$sha" '.[]
-      | select(.user.login == $bot and .original_commit_id == $sha)
+    jq -r --arg bot "$BOT" --arg sha "$sha" --arg since "$requested_at" '.[]
+      | select(.user.login == $bot and .original_commit_id == $sha and .created_at >= $since)
       | "--- \(.path):\(.line // .original_line) (\(.html_url))\n\(.body)\n"'
 }
 
