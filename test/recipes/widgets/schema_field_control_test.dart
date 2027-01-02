@@ -102,9 +102,7 @@ void main() {
         );
 
         expect(formKey.currentState!.validate(), isFalse);
-        // forui swaps the error widget in a frame later, from a post-frame
-        // callback on the field's states controller.
-        await tester.pumpAndSettle();
+        await tester.pump();
         expect(find.text('This field is required.'), findsOneWidget);
       });
     });
@@ -240,9 +238,7 @@ void main() {
         final (_, formKey) = await pumpControl(tester, requiredField);
 
         expect(formKey.currentState!.validate(), isFalse);
-        // forui swaps the error widget in a frame later, from a post-frame
-        // callback on the field's states controller.
-        await tester.pumpAndSettle();
+        await tester.pump();
         expect(find.text('This field is required.'), findsOneWidget);
       });
 
@@ -260,9 +256,7 @@ void main() {
         await tester.enterText(find.byType(EditableText), 'lots');
 
         expect(formKey.currentState!.validate(), isFalse);
-        // forui swaps the error widget in a frame later, from a post-frame
-        // callback on the field's states controller.
-        await tester.pumpAndSettle();
+        await tester.pump();
         expect(find.text('Enter a number.'), findsOneWidget);
         expect(find.text('This field is required.'), findsNothing);
         expect(controller.value, isNull);

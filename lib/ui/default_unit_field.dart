@@ -109,21 +109,17 @@ class DefaultUnitField extends StatelessWidget {
             // Each control is keyed apart from the others, so none of them
             // inherits another's state — or controller — when they swap.
             if (lockedUnit case final CustomUnit unit)
-              FTextFormField(
+              LuiTextFormField(
                 key: ValueKey(('locked-unit', unit.label)),
-                label: Text(l10n.defaultUnitCustomFieldLabel),
+                label: l10n.defaultUnitCustomFieldLabel,
                 enabled: false,
-                control: FTextFieldControl.managed(
-                  initial: TextEditingValue(text: unit.label),
-                ),
+                initialValue: unit.label,
               )
             else if (showCustom)
-              FTextFormField(
+              LuiTextFormField(
                 key: const ValueKey('custom-unit'),
-                label: Text(l10n.defaultUnitCustomFieldLabel),
-                control: FTextFieldControl.managed(
-                  controller: controller.customLabel,
-                ),
+                label: l10n.defaultUnitCustomFieldLabel,
+                controller: controller.customLabel,
               )
             else
               FSelect<StandardUnit>(

@@ -147,19 +147,15 @@ class IngredientRowField extends StatelessWidget {
           spacing: LuiSpacing.spacing100,
           children: [
             Expanded(
-              child: FTextFormField(
-                label: Text(l10n.recipeEditorQuantityLabel),
-                control: FTextFieldControl.managed(
-                  controller: controllers.quantity,
-                ),
+              child: LuiTextFormField(
+                label: l10n.recipeEditorQuantityLabel,
+                controller: controllers.quantity,
               ),
             ),
             Expanded(
-              child: FTextFormField(
-                label: Text(l10n.recipeEditorUnitLabel),
-                control: FTextFieldControl.managed(
-                  controller: controllers.unit,
-                ),
+              child: LuiTextFormField(
+                label: l10n.recipeEditorUnitLabel,
+                controller: controllers.unit,
               ),
             ),
           ],

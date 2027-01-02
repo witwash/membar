@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lui_ds/lui_ds.dart';
 
@@ -11,6 +13,7 @@ void main() {
             colors: LuiColors.dark,
             typography: LuiTypography.inter,
             shadows: LuiShadows.dark,
+            keyboardAppearance: Brightness.dark,
           ),
         ),
       );
@@ -24,6 +27,7 @@ void main() {
             colors: LuiColors.light,
             typography: LuiTypography.inter,
             shadows: LuiShadows.light,
+            keyboardAppearance: Brightness.light,
           ),
         ),
       );
@@ -47,12 +51,14 @@ void main() {
             colors: LuiColors.light,
             typography: typography,
             shadows: LuiShadows.light,
+            keyboardAppearance: Brightness.light,
           ),
           equals(
             LuiThemeData(
               colors: LuiColors.light,
               typography: typography,
               shadows: LuiShadows.light,
+              keyboardAppearance: Brightness.light,
             ),
           ),
         );
@@ -79,6 +85,7 @@ void main() {
               colors: LuiColors.dark.lerp(LuiColors.light, 0.5),
               typography: LuiTypography.inter,
               shadows: LuiShadows.dark.lerp(LuiShadows.light, 0.5),
+              keyboardAppearance: Brightness.light,
             ),
           ),
         );

@@ -127,14 +127,12 @@ class _StarterRenameSheetState extends State<StarterRenameSheet> {
                 spacing: LuiSpacing.spacing100,
                 children: [
                   Expanded(
-                    child: FTextFormField(
+                    child: LuiTextFormField(
                       // A disabled field stops validating and would keep the
                       // error it had when skipped, so a toggle rebuilds it.
                       key: ValueKey((recipe.key, _skipped[index])),
-                      label: Text(l10n.starterRenameFieldLabel(recipe.name)),
-                      control: FTextFieldControl.managed(
-                        controller: _controllers[index],
-                      ),
+                      label: l10n.starterRenameFieldLabel(recipe.name),
+                      controller: _controllers[index],
                       enabled: !_skipped[index],
                       autofocus: index == 0,
                       autovalidateMode: AutovalidateMode.always,

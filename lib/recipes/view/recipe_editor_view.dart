@@ -177,11 +177,15 @@ class _RecipeEditorViewState extends State<RecipeEditorView> {
                   const RecipeCoverField(),
                   KeyedSubtree(
                     key: _nameKey,
-                    child: FTextFormField(
-                      label: RequiredFieldLabel(l10n.recipeEditorNameLabel),
-                      control: FTextFieldControl.managed(
-                        controller: _nameController,
+                    child: LuiTextFormField(
+                      label: l10n.recipeEditorRequiredFieldMark(
+                        l10n.recipeEditorNameLabel,
                       ),
+                      semanticLabel: l10n
+                          .recipeEditorRequiredFieldSemanticLabel(
+                            l10n.recipeEditorNameLabel,
+                          ),
+                      controller: _nameController,
                       // Corrections clear the error as they are typed, rather
                       // than leaving it on screen until the next Save.
                       autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -213,11 +217,9 @@ class _RecipeEditorViewState extends State<RecipeEditorView> {
                     onAdd: _addTag,
                   ),
                   SectionTitle(l10n.recipeNotesSectionTitle),
-                  FTextFormField(
-                    label: Text(l10n.recipeEditorNotesLabel),
-                    control: FTextFieldControl.managed(
-                      controller: _notesController,
-                    ),
+                  LuiTextFormField(
+                    label: l10n.recipeEditorNotesLabel,
+                    controller: _notesController,
                     minLines: 3,
                     maxLines: 5,
                   ),
@@ -527,12 +529,10 @@ class _TagsSection extends StatelessWidget {
           spacing: LuiSpacing.spacing100,
           children: [
             Expanded(
-              child: FTextFormField(
-                label: Text(l10n.recipeEditorNewTagLabel),
-                control: FTextFieldControl.managed(
-                  controller: newTagController,
-                ),
-                onSubmit: (_) => onAdd(),
+              child: LuiTextFormField(
+                label: l10n.recipeEditorNewTagLabel,
+                controller: newTagController,
+                onSubmitted: (_) => onAdd(),
               ),
             ),
             LuiButton(

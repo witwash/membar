@@ -4,7 +4,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forui/forui.dart';
 import 'package:lui_ds/lui_ds.dart';
-import 'package:membar/recipes/recipes.dart';
 
 import '../helpers/helpers.dart';
 
@@ -22,19 +21,19 @@ void main() {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: LuiSpacing.spacing200,
             children: [
-              const FTextField(hint: 'Search'),
-              FTextFormField(
-                label: const RequiredFieldLabel('Name'),
+              const LuiTextField(
+                hint: 'Search',
+                variant: LuiTextFieldVariant.search,
+              ),
+              LuiTextFormField(
+                label: 'Name *',
+                semanticLabel: 'Name, required',
                 autofillHints: const [AutofillHints.name],
                 autovalidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) => (value ?? '').isEmpty ? nameError : null,
               ),
-              const FTextFormField(
-                label: Text('Notes'),
-                minLines: 3,
-                maxLines: 5,
-              ),
-              const FTextFormField(label: Text('Unit'), enabled: false),
+              LuiTextFormField(label: 'Notes', minLines: 3, maxLines: 5),
+              LuiTextFormField(label: 'Unit', enabled: false),
             ],
           ),
         ),
@@ -124,20 +123,17 @@ void main() {
 
     // A hint is drawn only while the field is empty, but it is the only name
     // the field has.
-    testWidgets(
-      'keep a name given by the hint once they hold text',
-      (tester) async {
-        await tester.pumpApp(buildSubject());
+    testWidgets('keep a name given by the hint once they hold text', (
+      tester,
+    ) async {
+      await tester.pumpApp(buildSubject());
 
-        await tester.enterText(findTextField('Search'), 'neg');
-        await tester.pumpAndSettle();
+      await tester.enterText(findTextField('Search'), 'neg');
+      await tester.pumpAndSettle();
 
-        expect(findTextField('Search'), findsOneWidget);
-        expect(tester.textIn('Search'), 'neg');
-      },
-      tags: TestTag.a11y,
-      skip: true,
-    ); // $forUiDefect
+      expect(findTextField('Search'), findsOneWidget);
+      expect(tester.textIn('Search'), 'neg');
+    }, tags: TestTag.a11y);
 
     testWidgets('describe their error while they are invalid', (tester) async {
       await tester.pumpApp(buildSubject());
@@ -170,24 +166,19 @@ void main() {
     // platform supports announcements, so neither covers an error that
     // appears while typing.
     for (final supported in [false, true]) {
-      testWidgets(
-        'announce an error as it appears, on a platform with'
-        '${supported ? '' : 'out'} announcements',
-        (tester) async {
-          useAnnouncements(tester, supported: supported);
-          await tester.pumpApp(buildSubject());
+      testWidgets('announce an error as it appears, on a platform with'
+          '${supported ? '' : 'out'} announcements', (tester) async {
+        useAnnouncements(tester, supported: supported);
+        await tester.pumpApp(buildSubject());
 
-          expect(find.bySemanticsLabel(nameError), findsNothing);
-          await enterInvalidName(tester);
+        expect(find.bySemanticsLabel(nameError), findsNothing);
+        await enterInvalidName(tester);
 
-          expect(
-            tester.getSemantics(find.bySemanticsLabel(nameError)),
-            isSemantics(label: nameError, isLiveRegion: true),
-          );
-        },
-        tags: TestTag.a11y,
-        skip: supported, // forui defect — fixed by swap
-      );
+        expect(
+          tester.getSemantics(find.bySemanticsLabel(nameError)),
+          isSemantics(label: nameError, isLiveRegion: true),
+        );
+      }, tags: TestTag.a11y);
     }
 
     testWidgets('tell the platform what it can autofill', (tester) async {
