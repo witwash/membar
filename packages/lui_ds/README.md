@@ -102,9 +102,10 @@ const Icon(LuiIcons.plus);
 The font is vendored rather than taken from `phosphor_flutter`, whose last
 release subclasses `IconData` and imports Material, so it does not build on
 Flutter 3.50. To add an icon, copy its codepoint from `src/regular/style.css`
-in `@phosphor-icons/web` 2.1.2, add it to `LuiIcons`, its test and the icons
-foundations page. The test fails when the bundled font has no glyph for a
-codepoint.
+in `@phosphor-icons/web` 2.1.2, then add the constant to `LuiIcons` and to
+`LuiIcons.byName`, which the gallery page and the test read. The test compares
+each codepoint with that stylesheet, kept in `test/fixtures/`, so replace the
+stylesheet whenever the font is updated.
 
 ## Fonts
 

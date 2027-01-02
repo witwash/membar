@@ -1,26 +1,27 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lui_ds/lui_ds.dart';
 
-const Map<String, IconData> _icons = {
-  'arrowDown': LuiIcons.arrowDown,
-  'arrowUp': LuiIcons.arrowUp,
-  'arrowsDownUp': LuiIcons.arrowsDownUp,
-  'bookOpen': LuiIcons.bookOpen,
-  'camera': LuiIcons.camera,
-  'caretUpDown': LuiIcons.caretUpDown,
-  'carrot': LuiIcons.carrot,
-  'check': LuiIcons.check,
-  'image': LuiIcons.image,
-  'pencilSimple': LuiIcons.pencilSimple,
-  'plus': LuiIcons.plus,
-  'stack': LuiIcons.stack,
-  'trash': LuiIcons.trash,
-  'x': LuiIcons.x,
-};
+/// Phosphor's codepoints by icon name, from the stylesheet of the release the
+/// bundled font came from.
+Map<String, int> _upstreamCodePoints() {
+  final css = File('test/fixtures/phosphor-2.1.2-regular.css')
+      .readAsStringSync();
+  final rule = RegExp(
+    r'\.ph-([a-z0-9-]+):before \{\s*content: "\\([0-9a-f]+)"',
+  );
+  return {
+    for (final match in rule.allMatches(css))
+      match[1]!: int.parse(match[2]!, radix: 16),
+  };
+}
+
+String _kebabCase(String camelCase) => camelCase.replaceAllMapped(
+  RegExp('[A-Z]'),
+  (match) => '-${match[0]!.toLowerCase()}',
+);
 
 /// The glyph id the font's Windows Unicode BMP cmap (format 4) gives
 /// [codePoint], or 0 when the font has no glyph for it.
@@ -43,7 +44,11 @@ int _glyphId(ByteData font, int codePoint) {
     }
   }
   expect(subtable, isNot(-1), reason: 'the font has no Windows BMP cmap');
-  expect(font.getUint16(subtable), 4, reason: 'the cmap is not format 4');
+  expect(
+    font.getUint16(subtable),
+    equals(4),
+    reason: 'the cmap is not format 4',
+  );
 
   final segments = font.getUint16(subtable + 6) ~/ 2;
   final ends = subtable + 14;
@@ -69,17 +74,43 @@ int _glyphId(ByteData font, int codePoint) {
 void main() {
   group(LuiIcons, () {
     late ByteData font;
+    late Map<String, int> upstreamCodePoints;
 
-    setUpAll(() {
+    setUp(() {
       font = ByteData.sublistView(
         File('assets/fonts/Phosphor-Regular.ttf').readAsBytesSync(),
       );
+      upstreamCodePoints = _upstreamCodePoints();
     });
 
-    for (final MapEntry(key: name, value: icon) in _icons.entries) {
-      test('$name draws from the bundled Phosphor font', () {
-        expect(icon.fontFamily, 'Phosphor');
-        expect(icon.fontPackage, 'lui_ds');
+    test('byName lists every declared icon', () {
+      final source = File('lib/src/icons/icons.dart').readAsStringSync();
+      final declared = [
+        for (final match in RegExp(
+          r'static const (\w+) = IconData\(',
+        ).allMatches(source))
+          match[1],
+      ];
+
+      expect(declared, isNotEmpty);
+      expect(LuiIcons.byName.keys, unorderedEquals(declared));
+    });
+
+    test('every icon draws from the font the pubspec bundles', () {
+      final family = RegExp(
+        r'- family: (\w+)\s+fonts:\s+- asset: assets/fonts/Phosphor-Regular\.ttf',
+      ).firstMatch(File('pubspec.yaml').readAsStringSync())?[1];
+
+      expect(family, isNotNull);
+      for (final icon in LuiIcons.byName.values) {
+        expect(icon.fontFamily, equals(family));
+        expect(icon.fontPackage, equals('lui_ds'));
+      }
+    });
+
+    for (final MapEntry(key: name, value: icon) in LuiIcons.byName.entries) {
+      test("$name has the codepoint of Phosphor's ${_kebabCase(name)}", () {
+        expect(icon.codePoint, equals(upstreamCodePoints[_kebabCase(name)]));
       });
 
       test('$name has a glyph in the font', () {
@@ -88,7 +119,7 @@ void main() {
     }
 
     test('a codepoint outside the font has no glyph', () {
-      expect(_glyphId(font, 0x41), 0);
+      expect(_glyphId(font, 0x41), isZero);
     });
   });
 }

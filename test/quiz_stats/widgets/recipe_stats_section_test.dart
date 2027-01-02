@@ -49,7 +49,7 @@ void main() {
     ) async {
       await pumpSection(tester, statsOf(recipeId, [false, true]));
 
-      expect(iconsInOrder(tester), [LuiIcons.x, LuiIcons.check]);
+      expect(iconsInOrder(tester), equals([LuiIcons.x, LuiIcons.check]));
       expect(
         find.bySemanticsLabel(
           'Recent answers, oldest first: missed, remembered',
@@ -68,13 +68,16 @@ void main() {
         statsOf(recipeId, [true, false, true, true, false]),
       );
 
-      expect(iconsInOrder(tester), [
-        LuiIcons.check,
-        LuiIcons.x,
-        LuiIcons.check,
-        LuiIcons.check,
-        LuiIcons.x,
-      ]);
+      expect(
+        iconsInOrder(tester),
+        equals([
+          LuiIcons.check,
+          LuiIcons.x,
+          LuiIcons.check,
+          LuiIcons.check,
+          LuiIcons.x,
+        ]),
+      );
       expect(
         find.bySemanticsLabel(
           'Recent answers, oldest first: '

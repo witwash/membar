@@ -7,7 +7,8 @@ const _package = 'lui_ds';
 ///
 /// Only the regular font is bundled. To add an icon, take its codepoint from
 /// `src/regular/style.css` in the `@phosphor-icons/web` release the font came
-/// from (2.1.2), and name the constant after the icon in camelCase.
+/// from (2.1.2), name the constant after the icon in camelCase, and add it to
+/// [byName].
 abstract final class LuiIcons {
   /// `arrow-down`.
   static const arrowDown = IconData(
@@ -102,4 +103,22 @@ abstract final class LuiIcons {
 
   /// `x`.
   static const x = IconData(0xe4f6, fontFamily: _family, fontPackage: _package);
+
+  /// Every icon above, by its constant's name.
+  static const Map<String, IconData> byName = {
+    'arrowDown': arrowDown,
+    'arrowUp': arrowUp,
+    'arrowsDownUp': arrowsDownUp,
+    'bookOpen': bookOpen,
+    'camera': camera,
+    'caretUpDown': caretUpDown,
+    'carrot': carrot,
+    'check': check,
+    'image': image,
+    'pencilSimple': pencilSimple,
+    'plus': plus,
+    'stack': stack,
+    'trash': trash,
+    'x': x,
+  };
 }
