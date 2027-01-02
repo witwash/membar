@@ -41,11 +41,11 @@ void main() {
     ) async {
       await tester.pumpLui(buildSubject());
 
-      expect(tester.getSize(subject), const Size(48, 48));
+      expect(tester.getSize(subject), equals(const Size(48, 48)));
       await tester.tapAt(tester.getTopLeft(subject) + const Offset(1, 1));
       await tester.tapAt(tester.getBottomRight(subject) - const Offset(1, 1));
 
-      expect(presses, 2);
+      expect(presses, equals(2));
     });
 
     for (final key in [
@@ -59,7 +59,7 @@ void main() {
         await tester.sendKeyEvent(LogicalKeyboardKey.tab);
         await tester.sendKeyEvent(key);
 
-        expect(presses, 1);
+        expect(presses, equals(1));
       });
     }
 
@@ -73,7 +73,7 @@ void main() {
           const ButtonActivateIntent(),
         );
 
-        expect(presses, 1);
+        expect(presses, equals(1));
       },
     );
 
@@ -82,7 +82,7 @@ void main() {
 
       final gesture = await tester.startGesture(tester.getCenter(subject));
       await tester.pump(kPressTimeout);
-      expect(states, {WidgetState.pressed});
+      expect(states, equals({WidgetState.pressed}));
 
       await gesture.up();
       await tester.pump();
@@ -100,7 +100,7 @@ void main() {
       await tester.pump();
 
       expect(states, isEmpty);
-      expect(presses, 0);
+      expect(presses, equals(0));
     });
 
     testWidgets('stops being pressed when disabled mid-press', (tester) async {
@@ -109,10 +109,10 @@ void main() {
       await tester.pump(kPressTimeout);
 
       await tester.pumpLui(buildSubject(enabled: false));
-      expect(states, {WidgetState.disabled});
+      expect(states, equals({WidgetState.disabled}));
 
       await gesture.up();
-      expect(presses, 0);
+      expect(presses, equals(0));
     });
 
     testWidgets('is hovered while a mouse is over it', (tester) async {
@@ -123,7 +123,7 @@ void main() {
       await mouse.addPointer(location: Offset.zero);
       await mouse.moveTo(tester.getCenter(subject));
       await tester.pump();
-      expect(states, {WidgetState.hovered});
+      expect(states, equals({WidgetState.hovered}));
 
       await mouse.moveTo(Offset.zero);
       await tester.pump();
@@ -138,7 +138,7 @@ void main() {
         await tester.sendKeyEvent(LogicalKeyboardKey.tab);
         await tester.pump();
 
-        expect(states, {WidgetState.focused});
+        expect(states, equals({WidgetState.focused}));
       });
 
       testWidgets('is not reported in touch highlight mode', (tester) async {
@@ -166,9 +166,9 @@ void main() {
         await tester.sendKeyEvent(LogicalKeyboardKey.tab);
         await tester.sendKeyEvent(LogicalKeyboardKey.enter);
 
-        expect(presses, 0);
+        expect(presses, equals(0));
         expect(Focus.of(tester.element(find.text('Stir'))).hasFocus, isFalse);
-        expect(states, {WidgetState.disabled});
+        expect(states, equals({WidgetState.disabled}));
       });
     });
 
@@ -177,18 +177,31 @@ void main() {
         await tester.pumpLui(buildSubject());
         await tester.sendKeyEvent(LogicalKeyboardKey.tab);
 
-        await tester.pumpLui(buildSubject(enabled: false, busy: true));
+        await tester.pumpLui(buildSubject(busy: true));
         await tester.pump();
         await tester.tap(subject);
         await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.sendKeyEvent(LogicalKeyboardKey.space);
+        Actions.invoke(
+          tester.element(find.text('Stir')),
+          const ButtonActivateIntent(),
+        );
 
-        expect(presses, 0);
+        expect(presses, equals(0));
         expect(
           Focus.of(tester.element(find.text('Stir'))).hasPrimaryFocus,
           isTrue,
         );
         expect(states, isNot(contains(WidgetState.disabled)));
       });
+    });
+
+    testWidgets('is busy rather than disabled with no onPressed', (
+      tester,
+    ) async {
+      await tester.pumpLui(buildSubject(enabled: false, busy: true));
+
+      expect(states, isEmpty);
     });
 
     group('semantics', () {
@@ -214,7 +227,7 @@ void main() {
 
         tester.semantics.tap(find.semantics.byLabel('Stir'));
 
-        expect(presses, 1);
+        expect(presses, equals(1));
       });
 
       testWidgets('semanticLabel replaces the text', (tester) async {
@@ -269,12 +282,12 @@ void main() {
         final controller = WidgetStatesController({WidgetState.hovered});
         addTearDown(controller.dispose);
         await tester.pumpLui(buildSubject(statesController: controller));
-        expect(states, {WidgetState.hovered});
+        expect(states, equals({WidgetState.hovered}));
 
         controller.update(WidgetState.pressed, true);
         await tester.pump();
 
-        expect(states, {WidgetState.hovered, WidgetState.pressed});
+        expect(states, equals({WidgetState.hovered, WidgetState.pressed}));
       });
     });
   });

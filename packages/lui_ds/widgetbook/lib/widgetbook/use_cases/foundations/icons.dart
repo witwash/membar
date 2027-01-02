@@ -10,7 +10,7 @@ const _iconSize = 24.0;
 @widgetbook.UseCase(name: 'icons', type: LuiIcons, path: '[Foundations]')
 Widget icons(BuildContext context) {
   final theme = context.luiTheme;
-  return FoundationPage(
+  return GalleryPage(
     title: 'Icons',
     children: [
       Wrap(

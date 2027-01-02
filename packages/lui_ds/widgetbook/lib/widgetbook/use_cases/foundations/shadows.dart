@@ -17,7 +17,7 @@ final _elevations = <(String, List<BoxShadow> Function(LuiShadows))>[
 @widgetbook.UseCase(name: 'elevations', type: LuiShadows, path: '[Foundations]')
 Widget elevations(BuildContext context) {
   final theme = context.luiTheme;
-  return FoundationPage(
+  return GalleryPage(
     title: 'Shadows',
     children: [
       Wrap(

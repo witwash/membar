@@ -37,7 +37,7 @@ final _roles = <(String, Color Function(LuiColors))>[
 /// so a translucent role reads as it will in the app.
 @widgetbook.UseCase(name: 'roles', type: LuiColors, path: '[Foundations]')
 Widget colorRoles(BuildContext context) {
-  return FoundationPage(
+  return GalleryPage(
     title: 'Color roles',
     children: [
       for (final (name, role) in _roles)

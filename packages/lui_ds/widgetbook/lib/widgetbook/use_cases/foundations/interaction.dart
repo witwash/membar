@@ -26,7 +26,7 @@ Widget interactiveStates(BuildContext context) {
     ),
   );
 
-  return FoundationPage(
+  return GalleryPage(
     title: 'Interactive',
     children: [
       Sample(
@@ -49,7 +49,7 @@ Widget interactiveStates(BuildContext context) {
 @widgetbook.UseCase(name: 'hit area', type: LuiTapTarget, path: '[Foundations]')
 Widget tapTarget(BuildContext context) {
   final colors = context.luiTheme.colors;
-  return FoundationPage(
+  return GalleryPage(
     title: 'Tap target',
     children: [
       Sample(
@@ -77,7 +77,7 @@ Widget tapTarget(BuildContext context) {
 )
 Widget focusRing(BuildContext context) {
   final theme = context.luiTheme;
-  return FoundationPage(
+  return GalleryPage(
     title: 'Focus ring',
     children: [
       for (final visible in [true, false])

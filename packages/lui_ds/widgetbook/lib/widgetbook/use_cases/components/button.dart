@@ -8,7 +8,7 @@ void _onPressed() {}
 /// Every variant in every state.
 @widgetbook.UseCase(name: 'states', type: LuiButton, path: '[Components]')
 Widget buttonStates(BuildContext context) {
-  return FoundationPage(
+  return GalleryPage(
     title: 'Button states',
     children: [
       for (final variant in LuiButtonVariant.values)
@@ -47,7 +47,7 @@ Widget buttonStates(BuildContext context) {
 /// The leading icon and block options, in every variant.
 @widgetbook.UseCase(name: 'options', type: LuiButton, path: '[Components]')
 Widget buttonOptions(BuildContext context) {
-  return FoundationPage(
+  return GalleryPage(
     title: 'Button options',
     children: [
       for (final variant in LuiButtonVariant.values) ...[

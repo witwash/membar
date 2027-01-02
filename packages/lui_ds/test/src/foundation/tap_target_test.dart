@@ -14,11 +14,14 @@ void main() {
     ) async {
       await tester.pumpLui(const LuiTapTarget(child: small));
 
-      expect(tester.getSize(find.byType(LuiTapTarget)), const Size(48, 48));
-      expect(tester.getSize(find.byKey(visual)), const Size(20, 20));
+      expect(
+        tester.getSize(find.byType(LuiTapTarget)),
+        equals(const Size(48, 48)),
+      );
+      expect(tester.getSize(find.byKey(visual)), equals(const Size(20, 20)));
       expect(
         tester.getCenter(find.byKey(visual)),
-        tester.getCenter(find.byType(LuiTapTarget)),
+        equals(tester.getCenter(find.byType(LuiTapTarget))),
       );
     });
 
@@ -27,7 +30,10 @@ void main() {
         const LuiTapTarget(child: SizedBox(width: 100, height: 60)),
       );
 
-      expect(tester.getSize(find.byType(LuiTapTarget)), const Size(100, 60));
+      expect(
+        tester.getSize(find.byType(LuiTapTarget)),
+        equals(const Size(100, 60)),
+      );
     });
 
     testWidgets('stretches the child with a parent that stretches it', (
@@ -37,17 +43,17 @@ void main() {
         const SizedBox(width: 200, child: LuiTapTarget(child: small)),
       );
 
-      expect(tester.getSize(find.byKey(visual)), const Size(200, 20));
+      expect(tester.getSize(find.byKey(visual)), equals(const Size(200, 20)));
     });
 
     testWidgets('reports intrinsic sizes of at least 48', (tester) async {
       await tester.pumpLui(const LuiTapTarget(child: small));
 
       final box = tester.renderObject<RenderBox>(find.byType(LuiTapTarget));
-      expect(box.getMinIntrinsicWidth(double.infinity), 48);
-      expect(box.getMaxIntrinsicWidth(double.infinity), 48);
-      expect(box.getMinIntrinsicHeight(double.infinity), 48);
-      expect(box.getMaxIntrinsicHeight(double.infinity), 48);
+      expect(box.getMinIntrinsicWidth(double.infinity), equals(48));
+      expect(box.getMaxIntrinsicWidth(double.infinity), equals(48));
+      expect(box.getMinIntrinsicHeight(double.infinity), equals(48));
+      expect(box.getMaxIntrinsicHeight(double.infinity), equals(48));
     });
 
     testWidgets('dry layout matches layout', (tester) async {
@@ -60,11 +66,11 @@ void main() {
           tester.getTopLeft(find.text('Shake')).dy -
           tester.getTopLeft(find.byType(LuiTapTarget)).dy;
 
-      expect(box.getDryLayout(box.constraints), box.size);
+      expect(box.getDryLayout(box.constraints), equals(box.size));
       expect(top, greaterThan(0));
       expect(
         box.getDryBaseline(box.constraints, baseline),
-        top + text.getDryBaseline(text.constraints, baseline)!,
+        equals(top + text.getDryBaseline(text.constraints, baseline)!),
       );
     });
 

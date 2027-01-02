@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:lui_ds/src/foundation/focus_ring.dart';
 import 'package:lui_ds/src/foundation/interactive.dart';
+import 'package:lui_ds/src/foundation/state_style.dart';
 import 'package:lui_ds/src/theme/theme.dart';
 import 'package:lui_ds/src/tokens/radii.dart';
 
@@ -29,7 +30,6 @@ class LuiIconButton extends StatelessWidget {
 
   static const double _dimension = 36;
   static const double _iconSize = 20;
-  static const double _disabledOpacity = 0.45;
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +42,9 @@ class LuiIconButton extends StatelessWidget {
         widthFactor: 1,
         heightFactor: 1,
         child: Opacity(
-          opacity: states.contains(WidgetState.disabled) ? _disabledOpacity : 1,
+          opacity: states.contains(WidgetState.disabled)
+              ? StateStyle.disabledOpacity
+              : 1,
           child: LuiFocusRing(
             visible: states.contains(WidgetState.focused),
             borderRadius: LuiRadii.radius100,
@@ -51,9 +53,9 @@ class LuiIconButton extends StatelessWidget {
               height: _dimension,
               decoration: BoxDecoration(
                 color: states.contains(WidgetState.pressed)
-                    ? colors.text.withValues(alpha: 0.14)
+                    ? colors.text.withValues(alpha: StateStyle.pressWash)
                     : states.contains(WidgetState.hovered)
-                    ? colors.text.withValues(alpha: 0.07)
+                    ? colors.text.withValues(alpha: StateStyle.hoverWash)
                     : null,
                 borderRadius: BorderRadius.circular(LuiRadii.radius100),
               ),

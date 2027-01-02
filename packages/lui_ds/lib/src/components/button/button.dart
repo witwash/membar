@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:lui_ds/src/components/button/button_spinner.dart';
 import 'package:lui_ds/src/foundation/focus_ring.dart';
 import 'package:lui_ds/src/foundation/interactive.dart';
+import 'package:lui_ds/src/foundation/state_style.dart';
 import 'package:lui_ds/src/theme/theme.dart';
 import 'package:lui_ds/src/tokens/colors.dart';
 import 'package:lui_ds/src/tokens/radii.dart';
@@ -72,7 +73,6 @@ class LuiButton extends StatelessWidget {
   static const double _minHeight = 48;
   static const double _ghostMinHeight = 36;
   static const double _iconSize = 18;
-  static const double _disabledOpacity = 0.45;
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +86,9 @@ class LuiButton extends StatelessWidget {
       busy: busyLabel != null,
       statesController: statesController,
       builder: (context, states) => Opacity(
-        opacity: states.contains(WidgetState.disabled) ? _disabledOpacity : 1,
+        opacity: states.contains(WidgetState.disabled)
+            ? StateStyle.disabledOpacity
+            : 1,
         child: LuiFocusRing(
           visible: states.contains(WidgetState.focused),
           borderRadius: LuiRadii.radius100,
@@ -145,8 +147,8 @@ class LuiButton extends StatelessWidget {
 }
 
 // The hover and press washes are Nocturne's `.btn` percentages. Nocturne has no
-// destructive button; its press wash stops at 18% because 22% drops the label
-// below 4.5:1 on the light background.
+// destructive button; its washes are fainter because 12% already drops the
+// label below 4.5:1 on the light `surfaceSunken`.
 class _ButtonStyle {
   const _ButtonStyle({
     required this.foreground,
@@ -166,8 +168,8 @@ class _ButtonStyle {
       LuiButtonVariant.secondary => _ButtonStyle(
         foreground: colors.text,
         border: colors.border,
-        hovered: colors.text.withValues(alpha: 0.07),
-        pressed: colors.text.withValues(alpha: 0.14),
+        hovered: colors.text.withValues(alpha: StateStyle.hoverWash),
+        pressed: colors.text.withValues(alpha: StateStyle.pressWash),
       ),
       LuiButtonVariant.ghost => _ButtonStyle(
         foreground: colors.accentText,
@@ -177,8 +179,8 @@ class _ButtonStyle {
       LuiButtonVariant.destructive => _ButtonStyle(
         foreground: colors.dangerText,
         border: colors.danger,
-        hovered: colors.danger.withValues(alpha: 0.12),
-        pressed: colors.danger.withValues(alpha: 0.18),
+        hovered: colors.danger.withValues(alpha: 0.05),
+        pressed: colors.danger.withValues(alpha: 0.10),
       ),
     };
   }

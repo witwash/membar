@@ -8,7 +8,7 @@ void _onPressed() {}
 /// The icon button in every state.
 @widgetbook.UseCase(name: 'states', type: LuiIconButton, path: '[Components]')
 Widget iconButtonStates(BuildContext context) {
-  return FoundationPage(
+  return GalleryPage(
     title: 'Icon button states',
     children: [
       Wrap(

@@ -34,7 +34,10 @@ void main() {
     testWidgets('takes no space', (tester) async {
       await tester.pumpLui(buildSubject(visible: true));
 
-      expect(tester.getSize(find.byType(LuiFocusRing)), const Size(40, 40));
+      expect(
+        tester.getSize(find.byType(LuiFocusRing)),
+        equals(const Size(40, 40)),
+      );
     });
   });
 }

@@ -15,7 +15,7 @@ void main() {
         .turns
         .value;
 
-    testWidgets('turns', (tester) async {
+    testWidgets('keeps turning while animations are enabled', (tester) async {
       await tester.pumpLui(buildSubject());
       final before = turns(tester);
 
@@ -30,8 +30,19 @@ void main() {
 
       await tester.pumpLui(buildSubject(), disableAnimations: true);
 
-      expect(turns(tester), 0);
+      expect(turns(tester), equals(0));
       expect(tester.hasRunningAnimations, isFalse);
+    });
+
+    testWidgets('turns again when animations are turned back on', (
+      tester,
+    ) async {
+      await tester.pumpLui(buildSubject(), disableAnimations: true);
+
+      await tester.pumpLui(buildSubject());
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(turns(tester), greaterThan(0));
     });
 
     testWidgets('stands still under reduced motion', (tester) async {
